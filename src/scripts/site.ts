@@ -200,6 +200,12 @@ const paletteItems = [
   {label:"Behind the build", detail:"Timeline", href:"#build-log"},
   {label:"Digital identity card", detail:"Share profile", href:"#identity-card"},
   {label:"Contact", detail:"Email Senju", href:"#contact"},
+  {label:"Neural profile", detail:"Identity and connections", href:"#neural-profile"},
+  {label:"Project dependency graph", detail:"Technology relationships", href:"#dependency-graph"},
+  {label:"3D project explorer", detail:"Stack / Grid / Orbit", href:"#project-explorer"},
+  {label:"VOID room", detail:"Spatial project index", href:"#void-room"},
+  {label:"Live GitHub intelligence", detail:"Public repositories and activity", href:"#github-intelligence"},
+  {label:"Project evolution", detail:"Verified repository commits", href:"#project-evolution"},
   {label:"Open terminal", detail:"Interactive commands", action:openTerminal},
   {label:"Copy email", detail:"senjuspace@gmail.com", action:() => navigator.clipboard?.writeText("senjuspace@gmail.com")},
   {label:"Copy portfolio link", detail:"Share SENJU — VOID / Ω", action:() => navigator.clipboard?.writeText("https://senju.runs-on.dev/")}
