@@ -1,0 +1,19 @@
+{
+  "name": "SENJU — VOID / Ω",
+  "short_name": "SENJU VOID",
+  "description": "Independent digital identity, projects and interface experiments by Senju.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#070709",
+  "theme_color": "#070709",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
