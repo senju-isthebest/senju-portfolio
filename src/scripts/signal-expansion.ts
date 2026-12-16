@@ -131,7 +131,11 @@ function renderAchievements(){
 }
 renderAchievements();
 $("#achievement-reset")?.addEventListener("click",()=>{
-  try{localStorage.removeItem(achievementKey);}catch{/* ignore */}
+  try{localStorage.removeItem(achievementKey);localStorage.removeItem(solvedKey);}catch{/* ignore */}
+  solved=[];
+  document.querySelectorAll<HTMLElement>("[data-riddle] small").forEach(node=>node.textContent="");
+  document.querySelectorAll<HTMLInputElement>("[data-riddle] input").forEach(input=>input.value="");
+  const reveal=$("#hidden-reveal");if(reveal)reveal.hidden=true;
   renderAchievements();
 });
 const revealOnView=(element:Element|null,callback:()=>void)=>{
@@ -216,3 +220,59 @@ const perf = () => {
 perf();
 window.addEventListener("resize",perf,{passive:true});
 revealOnView(performanceSection,perf);
+
+const signalArabic:Record<string,string>={
+"One identity.":"هوية واحدة.","Different hours.":"وساعات مختلفة.",
+"A small ambient layer that follows the local clock. Choose a state manually or return to the automatic time-based mode. Nothing is sent to a server.":"طبقة بصرية بسيطة تتبع الساعة المحلية. اختر حالة يدويًا أو عُد إلى الوضع التلقائي. لا تُرسل أي بيانات إلى خادم.",
+"A clear space for exploration and making.":"مساحة واضحة للاستكشاف وصناعة الأفكار.",
+"A quieter pace for reflection and refinement.":"إيقاع أهدأ للتأمل وصقل التفاصيل.",
+"Less noise. More room to think.":"ضجيج أقل، ومساحة أكبر للتفكير.",
+"A deliberate focus state, selected by you.":"حالة تركيز تختارها بنفسك.",
+"The why":"ما وراء","behind the build.":"عملية البناء.",
+"A short decision log grounded in the current implementation. These are design choices and trade-offs, not claims that every approach fits every project.":"سجل موجز لقرارات موجودة في التنفيذ الحالي. هذه اختيارات وموازنات تصميمية، وليست قواعد تصلح لكل مشروع.",
+"No invented skill scores":"لا نسب مهارات مختلقة","Local-first personal features":"ميزات شخصية محلية أولًا","GitHub without account tokens":"GitHub دون رموز دخول","Respect reduced motion":"احترام تقليل الحركة","CSS before heavyweight 3D":"CSS قبل تقنيات 3D الثقيلة",
+"Capabilities are described through projects and tools instead of arbitrary percentage bars.":"نصف القدرات من خلال المشاريع والأدوات بدلًا من أشرطة نسبية اعتباطية.",
+"Time-capsule notes and local preferences stay in browser storage. They are not uploaded to a portfolio backend.":"تبقى ملاحظات الكبسولة الزمنية والتفضيلات في تخزين المتصفح، ولا تُرفع إلى خادم الموقع.",
+"Public repository panels use GitHub's public API without a private access token. This keeps the implementation simple, but public rate limits can apply.":"تستخدم أقسام المستودعات واجهة GitHub العامة دون رمز وصول خاص. هذا يبقي التنفيذ بسيطًا، لكن قد تنطبق حدود الطلبات العامة.",
+"Motion-heavy effects are reduced or disabled when the visitor requests reduced motion.":"تُخفّض المؤثرات الحركية أو تُعطّل عندما يطلب الزائر تقليل الحركة.",
+"The project explorer uses CSS transforms and layout modes rather than requiring a WebGL engine for a small portfolio interaction.":"يستخدم مستكشف المشاريع تحويلات CSS وأنماط تخطيط بدلًا من فرض محرك WebGL لتفاعل صغير في الموقع.",
+"A visible":"أثر","trail of changes.":"مرئي للتغييرات.",
+"Recent public commits from the portfolio repository. Each entry links to its original GitHub commit. This is repository history, not a promise of live production deployment.":"آخر التحديثات العامة في مستودع الموقع. يرتبط كل إدخال بتحديثه الأصلي على GitHub. هذا سجل للمستودع وليس تأكيدًا على نشر الإنتاج.",
+"Change history will load when this section enters view.":"سيُحمّل سجل التغييرات عند ظهور هذا القسم.",
+"Not everything":"ليس كل شيء","is on the surface.":"على السطح.",
+"Three small riddles are hidden in plain sight across this portfolio. Solve them to reveal the archive signal. No external account or personal information is involved.":"ثلاثة ألغاز صغيرة موزعة في أرجاء الموقع. حلّها لكشف إشارة الأرشيف. لا تحتاج إلى حساب خارجي أو معلومات شخصية.",
+"I sit beside the name SENJU and represent the mark of this space. What am I?":"أقف بجانب اسم SENJU وأمثّل علامة هذه المساحة. ما أنا؟",
+"I connect projects and ideas as points in a visual field. What am I?":"أربط المشاريع والأفكار كنقاط في فضاء بصري. ما أنا؟",
+"I change the words you read, while the underlying work stays the same. What am I?":"أغيّر الكلمات التي تقرؤها بينما يبقى العمل نفسه. ما أنا؟",
+"Your answer":"إجابتك","CHECK ↗":"تحقّق ↗","SIGNAL ACCEPTED ✓":"تم قبول الإشارة ✓","NOT THIS SIGNAL. TRY AGAIN.":"ليست هذه الإشارة. حاول مجددًا.",
+"Curiosity is the key. Keep exploring.":"الفضول هو المفتاح. واصل الاستكشاف.",
+"Small signals.":"إشارات صغيرة.","Earned, not assigned.":"تُكتسب ولا تُمنح.",
+"Milestones unlock through interactions on this page. Progress stays in this browser only and can be reset at any time.":"تُفتح الإنجازات عبر التفاعل مع الموقع. يبقى التقدم في هذا المتصفح فقط ويمكن إعادة ضبطه.",
+"RESET LOCAL PROGRESS":"إعادة ضبط التقدم المحلي",
+"Inspect the":"افحص","experience itself.":"التجربة نفسها.",
+"A lightweight snapshot of this browser session: timing, document size, viewport and motion preference. These are local measurements, not a synthetic benchmark or a server uptime check.":"لقطة خفيفة لهذه الجلسة: التوقيت وحجم المستند وأبعاد الشاشة وتفضيل الحركة. هذه قياسات محلية وليست اختبار أداء اصطناعيًا أو فحصًا لتشغيل الخادم.",
+"WAITING FOR CHANGE HISTORY":"بانتظار سجل التغييرات","FETCHING PUBLIC COMMIT HISTORY…":"جارٍ جلب سجل التحديثات العامة…","REFRESH ↻":"تحديث ↻","PUBLIC HISTORY LOADED ·":"تم تحميل السجل العام ·","The public commit feed is temporarily unavailable. The rest of the portfolio remains usable.":"سجل التحديثات العامة غير متاح مؤقتًا. بقية الموقع تعمل بشكل طبيعي.",
+"VIEW COMMIT ↗":"عرض التحديث ↗","DATE UNAVAILABLE":"التاريخ غير متاح","LOCAL TIME ZONE":"المنطقة الزمنية المحلية","DAYLIGHT":"ضوء النهار","EVENING":"المساء","NIGHT":"الليل","DEEP FOCUS":"تركيز عميق","AUTO":"تلقائي",
+"THE OBSERVER":"المراقب","THE ARCHITECT":"المهندس","THE HISTORIAN":"المؤرّخ","SIGNAL FOUND":"تم العثور على الإشارة","TIMEKEEPER":"ضابط الوقت",
+"Visited the Living Identity section.":"زار قسم الهوية المتغيّرة.","Opened the Engineering Decisions log.":"فتح سجل القرارات الهندسية.","Loaded the public portfolio changelog.":"حمّل سجل تغييرات الموقع العام.","Solved all three hidden-layer riddles.":"حلّ ألغاز الطبقة المخفية الثلاثة.","Selected the manual focus state.":"اختار وضع التركيز اليدوي.","Changed the identity state manually.":"غيّر حالة الهوية يدويًا.",
+"DOM CONTENT LOADED":"اكتمل تحميل DOM","DOCUMENT ELEMENTS":"عناصر المستند","VIEWPORT":"أبعاد العرض","MOTION PREFERENCE":"تفضيل الحركة","DEVICE PIXEL RATIO":"كثافة البكسل","LOCAL TIME ZONE":"المنطقة الزمنية المحلية",
+"MEASUREMENTS ARE READ IN THIS TAB ONLY · NO ANALYTICS REQUEST IS SENT.":"تُقرأ القياسات في علامة التبويب هذه فقط · لا تُرسل طلبات تحليلات."
+};
+const applySignalLanguage=()=>{
+ const isArabic=document.documentElement.lang==="ar";
+ document.querySelectorAll<HTMLElement>(".signal-section").forEach(section=>{
+  const walker=document.createTreeWalker(section,NodeFilter.SHOW_TEXT);
+  let node:Node|null;
+  while((node=walker.nextNode())){
+   const textNode=node as Text;
+   if(!textNode.dataset)continue;
+   const original=(textNode as any).__signalOriginal??textNode.nodeValue??"";
+   (textNode as any).__signalOriginal=original;
+   const trimmed=original.trim(),translated=signalArabic[trimmed];
+   if(translated){const leading=original.match(/^\\s*/)?.[0]??"",trailing=original.match(/\\s*$/)?.[0]??"";const next=isArabic?leading+translated+trailing:original;if(textNode.nodeValue!==next)textNode.nodeValue=next;}
+   else if(!isArabic&&textNode.nodeValue!==original)textNode.nodeValue=original;
+  }
+ });
+};
+applySignalLanguage();
+new MutationObserver(applySignalLanguage).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
