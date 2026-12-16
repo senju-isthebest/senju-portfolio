@@ -42,6 +42,22 @@ function exportData() {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
+function importData() {
+  const input = el("input");
+  input.type = "file"; input.accept = "application/json";
+  input.addEventListener("change", async () => {
+    try {
+      const file = input.files![0];
+      if (file.size > 1_000_000) throw new Error("too large");
+      const entries = Object.entries(JSON.parse(await file.text()).data as Record<string, unknown>)
+        .filter((e): e is [string, string] => e[0].startsWith("senju-") && typeof e[1] === "string");
+      if (!entries.length) throw new Error("empty");
+      entries.forEach(([k, v]) => localStorage.setItem(k, v));
+      location.reload();
+    } catch { open(t("Import failed", "تعذر الاستيراد"), [t("Choose a file exported from this site.", "اختر ملفًا صدّرته من هذا الموقع.")]); }
+  });
+  input.click();
+}
 function preset(name: string) { document.documentElement.dataset.preset = name; save("senju-preset", name); }
 preset(load("senju-preset") ?? "cinematic");
 
@@ -49,6 +65,7 @@ export const commands = (): Entry[] => [
   { label: t("Final sequence", "المشهد الختامي"), detail: "Ω finale", action: finale },
   { label: t("Focus preset", "وضع التركيز"), detail: "Preset: no grain, custom cursor or animation", action: () => preset("focus") },
   { label: t("Cinematic preset", "الوضع السينمائي"), detail: "Preset: default atmosphere", action: () => preset("cinematic") },
+  { label: t("Import my local data", "استورد بياناتي المحلية"), detail: "Restore an exported JSON file", action: importData },
   { label: t("Export my local data", "صدّر بياناتي المحلية"), detail: "Download JSON", action: exportData },
   ...(load("senju-secret") ? [{ label: t("Secret files", "الملفات السرية"), detail: "Unlocked", action: secrets }] : []),
 ];

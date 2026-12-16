@@ -121,7 +121,12 @@ Supersedes earlier notes about the missing list. Based on a rendered-section and
 | 12 | Intelligent Search | Tested |
 | 20 | VOID Experience Presets | Partial: cinematic and focus |
 | 53 | Cross-Project Intelligence | Partial: shared-technology matrix |
-| 54 | Digital Legacy | Partial: JSON export, no import |
+| 54 | Digital Legacy | Partial: JSON export and import (import untested) |
+| 41, 42 | Multiverse, Parallel Universes | Partial: technology and category views |
+| 44 | Infinite Canvas | Partial: pan, zoom, keyboard and text alternative (bounded zoom; labels small on phones) |
+| 55 | Personal Universe Map | Partial: projects only |
 | All others | | Not audited, not built in this campaign |
 
 Untested from this slice: typing "void", heading lean, Arabic dialogs, reduced motion, Firefox, Safari, touch.
+
+Resume from this file. Commits so far: 1d01b73, 5a650fa, 04088c8, 365fb76, 5bde368, then the universe canvas commit. Nothing pushed; CI and deployment not run.

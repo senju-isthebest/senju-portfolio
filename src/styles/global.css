@@ -200,3 +200,8 @@ body>*:not(.void-particles):not(.grain):not(.custom-cursor):not(.site-header):no
 html[data-preset="focus"] :is(.grain,.custom-cursor){display:none}
 html[data-preset="focus"] *{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){.void-modal[open] p{animation:none}}
+
+.universe svg{width:100%;aspect-ratio:4/3;border:1px solid #8884;background:#070709;touch-action:pan-y;cursor:grab}
+.universe line{stroke:#7c5cff66}.universe text{fill:#ddd;font-size:14px}.universe g{cursor:pointer}
+.universe circle.project{fill:#e8633a}.universe circle.hub{fill:#4aa8ff}
+.universe g:focus-visible circle{stroke:#fff;stroke-width:3}
