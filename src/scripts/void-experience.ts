@@ -75,7 +75,7 @@ resize();
 const dock=document.createElement("aside");
 dock.className="void-dock";
 dock.setAttribute("aria-label","VOID experience controls");
-dock.innerHTML='<button type="button" data-void-open="identity" aria-label="Identity scanner">ID</button><button type="button" data-void-open="world" aria-label="World map">◎</button><button type="button" data-void-open="museum" aria-label="Digital museum">▦</button><button type="button" data-void-open="settings" aria-label="Experience settings">⚙</button>';
+dock.innerHTML='<button type="button" data-void-open="identity" aria-label="Identity scanner">ID</button><button type="button" data-void-open="world" aria-label="World map">◎</button><button type="button" data-void-open="museum" aria-label="Digital museum">▦</button><button type="button" data-void-open="settings" aria-label="Experience settings">⚙</button><button type="button" data-void-install aria-label="Install SENJU app" hidden>↓</button>';
 document.body.append(dock);
 
 const overlay=document.createElement("div");
@@ -105,7 +105,7 @@ const archiveMarkup=()=>'<div class="archive-intro"><span class="micro-label">VO
 const transmissionMarkup=()=>'<div class="transmission"><span class="micro-label">OUTBOUND CHANNEL / EMAIL</span><div class="transmission-wave">SENJU <i>Ω</i></div><p>Have a thoughtful idea, a useful question, or a project worth exploring?</p><a class="transmission-link" href="mailto:senjuspace@gmail.com?subject=Transmission%20to%20SENJU">OPEN TRANSMISSION ↗</a><button type="button" id="copy-transmission">COPY EMAIL ADDRESS</button><p class="void-disclaimer">EMAIL OPENS IN YOUR DEFAULT MAIL APPLICATION.</p></div>';
 const architectureMarkup=()=>'<div class="architecture"><div class="arch-node">SENJU / PROJECT LAYER</div><div class="arch-branches"><article><b>SŌRA</b><span>Web + Android</span><small>AI learning workspace</small></article><article><b>LYRIXBOT</b><span>Node.js + SQLite</span><small>Community ecosystem</small></article><article><b>PHANTOM</b><span>CSS</span><small>Interface theme</small></article><article><b>SENJU FONT</b><span>Python + FontTools</span><small>Type engineering</small></article></div><p class="void-disclaimer">HIGH-LEVEL PROJECT MAP · NOT A DEPLOYMENT OR LIVE INFRASTRUCTURE DIAGRAM.</p></div>';
 const metricsMarkup=()=>'<div class="metric-grid"><article><strong>04</strong><span>DOCUMENTED PROJECTS</span></article><article><strong>08</strong><span>WORLD CLOCKS</span></article><article><strong>03</strong><span>PUBLIC PROJECT LINKS</span></article><article><strong>01</strong><span>PAUSED PUBLIC SERVICE</span></article></div><p class="void-disclaimer">COUNTS ARE DERIVED FROM THE PROJECTS LISTED ON THIS PAGE, NOT LIVE ANALYTICS.</p>';
-const settingsMarkup=()=>'<div class="settings-list"><div><span><b>Visual theme</b><small>Switch the site atmosphere.</small></span><div class="theme-options"><button data-theme-choice="void">VOID</button><button data-theme-choice="inferno">INFERNO</button><button data-theme-choice="eclipse">ECLIPSE</button></div></div><div><span><b>Ambient field</b><small>Optional background particles.</small></span><button data-setting="ambient">TOGGLE</button></div><div><span><b>Reduced effects</b><small>Lower glow and background motion.</small></span><button data-setting="effects">TOGGLE</button></div><div><span><b>Reading mode</b><small>Hide decorative layers and improve focus.</small></span><button data-setting="reading">TOGGLE</button></div><div><span><b>Interface sounds</b><small>Short sounds only after direct interaction.</small></span><button data-setting="sound">OFF BY DEFAULT</button></div></div><p class="void-disclaimer">PREFERENCES ARE STORED LOCALLY IN THIS BROWSER.</p>';
+const settingsMarkup=()=>'<div class="settings-list"><div><span><b>Visual theme</b><small>Switch the site atmosphere.</small></span><div class="theme-options"><button data-theme-choice="void">VOID</button><button data-theme-choice="inferno">INFERNO</button><button data-theme-choice="eclipse">ECLIPSE</button></div></div><div><span><b>Ambient field</b><small>Optional background particles.</small></span><button data-setting="ambient">TOGGLE</button></div><div><span><b>Reduced effects</b><small>Lower glow and background motion.</small></span><button data-setting="effects">TOGGLE</button></div><div><span><b>Reading mode</b><small>Hide decorative layers and improve focus.</small></span><button data-setting="reading">TOGGLE</button></div><div><span><b>Interface sounds</b><small>Short sounds only after direct interaction.</small></span><button data-setting="sound">OFF BY DEFAULT</button></div><div><span><b>Install this experience</b><small>Add SENJU to your device when supported.</small></span><button data-install>INSTALL</button></div></div><p class="void-disclaimer">PREFERENCES ARE STORED LOCALLY IN THIS BROWSER.</p>';
 const panels:Record<string,{title:string;html:()=>string}>={
  identity:{title:"Identity scanner",html:identityMarkup},
  world:{title:"World map",html:mapMarkup},
@@ -133,6 +133,7 @@ const openPanel=(key:string)=>{
  });
 };
 const bindSettings=()=>{
+ contentNode?.querySelector<HTMLButtonElement>("[data-install]")?.addEventListener("click",()=>{if(deferredInstallPrompt){deferredInstallPrompt.prompt().then(()=>deferredInstallPrompt?.userChoice).then(()=>{deferredInstallPrompt=null;});}else{const b=contentNode?.querySelector<HTMLButtonElement>("[data-install]");if(b)b.textContent="USE BROWSER MENU";}});
  contentNode?.querySelectorAll<HTMLButtonElement>("[data-theme-choice]").forEach(b=>b.addEventListener("click",()=>setTheme(b.dataset.themeChoice as Theme)));
  contentNode?.querySelectorAll<HTMLButtonElement>("[data-setting]").forEach(b=>b.addEventListener("click",()=>{
    const k=b.dataset.setting;
@@ -177,8 +178,9 @@ document.querySelectorAll<HTMLElement>(".case-file").forEach((file,i)=>{
  const decision=document.createElement("div");decision.className="decision-log";
  decision.innerHTML="<span>DECISION LOG / TRADE-OFF</span><p>"+project.decision+"</p>";
  body.append(decision);
+ const status=document.createElement("span");status.className="case-status-badge";status.textContent=project.status;body.prepend(status);
  const share=document.createElement("button");share.className="case-share";share.type="button";share.textContent="COPY CASE LINK ↗";
- share.addEventListener("click",async()=>{const url=location.origin+location.pathname+"#case-studies";try{await navigator.clipboard.writeText(url);share.textContent="LINK COPIED ✓";}catch{share.textContent="COPY UNAVAILABLE";}});
+ share.addEventListener("click",async()=>{const url=location.origin+location.pathname+"#case-"+project.id;try{await navigator.clipboard.writeText(url);share.textContent="LINK COPIED ✓";}catch{share.textContent="COPY UNAVAILABLE";}});
  body.append(share);
 });
 document.querySelectorAll<HTMLElement>(".project-card").forEach((card,i)=>{
@@ -216,3 +218,35 @@ const soundClick=()=>{
 };
 document.addEventListener("click",e=>{if((e.target as HTMLElement).closest("button,a"))soundClick();},{passive:true});
 document.querySelectorAll<HTMLElement>("a[href^='#']").forEach(a=>a.addEventListener("click",()=>{const href=a.getAttribute("href");if(href&&href.length>1)history.replaceState(null,"",href);}));
+
+
+// Install prompt and local offline disclosure.
+type InstallPromptEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
+let deferredInstallPrompt: InstallPromptEvent | null = null;
+const installButton = dock.querySelector<HTMLButtonElement>("[data-void-install]");
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredInstallPrompt = event as InstallPromptEvent;
+  if (installButton) installButton.hidden = false;
+});
+installButton?.addEventListener("click", async () => {
+  if (!deferredInstallPrompt) {
+    installButton.textContent = "SHARE";
+    installButton.title = "On iOS, use the browser Share menu and choose Add to Home Screen.";
+    return;
+  }
+  await deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  installButton.hidden = true;
+});
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => { navigator.serviceWorker.register("/sw.js").catch(() => undefined); }, { once: true });
+}
+const offlineNote=document.createElement("div");
+offlineNote.className="offline-note";
+offlineNote.textContent="OFFLINE SNAPSHOT · EXTERNAL LINKS REQUIRE A NETWORK";
+offlineNote.hidden=navigator.onLine;
+document.body.append(offlineNote);
+window.addEventListener("offline",()=>{offlineNote.hidden=false;});
+window.addEventListener("online",()=>{offlineNote.hidden=true;});
