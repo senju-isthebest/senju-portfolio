@@ -102,3 +102,4 @@ const expansionObserver=new MutationObserver(()=>{if(!expansionApplyingLanguage)
 document.querySelectorAll<HTMLElement>(".expansion-section").forEach(section=>expansionObserver.observe(section,{childList:true,subtree:true,characterData:true}));
 new MutationObserver(applyExpansionLanguage).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 applyExpansionLanguage();
+export {};

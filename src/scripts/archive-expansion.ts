@@ -171,3 +171,4 @@ document.querySelectorAll<HTMLButtonElement>("[data-playground-mode]").forEach((
 renderPlayground();
 
 q<HTMLButtonElement>("#profile-print")?.addEventListener("click", () => window.print());
+export {};

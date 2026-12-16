@@ -181,3 +181,8 @@ body>*:not(.void-particles):not(.grain):not(.custom-cursor):not(.site-header):no
 .void-dock button,.enter-button,.text-link,.contact-email{will-change:transform}
 .hero-symbol{cursor:pointer;transition:color .25s,filter .25s}.hero-symbol:hover{color:var(--accent);filter:drop-shadow(0 0 18px var(--accent-soft))}
 @media(hover:none),(pointer:coarse){.void-dock button,.enter-button,.text-link,.contact-email{transform:none!important}}
+
+.privacy-trigger,.privacy-dialog button{font:inherit;color:inherit;background:none;border:1px solid #8886;padding:.6em 1em;cursor:pointer}
+.privacy-dialog{max-width:min(30rem,90vw);background:#070709;color:#ddd;border:1px solid #8886;padding:1.5rem;line-height:1.6}
+.privacy-dialog::backdrop{background:#000b}
+.privacy-dialog button{margin-inline-end:.75rem}
