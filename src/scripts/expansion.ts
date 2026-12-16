@@ -73,8 +73,8 @@ const applyExpansionLanguage=()=>{
    const original=expansionOriginalText.get(textNode)??"";
    const trimmed=original.trim();
    const translated=expansionArabic[trimmed];
-   if(translated){const leading=original.match(/^\s*/)?.[0]??"",trailing=original.match(/\s*$/)?.[0]??"";textNode.nodeValue=isArabic?leading+translated+trailing:original;}
-   else if(!isArabic)textNode.nodeValue=original;
+   if(translated){const leading=original.match(/^\s*/)?.[0]??"",trailing=original.match(/\s*$/)?.[0]??"";const next=isArabic?leading+translated+trailing:original;if(textNode.nodeValue!==next)textNode.nodeValue=next;}
+   else if(!isArabic&&textNode.nodeValue!==original)textNode.nodeValue=original;
   }
  });
  expansionApplyingLanguage=false;
