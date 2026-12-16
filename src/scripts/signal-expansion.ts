@@ -66,6 +66,9 @@ const livingLabel = $("#living-state-label");
 const livingDescription = $("#living-description");
 const livingZone = $("#living-zone");
 const modeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-living-state]"));
+const solvedKey="senju-void-riddles-v1";
+let solved:string[]=[];
+try{const stored=JSON.parse(localStorage.getItem(solvedKey)??"[]");if(Array.isArray(stored))solved=stored.filter((v):v is string=>typeof v==="string");}catch{/* ignore */}
 let selectedMode = "auto";
 const modeCopy: Record<string, {label:string;description:string;arLabel:string;arDescription:string}> = {
   day:{label:"DAYLIGHT / OPEN CYCLE",description:"A clear space for exploration and making.",arLabel:"ضوء النهار / دورة مفتوحة",arDescription:"مساحة واضحة للاستكشاف وصناعة الأفكار."},
@@ -111,13 +114,13 @@ const achievementDefinitions: Achievement[] = [
 ];
 const achievementKey="senju-void-achievements-v1";
 const readAchievements=():string[]=>{try{const v=JSON.parse(localStorage.getItem(achievementKey)??"[]");return Array.isArray(v)?v.filter((x):x is string=>typeof x==="string"):[];}catch{return[];}};
-const unlock=(id:string)=>{
+function unlock(id:string){
   const current=readAchievements();
   if(!achievementDefinitions.some(a=>a.id===id)||current.includes(id))return;
   current.push(id);
   try{localStorage.setItem(achievementKey,JSON.stringify(current));}catch{/* local storage is optional */}
   renderAchievements();
-};
+}
 function renderAchievements(){
   const grid=$("#achievement-grid"),count=$("#achievement-count");
   if(!grid)return;
@@ -186,8 +189,6 @@ $("#changelog-refresh")?.addEventListener("click",()=>void loadChangelog(true));
 const answers=["omega","constellation","language"];
 const normalise=(value:string)=>value.toLowerCase().trim().replace(/[Ωω]/g,"omega").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
 let solved:string[]=[];
-const solvedKey="senju-void-riddles-v1";
-try{const stored=JSON.parse(localStorage.getItem(solvedKey)??"[]");if(Array.isArray(stored))solved=stored.filter((v):v is string=>typeof v==="string");}catch{/* ignore */}
 document.querySelectorAll<HTMLElement>("[data-riddle]").forEach(card=>{
   const index=Number(card.dataset.riddle);
   const input=$<HTMLInputElement>("input",card),feedback=$<HTMLElement>("small",card),button=$<HTMLButtonElement>("[data-riddle-check]",card);
