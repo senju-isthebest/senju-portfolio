@@ -49,7 +49,7 @@ document.querySelectorAll<HTMLButtonElement>("[data-artifact]").forEach((button)
   if (output && note) output.textContent = note;
   document.querySelectorAll("[data-artifact]").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
 }));
-const ambientField = $("#ambient-field");
+const ambientField = $<HTMLElement>("#ambient-field");
 const ambientButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-ambient-field]"));
 const intensity = $("#ambient-intensity") as HTMLInputElement | null;
 const intensityValue = $("#ambient-intensity-value");
