@@ -206,6 +206,11 @@ const paletteItems = [
   {label:"VOID room", detail:"Spatial project index", href:"#void-room"},
   {label:"Live GitHub intelligence", detail:"Public repositories and activity", href:"#github-intelligence"},
   {label:"Project evolution", detail:"Verified repository commits", href:"#project-evolution"},
+  {label:"Personal manifesto", detail:"Principles and direction", href:"#personal-manifesto"},
+  {label:"Daily transmission", detail:"One note each local day", href:"#daily-transmission"},
+  {label:"Time capsule", detail:"Local future notes", href:"#time-capsule"},
+  {label:"Project playground", detail:"Interactive visual sandbox", href:"#project-playground"},
+  {label:"Profile export", detail:"Print-friendly profile sheet", href:"#profile-export"},
   {label:"Open terminal", detail:"Interactive commands", action:openTerminal},
   {label:"Copy email", detail:"senjuspace@gmail.com", action:() => navigator.clipboard?.writeText("senjuspace@gmail.com")},
   {label:"Copy portfolio link", detail:"Share SENJU — VOID / Ω", action:() => navigator.clipboard?.writeText("https://senju.runs-on.dev/")}
