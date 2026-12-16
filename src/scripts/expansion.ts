@@ -64,11 +64,10 @@ const expansionArabic:Record<string,string>={
 "Repository data will appear when loaded.":"ستظهر بيانات المستودعات بعد تحميلها.",
 "Recent public events will appear when loaded.":"سيظهر النشاط العام الأخير بعد تحميله.",
 "LEARNING":"التعلّم","COMMUNITY":"المجتمع","INTERFACE":"الواجهات",
-,,
 "01 / LEARNING SYSTEM":"٠١ / نظام تعلّم","02 / COMMUNITY ECOSYSTEM":"٠٢ / منظومة مجتمعية","03 / INTERFACE DESIGN":"٠٣ / تصميم واجهات","04 / TYPE ENGINEERING":"٠٤ / هندسة الخطوط",
 "12 — NEURAL PROFILE":"١٢ — الملف العصبي","13 — PROJECT DEPENDENCY GRAPH":"١٣ — مخطط ترابط المشاريع","14 — 3D PROJECT EXPLORER":"١٤ — مستكشف المشاريع ثلاثي الأبعاد","15 — VOID ROOM":"١٥ — غرفة الفراغ","16 — LIVE GITHUB INTELLIGENCE":"١٦ — ذكاء GitHub المباشر","17 — PROJECT EVOLUTION":"١٧ — تطور المشاريع",
 "12 VERIFIED COMMIT RECORDS":"١٢ سجل تحديث موثّق",
-"PUBLIC PROFILE DATA UPDATED":"تم تحديث بيانات الملف العام",,
+"PUBLIC PROFILE DATA UPDATED":"تم تحديث بيانات الملف العام",
 "GitHub API rate limit reached · TRY AGAIN LATER":"تم بلوغ حد طلبات GitHub · حاول لاحقًا",
 "GitHub API returned 404 · TRY AGAIN LATER":"لم يعثر GitHub على البيانات المطلوبة · حاول لاحقًا",
 "GitHub API returned 500 · TRY AGAIN LATER":"حدث خطأ في خادم GitHub · حاول لاحقًا"
