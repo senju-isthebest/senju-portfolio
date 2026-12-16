@@ -17,7 +17,7 @@ if (host) {
     matrix.replaceChildren();
     [["", ...projects.map(p => p.name)], ...stacks.map(s => [s, ...projects.map(p => (p.stack.includes(s) ? "●" : "—"))])].forEach((row, r) => {
       const tr = matrix.insertRow();
-      row.forEach((v, c) => { const cell = el(r === 0 || c === 0 ? "th" : "td", v); tr.append(cell); });
+      row.forEach((v, c) => { const cell = el(r === 0 || c === 0 ? "th" : "td", v); if (r === 0 && c === 0) cell.textContent = ar() ? "التقنية" : "Technology"; tr.append(cell); });
     });
     list.replaceChildren(...projects.filter(p => !chosen || p.stack.includes(chosen)).map(p => {
       const li = el("li"), name = el("a", p.name), copy = el("button", ar() ? "انسخ رابط المشروع" : "Copy project link");

@@ -106,3 +106,4 @@ export {};
 void import("./explorer");
 void import("./graph");
 void import("./universe");
+void import("./memory");
