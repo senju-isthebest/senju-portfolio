@@ -90,3 +90,155 @@ languageToggle?.addEventListener("click", () => {
 });
 
 window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
+
+
+// Live local clocks for the selected world cities. No network status is implied.
+const worldClockNodes = Array.from(document.querySelectorAll<HTMLElement>(".world-node"));
+const updateWorldClocks = () => {
+  const now = new Date();
+  worldClockNodes.forEach((node) => {
+    const zone = node.dataset.zone;
+    const time = node.querySelector("time");
+    if (!zone || !time) return;
+    try {
+      time.textContent = new Intl.DateTimeFormat("en-GB", {
+        timeZone: zone, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+      }).format(now);
+      time.dateTime = now.toISOString();
+    } catch { time.textContent = "--:--:--"; }
+  });
+  const updated = document.querySelector<HTMLElement>("#status-updated");
+  if (updated) updated.textContent = "UPDATED " + new Intl.DateTimeFormat("en-GB", {hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(now);
+};
+updateWorldClocks();
+window.setInterval(updateWorldClocks, 1000);
+
+// Reading progress.
+const progressBar = document.querySelector<HTMLElement>("#reading-progress");
+const updateProgress = () => {
+  if (!progressBar) return;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (max > 0 ? Math.min(100, window.scrollY / max * 100) : 0) + "%";
+};
+window.addEventListener("scroll", updateProgress, { passive: true });
+updateProgress();
+
+// Constellation node descriptions.
+document.querySelectorAll<HTMLButtonElement>("[data-constellation]").forEach((node) => {
+  node.addEventListener("click", () => {
+    const output = document.querySelector<HTMLElement>("#constellation-output");
+    if (output) output.textContent = node.dataset.constellation ?? "";
+  });
+});
+
+// Copyable identity card.
+document.querySelector<HTMLButtonElement>("#copy-profile")?.addEventListener("click", async (event) => {
+  const button = event.currentTarget as HTMLButtonElement;
+  try {
+    await navigator.clipboard.writeText("https://senju.runs-on.dev/");
+    button.textContent = "PROFILE LINK COPIED ✓";
+  } catch {
+    button.textContent = "COPY UNAVAILABLE";
+  }
+});
+
+// Interactive terminal.
+const terminal = document.querySelector<HTMLElement>("#terminal-panel");
+const terminalOutput = document.querySelector<HTMLElement>("#terminal-output");
+const terminalInput = document.querySelector<HTMLInputElement>("#terminal-input");
+const appendTerminal = (message: string, kind = "") => {
+  if (!terminalOutput) return;
+  const line = document.createElement("p");
+  if (kind) line.className = kind;
+  line.textContent = message;
+  terminalOutput.append(line);
+  terminalOutput.scrollTop = terminalOutput.scrollHeight;
+};
+const terminalCommands: Record<string, () => void> = {
+  help: () => appendTerminal("COMMANDS: help · about · projects · stack · status · contact · clear", "terminal-success"),
+  about: () => appendTerminal("SENJU — independent creator / developer. Logic / Imagination / Creation."),
+  projects: () => appendTerminal("PROJECTS: SŌRA · LyrixBot · Phantom Ignition · Senju Font"),
+  stack: () => appendTerminal("STACK: JavaScript · TypeScript · Python · Astro · GSAP · Node.js · Firebase · SQLite"),
+  status: () => appendTerminal("WORLD CLOCKS: Amman · Taipei · Toronto · New York · London · Berlin · Madrid"),
+  contact: () => { appendTerminal("Opening contact channel..."); window.location.href = "mailto:senjuspace@gmail.com"; },
+  clear: () => { if (terminalOutput) terminalOutput.innerHTML = ""; }
+};
+const openTerminal = () => { terminal?.classList.add("is-open"); terminal?.setAttribute("aria-hidden","false"); terminalInput?.focus(); };
+const closeTerminal = () => { terminal?.classList.remove("is-open"); terminal?.setAttribute("aria-hidden","true"); };
+document.querySelector("#terminal-launch")?.addEventListener("click", openTerminal);
+document.querySelector("#terminal-close")?.addEventListener("click", closeTerminal);
+document.querySelector<HTMLFormElement>("#terminal-form")?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const command = terminalInput?.value.trim().toLowerCase() ?? "";
+  if (!command) return;
+  appendTerminal("visitor@senju:~$ " + command);
+  if (terminalCommands[command]) terminalCommands[command]();
+  else appendTerminal("Command not found. Type 'help' for the available commands.", "terminal-error");
+  if (terminalInput) terminalInput.value = "";
+});
+
+// Command palette: Ctrl/Cmd + K, arrows, Enter and Escape.
+const palette = document.querySelector<HTMLElement>("#command-palette");
+const paletteInput = document.querySelector<HTMLInputElement>("#palette-input");
+const paletteResults = document.querySelector<HTMLElement>("#palette-results");
+const paletteItems = [
+  {label:"Home", detail:"Navigate / top", href:"#home"},
+  {label:"Identity", detail:"About Senju", href:"#identity"},
+  {label:"Selected works", detail:"Projects", href:"#work"},
+  {label:"Capabilities", detail:"What I build", href:"#capabilities"},
+  {label:"Technology stack", detail:"Tools and platforms", href:"#stack"},
+  {label:"Live system status", detail:"Seven world clocks", href:"#status"},
+  {label:"Case files", detail:"Project deep dives", href:"#case-studies"},
+  {label:"Digital constellation", detail:"Projects and connections", href:"#constellation"},
+  {label:"Behind the build", detail:"Timeline", href:"#build-log"},
+  {label:"Digital identity card", detail:"Share profile", href:"#identity-card"},
+  {label:"Contact", detail:"Email Senju", href:"#contact"},
+  {label:"Open terminal", detail:"Interactive commands", action:openTerminal}
+];
+let paletteIndex = 0;
+const closePalette = () => { palette?.classList.remove("is-open"); palette?.setAttribute("aria-hidden","true"); };
+const selectPaletteItem = (index: number) => {
+  const item = paletteItems[index];
+  if (!item) return;
+  closePalette();
+  if (item.action) item.action();
+  else if (item.href) document.querySelector(item.href)?.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth"});
+};
+const renderPalette = () => {
+  if (!paletteResults) return;
+  const query = paletteInput?.value.trim().toLowerCase() ?? "";
+  const filtered = paletteItems.filter((item) => (item.label + " " + item.detail).toLowerCase().includes(query));
+  paletteIndex = Math.min(paletteIndex, Math.max(0, filtered.length - 1));
+  paletteResults.innerHTML = "";
+  filtered.forEach((item, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "palette-result";
+    button.setAttribute("aria-selected", String(index === paletteIndex));
+    const label = document.createElement("span"); label.textContent = item.label;
+    const detail = document.createElement("small"); detail.textContent = item.detail;
+    button.append(label, detail);
+    button.addEventListener("click", () => selectPaletteItem(paletteItems.indexOf(item)));
+    paletteResults.append(button);
+  });
+  if (!filtered.length) {
+    const empty = document.createElement("p"); empty.className = "palette-result"; empty.textContent = "No matching commands."; paletteResults.append(empty);
+  }
+  paletteResults.dataset.filtered = filtered.map((item) => paletteItems.indexOf(item)).join(",");
+};
+const openPalette = () => {
+  palette?.classList.add("is-open"); palette?.setAttribute("aria-hidden","false");
+  if (paletteInput) paletteInput.value = "";
+  paletteIndex = 0; renderPalette(); paletteInput?.focus();
+};
+paletteInput?.addEventListener("input", () => { paletteIndex = 0; renderPalette(); });
+palette?.querySelectorAll("[data-palette-close]").forEach((el) => el.addEventListener("click", closePalette));
+document.addEventListener("keydown", (event) => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") { event.preventDefault(); palette?.classList.contains("is-open") ? closePalette() : openPalette(); }
+  if (event.key === "Escape") { closePalette(); closeTerminal(); }
+  if (!palette?.classList.contains("is-open")) return;
+  const indexes = (paletteResults?.dataset.filtered ?? "").split(",").filter(Boolean).map(Number);
+  if (event.key === "ArrowDown") { event.preventDefault(); paletteIndex = Math.min(indexes.length - 1, paletteIndex + 1); renderPalette(); }
+  if (event.key === "ArrowUp") { event.preventDefault(); paletteIndex = Math.max(0, paletteIndex - 1); renderPalette(); }
+  if (event.key === "Enter") { event.preventDefault(); if (indexes.length) selectPaletteItem(indexes[paletteIndex] ?? indexes[0]); }
+});
