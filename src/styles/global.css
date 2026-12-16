@@ -193,3 +193,10 @@ body>*:not(.void-particles):not(.grain):not(.custom-cursor):not(.site-header):no
 .explorer li{display:flex;flex-wrap:wrap;gap:.25rem 1rem;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid #8883;overflow-wrap:anywhere}
 .explorer table{width:100%;table-layout:fixed;border-collapse:collapse;overflow-wrap:anywhere}
 .explorer :is(th,td){border:1px solid #8884;padding:.4rem;text-align:start}
+
+.display-title{text-shadow:calc(var(--lean,0)*-10px) 0 24px #7c5cff55}
+.void-modal[open] p{animation:void-line .8s both}
+@keyframes void-line{from{opacity:0;translate:0 .5rem}}
+html[data-preset="focus"] :is(.grain,.custom-cursor){display:none}
+html[data-preset="focus"] *{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.void-modal[open] p{animation:none}}

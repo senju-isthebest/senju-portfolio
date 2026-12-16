@@ -1,4 +1,5 @@
 // Unified search index, rebuilt each time the palette opens so it follows the current language and content.
+import { commands } from "./void";
 export type Entry = { label: string; detail: string; text?: string; href?: string; action?: () => void };
 // Ignore case, accents (SŌRA = sora) and Arabic diacritics and letter variants.
 export const fold = (v: string) => v.normalize("NFKD").replace(/[\p{M}\u0640]/gu, "").replace(/ى/g, "ي").replace(/ة/g, "ه").toLowerCase();
@@ -20,7 +21,7 @@ export function buildIndex(): Entry[] {
   } catch { /* no saved repositories */ }
   const privacy = document.querySelector<HTMLButtonElement>(".privacy-trigger");
   if (privacy) entries.push({ label: clean(privacy), detail: "Privacy", text: "privacy clear storage خصوصية", action: () => privacy.click() });
-  return entries;
+  return entries.concat(commands());
 }
 export function search(items: Entry[], query: string, commands: number): Entry[] {
   const terms = fold(query).split(/\s+/).filter(Boolean);

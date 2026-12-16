@@ -3,7 +3,7 @@ import { projects } from "./expansion";
 const host = document.querySelector("#dependency-graph");
 if (host) {
   const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text = "") => { const n = document.createElement(tag); n.textContent = text; return n; };
-  const root = el("div"), title = el("h3"), filter = el("select"), list = el("ul");
+  const root = el("div"), title = el("h3"), filter = el("select"), list = el("ul"), caption = el("h4"), matrix = el("table");
   root.className = "explorer";
   const ar = () => document.documentElement.lang === "ar";
   const stacks = [...new Set(projects.flatMap(p => p.stack))].sort();
@@ -13,6 +13,12 @@ if (host) {
     const chosen = filter.value;
     filter.replaceChildren(new Option(ar() ? "كل التقنيات" : "All technologies", ""), ...stacks.map(s => new Option(s, s)));
     filter.value = chosen;
+    caption.textContent = ar() ? "مصفوفة التقنيات: ● موثقة، — غير موثقة" : "Technology matrix: ● documented, — not documented";
+    matrix.replaceChildren();
+    [["", ...projects.map(p => p.name)], ...stacks.map(s => [s, ...projects.map(p => (p.stack.includes(s) ? "●" : "—"))])].forEach((row, r) => {
+      const tr = matrix.insertRow();
+      row.forEach((v, c) => { const cell = el(r === 0 || c === 0 ? "th" : "td", v); tr.append(cell); });
+    });
     list.replaceChildren(...projects.filter(p => !chosen || p.stack.includes(chosen)).map(p => {
       const li = el("li"), name = el("a", p.name), copy = el("button", ar() ? "انسخ رابط المشروع" : "Copy project link");
       li.id = `project-${p.id}`; li.tabIndex = -1;
@@ -33,7 +39,7 @@ if (host) {
     const target = document.getElementById(location.hash.slice(1));
     target?.scrollIntoView(); target?.focus({ preventScroll: true });
   };
-  root.append(title, filter, list); host.append(root);
+  root.append(title, filter, list, caption, matrix); host.append(root);
   filter.addEventListener("change", draw);
   new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   addEventListener("hashchange", follow);

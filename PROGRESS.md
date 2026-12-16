@@ -54,7 +54,7 @@ Supersedes earlier notes about the missing list. Based on a rendered-section and
 | 19 | Reactive Environment | Partial |
 | 20 | Spatial Navigation | Present, untested |
 | 21 | Interactive Object Inspection | Present, untested |
-| 22 | Final Sequence | None found |
+| 22 | Final Sequence | Tested |
 | 23 | Digital Museum Expansion | Partial |
 | 24 | Live GitHub Intelligence | Present, untested |
 | 25 | Live Repository Explorer | Tested |
@@ -67,7 +67,7 @@ Supersedes earlier notes about the missing list. Based on a rendered-section and
 | 32 | Secret Command System | Partial |
 | 33 | Discoverable Puzzles | Present, untested |
 | 34 | Achievement System | Present, untested |
-| 35 | Secret Files | None found |
+| 35 | Secret Files | Tested |
 | 36 | Easter Egg Expansion | Needs inspection |
 | 37 | The Observer | Needs inspection |
 | 38 | VOID Archive Expansion | Needs inspection |
@@ -79,15 +79,15 @@ Supersedes earlier notes about the missing list. Based on a rendered-section and
 | 44 | Professional Profile Export | Present, untested |
 | 45 | Advanced SEO & OG Preview | Partial |
 | 46 | Cinematic Boot Sequence | Present, untested |
-| 47 | Identity Scanner | Needs inspection |
+| 47 | Identity Scanner | Present, untested |
 | 48 | Reactive Particle Field | Needs inspection |
 | 49 | Magnetic UI | Needs inspection |
 | 50 | Advanced Cursor System | Partial |
 | 51 | Adaptive Motion & Frame Guard | Needs inspection |
 | 52 | Ambient Mode | Needs inspection |
 | 53 | VOID / INFERNO / ECLIPSE Themes Expansion | Needs inspection |
-| 54 | Advanced Page Transitions | None found |
-| 55 | Interactive Typography | None found |
+| 54 | Advanced Page Transitions | Present, anchor navigation tested |
+| 55 | Interactive Typography | Partial (pointer-responsive headings, untested) |
 | 56 | Dynamic Visual Effects | Needs inspection |
 | 57 | Advanced Command Palette | Partial |
 | 58 | Keyboard Navigation Mode | Needs inspection |
@@ -110,3 +110,18 @@ Supersedes earlier notes about the missing list. Based on a rendered-section and
 
 60 additional systems: unaudited except 5 (comparison, partial), 12 (search, tested), 13 (quick actions, partial), and 3 (knowledge graph, partial).
 20 quality checks: check 7 (JavaScript errors) partial; the rest not completed.
+
+## 60 additional systems (current)
+| # | System | Status |
+|---|---|---|
+| 3 | Personal Knowledge Graph | Partial: technology filter and shared links |
+| 5 | Project Comparison Engine | Partial: repository attributes |
+| 6 | Technology Compatibility Matrix | Partial: documented use only |
+| 9, 13 | Command Center, Quick Actions | Partial: in the existing palette |
+| 12 | Intelligent Search | Tested |
+| 20 | VOID Experience Presets | Partial: cinematic and focus |
+| 53 | Cross-Project Intelligence | Partial: shared-technology matrix |
+| 54 | Digital Legacy | Partial: JSON export, no import |
+| All others | | Not audited, not built in this campaign |
+
+Untested from this slice: typing "void", heading lean, Arabic dialogs, reduced motion, Firefox, Safari, touch.
