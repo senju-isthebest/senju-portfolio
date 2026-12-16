@@ -188,7 +188,7 @@ $("#changelog-refresh")?.addEventListener("click",()=>void loadChangelog(true));
 
 const answers=["omega","constellation","language"];
 const normalise=(value:string)=>value.toLowerCase().trim().replace(/[Ωω]/g,"omega").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
-let solved:string[]=[];
+
 document.querySelectorAll<HTMLElement>("[data-riddle]").forEach(card=>{
   const index=Number(card.dataset.riddle);
   const input=$<HTMLInputElement>("input",card),feedback=$<HTMLElement>("small",card),button=$<HTMLButtonElement>("[data-riddle-check]",card);
