@@ -1,5 +1,5 @@
 type Project = { id:string; name:string; category:string; repo:string; stack:string[]; description:string; url:string };
-const projects:Project[]=[
+export const projects:Project[]=[
 {id:"sora",name:"SŌRA",category:"LEARNING SYSTEM",repo:"senju-isthebest/S-RA",stack:["Astro","TypeScript","Firebase","Gemini","Android"],description:"A learning environment connecting study material, AI assistance and focused workflows.",url:"https://sorahub.pages.dev/"},
 {id:"lyrix",name:"LyrixBot",category:"COMMUNITY ECOSYSTEM",repo:"senju-isthebest/LyrixBot",stack:["Node.js","discord.js","SQLite","REST"],description:"A modular Discord ecosystem for music, moderation, tickets and staff operations.",url:"https://github.com/senju-isthebest/LyrixBot"},
 {id:"phantom",name:"Phantom Ignition",category:"INTERFACE DESIGN",repo:"senju-isthebest/senju-discord-them",stack:["CSS","Discord","Design Systems"],description:"A cinematic interface theme built around obsidian surfaces and ember light.",url:"https://github.com/senju-isthebest/senju-discord-them"},
@@ -104,3 +104,4 @@ new MutationObserver(applyExpansionLanguage).observe(document.documentElement,{a
 applyExpansionLanguage();
 export {};
 void import("./explorer");
+void import("./graph");
