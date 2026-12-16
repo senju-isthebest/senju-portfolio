@@ -242,3 +242,19 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "ArrowUp") { event.preventDefault(); paletteIndex = Math.max(0, paletteIndex - 1); renderPalette(); }
   if (event.key === "Enter") { event.preventDefault(); if (indexes.length) selectPaletteItem(indexes[paletteIndex] ?? indexes[0]); }
 });
+
+
+// Subtle custom cursor on precise pointer devices only.
+const cursor = document.querySelector<HTMLElement>("#custom-cursor");
+if (cursor && window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reduceMotion) {
+  window.addEventListener("pointermove", (event) => {
+    cursor.style.left = event.clientX + "px";
+    cursor.style.top = event.clientY + "px";
+    cursor.classList.add("is-visible");
+  }, { passive: true });
+  document.addEventListener("pointerover", (event) => {
+    const target = event.target as HTMLElement | null;
+    cursor.classList.toggle("is-hover", !!target?.closest("a,button,summary"));
+  });
+  document.addEventListener("pointerleave", () => cursor.classList.remove("is-visible"));
+}
