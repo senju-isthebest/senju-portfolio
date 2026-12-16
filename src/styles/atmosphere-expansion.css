@@ -12,12 +12,12 @@
 .ambient-console{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px}
 .ambient-field{min-height:320px;position:relative;overflow:hidden;display:grid;place-items:center;border:1px solid var(--line);background:radial-gradient(ellipse at center,rgba(150,100,120,.14),transparent 60%),#09090d}
 .ambient-field>span{font:clamp(50px,9vw,90px) var(--mono);color:#ddd;text-shadow:0 0 45px var(--accent-soft);z-index:1}
-.ambient-field>i{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#e0b8a1;box-shadow:0 0 18px #c77b67;transform:rotate(calc(var(--i,0)*45deg)) translateY(-110px);animation:ambient-drift 12s linear infinite}
-.ambient-field>i:nth-of-type(1){--i:0}.ambient-field>i:nth-of-type(2){--i:1}.ambient-field>i:nth-of-type(3){--i:2}.ambient-field>i:nth-of-type(4){--i:3}.ambient-field>i:nth-of-type(5){--i:4}.ambient-field>i:nth-of-type(6){--i:5}.ambient-field>i:nth-of-type(7){--i:6}.ambient-field>i:nth-of-type(8){--i:7}
+.ambient-field>i{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#e0b8a1;box-shadow:0 0 18px #c77b67;transform:rotate(var(--angle)) translateY(-110px);animation:ambient-drift 12s linear infinite}
+.ambient-field>i:nth-of-type(1){--angle:0deg}.ambient-field>i:nth-of-type(2){--angle:45deg}.ambient-field>i:nth-of-type(3){--angle:90deg}.ambient-field>i:nth-of-type(4){--angle:135deg}.ambient-field>i:nth-of-type(5){--angle:180deg}.ambient-field>i:nth-of-type(6){--angle:225deg}.ambient-field>i:nth-of-type(7){--angle:270deg}.ambient-field>i:nth-of-type(8){--angle:315deg}
 .ambient-field[data-field=orbit]>i{background:#a9b8e8;box-shadow:0 0 18px #7f94d5;animation-duration:20s}
 .ambient-field[data-field=haze]>i{width:36px;height:36px;filter:blur(15px);opacity:.3;animation-duration:30s}
-.ambient-field[data-intensity=medium]>i{transform:rotate(calc(var(--i,0)*45deg)) translateY(-145px);opacity:.8}
-.ambient-field[data-intensity=high]>i{transform:rotate(calc(var(--i,0)*45deg)) translateY(-175px);opacity:1;box-shadow:0 0 25px currentColor}
+.ambient-field[data-intensity=medium]>i{transform:rotate(var(--angle)) translateY(-145px);opacity:.8}
+.ambient-field[data-intensity=high]>i{transform:rotate(var(--angle)) translateY(-175px);opacity:1;box-shadow:0 0 25px currentColor}
 .ambient-field[data-field=off]>i{display:none}
 .ambient-controls{padding:20px;border:1px solid var(--line);background:#0b0b0f;display:flex;flex-direction:column;gap:15px}
 .ambient-controls>span,.ambient-controls>label{font:8px var(--mono);letter-spacing:.12em;color:#858590}
