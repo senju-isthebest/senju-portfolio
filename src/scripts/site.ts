@@ -211,6 +211,11 @@ const paletteItems = [
   {label:"Time capsule", detail:"Local future notes", href:"#time-capsule"},
   {label:"Project playground", detail:"Interactive visual sandbox", href:"#project-playground"},
   {label:"Profile export", detail:"Print-friendly profile sheet", href:"#profile-export"},\n  {label:"Living identity", detail:"Local time and ambient states", href:"#living-identity"},\n  {label:"Engineering decisions", detail:"Design choices and trade-offs", href:"#engineering-decisions"},\n  {label:"Public changelog", detail:"Portfolio repository commits", href:"#public-changelog"},\n  {label:"The hidden layer", detail:"Three small portfolio riddles", href:"#hidden-layer"},\n  {label:"Achievement system", detail:"Local interaction milestones", href:"#achievement-system"},\n  {label:"Performance intelligence", detail:"Local browser diagnostics", href:"#performance-intelligence"},
+  {label:"Digital artifacts", detail:"Inspect identity and project objects", href:"#digital-artifacts"},
+  {label:"Ambient visualizer", detail:"Silent local visual atmosphere", href:"#ambient-visualizer"},
+  {label:"Spatial navigation", detail:"Explore the portfolio network", href:"#spatial-navigation"},
+  {label:"Lab / archive mode", detail:"Switch selected work and experiments", href:"#lab-archive"},
+  {label:"Interface observatory", detail:"Inspect accessible interface states", href:"#interface-observatory"},
   {label:"Open terminal", detail:"Interactive commands", action:openTerminal},
   {label:"Copy email", detail:"senjuspace@gmail.com", action:() => navigator.clipboard?.writeText("senjuspace@gmail.com")},
   {label:"Copy portfolio link", detail:"Share SENJU — VOID / Ω", action:() => navigator.clipboard?.writeText("https://senju.runs-on.dev/")}
