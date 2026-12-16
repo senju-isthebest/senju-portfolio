@@ -256,7 +256,7 @@ const signalArabic:Record<string,string>={
 "VIEW COMMIT ↗":"عرض التحديث ↗","DATE UNAVAILABLE":"التاريخ غير متاح","LOCAL TIME ZONE":"المنطقة الزمنية المحلية","DAYLIGHT":"ضوء النهار","EVENING":"المساء","NIGHT":"الليل","DEEP FOCUS":"تركيز عميق","AUTO":"تلقائي",
 "THE OBSERVER":"المراقب","THE ARCHITECT":"المهندس","THE HISTORIAN":"المؤرّخ","SIGNAL FOUND":"تم العثور على الإشارة","TIMEKEEPER":"ضابط الوقت",
 "Visited the Living Identity section.":"زار قسم الهوية المتغيّرة.","Opened the Engineering Decisions log.":"فتح سجل القرارات الهندسية.","Loaded the public portfolio changelog.":"حمّل سجل تغييرات الموقع العام.","Solved all three hidden-layer riddles.":"حلّ ألغاز الطبقة المخفية الثلاثة.","Selected the manual focus state.":"اختار وضع التركيز اليدوي.","Changed the identity state manually.":"غيّر حالة الهوية يدويًا.",
-"DOM CONTENT LOADED":"اكتمل تحميل DOM","DOCUMENT ELEMENTS":"عناصر المستند","VIEWPORT":"أبعاد العرض","MOTION PREFERENCE":"تفضيل الحركة","DEVICE PIXEL RATIO":"كثافة البكسل","LOCAL TIME ZONE":"المنطقة الزمنية المحلية",
+"DOM CONTENT LOADED":"اكتمل تحميل DOM","DOCUMENT ELEMENTS":"عناصر المستند","VIEWPORT":"أبعاد العرض","MOTION PREFERENCE":"تفضيل الحركة","DEVICE PIXEL RATIO":"كثافة البكسل",
 "MEASUREMENTS ARE READ IN THIS TAB ONLY · NO ANALYTICS REQUEST IS SENT.":"تُقرأ القياسات في علامة التبويب هذه فقط · لا تُرسل طلبات تحليلات."
 };
 const applySignalLanguage=()=>{
