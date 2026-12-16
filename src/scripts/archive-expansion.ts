@@ -146,6 +146,7 @@ const renderPlayground = () => {
     point.className = "playground-point";
     point.style.setProperty("--point-index", String(index));
     point.style.setProperty("--point-count", String(count));
+    point.style.setProperty("--point-angle", (index * 360 / count) + "deg");
     if (playgroundMode === "grid") {
       point.style.left = (10 + (index % 7) * 13) + "%";
       point.style.top = (15 + Math.floor(index / 7) * 24) + "%";
