@@ -250,3 +250,23 @@ offlineNote.hidden=navigator.onLine;
 document.body.append(offlineNote);
 window.addEventListener("offline",()=>{offlineNote.hidden=false;});
 window.addEventListener("online",()=>{offlineNote.hidden=true;});
+
+
+// Magnetic response is limited to precise pointers and never attached to scrolling.
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reducedMotion.matches) {
+  document.querySelectorAll<HTMLElement>(".enter-button,.text-link,.contact-email,.terminal-launch,.void-dock button").forEach(el => {
+    el.addEventListener("pointermove", event => {
+      const rect=el.getBoundingClientRect();
+      const dx=event.clientX-(rect.left+rect.width/2);
+      const dy=event.clientY-(rect.top+rect.height/2);
+      el.style.transform="translate("+Math.max(-5,Math.min(5,dx*.08))+"px,"+Math.max(-5,Math.min(5,dy*.08))+"px)";
+    },{passive:true});
+    el.addEventListener("pointerleave",()=>{el.style.transform="";},{passive:true});
+  });
+}
+// A small, local-only easter egg: seven taps on the hero mark reveal the archive.
+let markTaps=0;
+document.querySelector(".hero-symbol")?.addEventListener("click",()=>{
+  markTaps++;
+  if(markTaps>=7){markTaps=0;openPanel("archive");}
+});
