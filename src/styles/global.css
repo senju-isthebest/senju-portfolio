@@ -122,7 +122,7 @@ body[dir=rtl] .tech-lane-track{direction:ltr}
 :root[data-theme="void"]{--accent:#c7c7ce;--accent-soft:rgba(190,190,210,.12)}
 body{--theme-accent:var(--accent)}
 .void-particles{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.48}
-body>*:not(.void-particles):not(.grain):not(.custom-cursor){position:relative;z-index:2}
+body>*:not(.void-particles):not(.grain):not(.custom-cursor):not(.site-header):not(.intro):not(.reading-progress):not(.terminal-launch):not(.terminal-panel):not(.command-palette):not(.void-overlay):not(.void-dock):not(.visit-lens):not(.keyboard-hint){position:relative;z-index:2}
 .grain{z-index:3}.custom-cursor{z-index:260}
 .visit-lens{position:fixed;z-index:110;left:22px;bottom:22px;padding:8px 10px;border:1px solid var(--line);background:rgba(8,8,12,.76);backdrop-filter:blur(12px);font:8px var(--mono);letter-spacing:.1em;color:#92929d;pointer-events:none}
 .void-dock{position:fixed;z-index:125;right:24px;top:50%;transform:translateY(-50%);display:grid;gap:8px}
@@ -171,3 +171,9 @@ body>*:not(.void-particles):not(.grain):not(.custom-cursor){position:relative;z-
 @media(max-width:700px){.void-dock{right:10px;top:auto;bottom:70px;transform:none;display:flex;gap:5px}.void-dock button{width:34px;height:34px}.visit-lens{left:10px;bottom:12px;font-size:7px}.keyboard-hint{display:none}.identity-scan{grid-template-columns:1fr;text-align:center}.scan-orbit{margin:auto;width:150px;height:150px}.scan-tags{justify-content:center}.arch-branches{grid-template-columns:repeat(2,1fr)}.metric-grid{grid-template-columns:repeat(2,1fr)}.map-city{font-size:7px}.void-dialog>header,.void-dialog>footer{padding:15px}.void-content{padding:16px}}
 @media(max-width:420px){.museum-grid{grid-template-columns:1fr}.void-dialog>footer{font-size:6px}.map-city small{display:none}.map-city-1{left:78%}.map-city-2{left:14%}.map-city-3{left:20%}}
 @media(prefers-reduced-motion:reduce){.void-particles,.void-dialog,.void-overlay,.void-dock button{transition:none!important;animation:none!important}}
+
+.case-status-badge{display:inline-block;margin:0 0 14px;padding:7px 9px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);font:8px var(--mono);letter-spacing:.1em}
+.offline-note{position:fixed!important;z-index:230!important;right:18px;bottom:18px;max-width:calc(100vw - 36px);padding:10px 12px;border:1px solid var(--line);background:#101014;color:#b9b9c3;font:8px var(--mono);letter-spacing:.08em}
+.offline-note[hidden]{display:none!important}
+.void-dock button[hidden]{display:none}
+@media(max-width:700px){.offline-note{bottom:116px;right:10px;font-size:7px}}
