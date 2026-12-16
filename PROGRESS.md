@@ -19,3 +19,11 @@ Verified in headless Chromium, plus `npm run check` (0 errors, was 30) and `npm 
 | Project Comparison Engine | Partial: repository attributes; no architecture comparison |
 
 The counts in the first table's "Other" row predate this slice.
+
+## Slice 3 (tested in Chromium desktop, GitHub API mocked as rate-limited)
+| Item | Status |
+|---|---|
+| Intelligent Search System | Done for page sections, entries and saved repositories; Arabic queries and repository results not browser-tested |
+| Universal Quick Actions / Command Center | Partial: existing palette plus privacy action; no other new actions |
+
+The full 74-item original list is not in the repository or the received briefs (22 unfinished items are named), so the other 52 are unaudited.
