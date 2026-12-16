@@ -1,4 +1,3 @@
-type Artifact = { id: string; name: string; kind: string; note: string };
 const $ = <T extends Element>(selector: string, root: ParentNode = document) => root.querySelector<T>(selector);
 const section = (id: string, number: string, title: string, subtitle: string, titleAr: string, subtitleAr: string, body: string) => {
   const node = document.createElement("section");
@@ -72,6 +71,7 @@ $("#ambient-off")?.addEventListener("click", () => {
 const archiveButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-archive-view]"));
 const archiveItems = Array.from(document.querySelectorAll<HTMLElement>("[data-shelf-kind]"));
 const archiveNote = $("#archive-view-note");
+archiveItems.forEach((item) => { item.hidden = item.dataset.shelfKind !== "work"; });
 archiveButtons.forEach((button) => button.addEventListener("click", () => {
   const mode = button.dataset.archiveView ?? "work";
   archiveButtons.forEach((item) => item.setAttribute("aria-pressed",String(item===button)));
