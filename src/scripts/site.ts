@@ -5,7 +5,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const intro = document.querySelector<HTMLElement>("#intro");
-const signaturePaths = gsap.utils.toArray<SVGPathElement>(".signature-lines path");
+const signatureText = document.querySelector<SVGTextElement>(".signature-name");
+const signatureFlourish = document.querySelector<SVGPathElement>(".signature-flourish");
 const enterButton = document.querySelector<HTMLButtonElement>("#enter-site");
 const progress = document.querySelector<HTMLElement>(".intro-progress span");
 
@@ -21,15 +22,21 @@ let alreadySeen = false;
 try { alreadySeen = sessionStorage.getItem("senju-intro-seen") === "1"; } catch { /* ignore unavailable storage */ }
 
 if (intro && !reduceMotion && !alreadySeen) {
-  signaturePaths.forEach((path) => {
-    const length = path.getTotalLength();
-    path.style.strokeDasharray = String(length);
-    path.style.strokeDashoffset = String(length);
-  });
+  if (signatureText) {
+    signatureText.style.strokeDasharray = "1800";
+    signatureText.style.strokeDashoffset = "1800";
+  }
+  if (signatureFlourish) {
+    const length = signatureFlourish.getTotalLength();
+    signatureFlourish.style.strokeDasharray = String(length);
+    signatureFlourish.style.strokeDashoffset = String(length);
+  }
   introTimeline = gsap.timeline({ defaults: { ease: "power2.out" } });
   introTimeline
     .fromTo(".signature-kicker", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .55 })
-    .to(signaturePaths, { strokeDashoffset: 0, duration: 2.65, stagger: .2, ease: "power1.inOut" }, .2)
+    .to(signatureText, { strokeDashoffset: 0, duration: 2.7, ease: "power1.inOut" }, .2)
+    .to(signatureText, { fill: "#ededf0", duration: .35 }, "-=.15")
+    .to(signatureFlourish, { strokeDashoffset: 0, duration: .9, ease: "power2.out" }, "-=.35")
     .fromTo(".signature-caption", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .55 }, "-=.2")
     .to(progress, { width: "100%", duration: .8, ease: "power2.inOut" }, "-=.35")
     .to({}, { duration: .35 })
