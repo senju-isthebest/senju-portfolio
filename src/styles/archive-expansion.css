@@ -35,8 +35,8 @@
 .playground-core{position:relative;z-index:2;width:78px;height:78px;border:1px solid rgba(220,220,235,.5);border-radius:50%;display:grid;place-items:center;background:#101015;font:30px var(--mono);color:#ddd;box-shadow:0 0 50px rgba(190,190,220,.14)}
 .playground-points{position:absolute;inset:0}
 .playground-point{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#c7c7d2;box-shadow:0 0 12px rgba(220,220,245,.7);transform:translate(-50%,-50%) rotate(calc(var(--point-index)*360deg/var(--point-count))) translateY(-135px)}
-.playground-stage[data-playground-mode=grid] .playground-point{left:calc(10% + (var(--point-index) % 7)*13%);top:calc(15% + floor(var(--point-index)/7)*24%);transform:none}
-.playground-stage[data-playground-mode=scatter] .playground-point{left:calc(8% + (var(--point-index)*37 % 85)*1%);top:calc(8% + (var(--point-index)*61 % 82)*1%);transform:none}
+.playground-stage[data-playground-mode=grid] .playground-point{transform:none}
+.playground-stage[data-playground-mode=scatter] .playground-point{transform:none}
 .playground-stage[data-playground-mode=orbit] .playground-point{animation:playground-orbit 16s linear infinite}
 @keyframes playground-orbit{from{transform:translate(-50%,-50%) rotate(calc(var(--point-index)*360deg/var(--point-count))) translateY(-135px)}to{transform:translate(-50%,-50%) rotate(calc(var(--point-index)*360deg/var(--point-count) + 360deg)) translateY(-135px)}}
 .playground-caption{position:absolute;left:15px;bottom:14px}
