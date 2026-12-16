@@ -1,0 +1,51 @@
+/* SENJU — VOID atmosphere expansion */
+.atmosphere-section{padding-top:clamp(70px,10vw,130px)}
+.atmo-intro{display:grid;grid-template-columns:1fr minmax(240px,390px);gap:35px;align-items:end;margin:55px 0 42px}
+.atmo-intro>p{max-width:390px;margin:0 0 8px;color:#9696a0;font-size:12px;line-height:1.9}
+.artifact-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.artifact-card{min-height:230px;padding:20px;border:1px solid var(--line);background:radial-gradient(circle at 50% 45%,rgba(190,190,210,.09),transparent 58%),#0b0b0f;color:#ddd;text-align:left;display:flex;flex-direction:column;cursor:pointer;transition:border-color .25s,transform .25s}
+.artifact-card:hover,.artifact-card[aria-pressed=true]{border-color:var(--accent);transform:translateY(-4px)}
+.artifact-card>span,.artifact-card>small{font:8px var(--mono);letter-spacing:.13em;color:#888891}
+.artifact-card>b{margin-top:28px;font:9px var(--mono);letter-spacing:.12em}
+.artifact-card>i{margin:auto;font:clamp(48px,7vw,76px) var(--mono);font-style:normal;color:#d8d8e0;text-shadow:0 0 28px var(--accent-soft)}
+.artifact-detail{margin-top:12px;min-height:70px;padding:20px;border:1px solid var(--line);font:10px/1.9 var(--mono);color:#aaaab4}
+.ambient-console{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px}
+.ambient-field{min-height:320px;position:relative;overflow:hidden;display:grid;place-items:center;border:1px solid var(--line);background:radial-gradient(ellipse at center,rgba(150,100,120,.14),transparent 60%),#09090d}
+.ambient-field>span{font:clamp(50px,9vw,90px) var(--mono);color:#ddd;text-shadow:0 0 45px var(--accent-soft);z-index:1}
+.ambient-field>i{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#e0b8a1;box-shadow:0 0 18px #c77b67;transform:rotate(calc(var(--i,0)*45deg)) translateY(-110px);animation:ambient-drift 12s linear infinite}
+.ambient-field>i:nth-of-type(1){--i:0}.ambient-field>i:nth-of-type(2){--i:1}.ambient-field>i:nth-of-type(3){--i:2}.ambient-field>i:nth-of-type(4){--i:3}.ambient-field>i:nth-of-type(5){--i:4}.ambient-field>i:nth-of-type(6){--i:5}.ambient-field>i:nth-of-type(7){--i:6}.ambient-field>i:nth-of-type(8){--i:7}
+.ambient-field[data-field=orbit]>i{background:#a9b8e8;box-shadow:0 0 18px #7f94d5;animation-duration:20s}
+.ambient-field[data-field=haze]>i{width:36px;height:36px;filter:blur(15px);opacity:.3;animation-duration:30s}
+.ambient-field[data-intensity=medium]>i{transform:rotate(calc(var(--i,0)*45deg)) translateY(-145px);opacity:.8}
+.ambient-field[data-intensity=high]>i{transform:rotate(calc(var(--i,0)*45deg)) translateY(-175px);opacity:1;box-shadow:0 0 25px currentColor}
+.ambient-field[data-field=off]>i{display:none}
+.ambient-controls{padding:20px;border:1px solid var(--line);background:#0b0b0f;display:flex;flex-direction:column;gap:15px}
+.ambient-controls>span,.ambient-controls>label{font:8px var(--mono);letter-spacing:.12em;color:#858590}
+.ambient-controls>div{display:grid;gap:6px}
+.ambient-controls button,.archive-switch button{padding:10px;border:1px solid var(--line);background:transparent;color:#aaaab4;font:8px var(--mono);letter-spacing:.1em;cursor:pointer}
+.ambient-controls button[aria-pressed=true],.archive-switch button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.ambient-controls input{width:100%;accent-color:var(--accent)}
+.ambient-controls #ambient-off{margin-top:auto}
+@keyframes ambient-drift{to{rotate:360deg}}
+.spatial-map{height:360px;position:relative;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at center,rgba(180,180,200,.08),transparent 60%),#09090d}
+.spatial-map svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(190,190,210,.25);stroke-width:1}
+.spatial-map a{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);padding:12px 16px;border:1px solid var(--line);background:#111116;color:#c8c8d0;text-decoration:none;font:8px var(--mono);letter-spacing:.1em;white-space:nowrap;transition:border-color .2s,color .2s}
+.spatial-map a:hover,.spatial-map a:focus-visible{border-color:var(--accent);color:var(--accent)}
+.spatial-map a.spatial-core{border-color:var(--accent);background:var(--accent-soft);color:#eee}
+.archive-switch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.archive-switch>span{margin-left:auto;font:8px var(--mono);letter-spacing:.1em;color:#858590}
+.archive-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.archive-shelf article{min-height:160px;padding:22px;background:#0b0b0f;display:flex;flex-direction:column;gap:12px}
+.archive-shelf article>b{font:10px var(--mono);color:#e1e1e8}
+.archive-shelf article>span{font-size:11px;line-height:1.7;color:#92929d}
+.archive-shelf article>a{margin-top:auto;font:8px var(--mono);letter-spacing:.1em;color:var(--accent);text-decoration:none}
+.state-lab{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:24px;border:1px solid var(--line);background:#0b0b0f}
+.state-demo{padding:13px 16px;border:1px solid var(--line);background:#111116;color:#ccc;font:8px var(--mono);letter-spacing:.08em;cursor:pointer}
+.state-demo:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.state-demo[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.state-demo:disabled{opacity:.35;cursor:not-allowed}
+.state-lab p{width:100%;margin:8px 0 0;color:#858590;font-size:10px}
+[hidden]{display:none!important}
+@media(max-width:760px){.atmo-intro{grid-template-columns:1fr;gap:16px}.artifact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ambient-console{grid-template-columns:1fr}.ambient-field{min-height:250px}.archive-shelf{grid-template-columns:1fr 1fr}.spatial-map{height:300px}.spatial-map a{padding:9px 10px;font-size:7px}}
+@media(max-width:440px){.archive-shelf{grid-template-columns:1fr}.spatial-map a{font-size:6px;padding:8px}.artifact-card{min-height:180px}}
+@media(prefers-reduced-motion:reduce){.ambient-field>i{animation:none!important}.artifact-card{transition:none}}
