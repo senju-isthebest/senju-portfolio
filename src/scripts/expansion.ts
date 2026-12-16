@@ -69,6 +69,7 @@ const expansionArabic:Record<string,string>={
 "OPEN PROJECT ↗":"افتح المشروع ↗","INSPECT PROJECT ↗":"استكشف المشروع ↗",
 "LOGIC · IMAGINATION · CREATION":"منطق · خيال · ابتكار",
 "01 / LEARNING SYSTEM":"٠١ / نظام تعلّم","02 / COMMUNITY ECOSYSTEM":"٠٢ / منظومة مجتمعية","03 / INTERFACE DESIGN":"٠٣ / تصميم واجهات","04 / TYPE ENGINEERING":"٠٤ / هندسة الخطوط",
+"12 — NEURAL PROFILE":"١٢ — الملف العصبي","13 — PROJECT DEPENDENCY GRAPH":"١٣ — مخطط ترابط المشاريع","14 — 3D PROJECT EXPLORER":"١٤ — مستكشف المشاريع ثلاثي الأبعاد","15 — VOID ROOM":"١٥ — غرفة الفراغ","16 — LIVE GITHUB INTELLIGENCE":"١٦ — ذكاء GitHub المباشر","17 — PROJECT EVOLUTION":"١٧ — تطور المشاريع",
 "12 VERIFIED COMMIT RECORDS":"١٢ سجل تحديث موثّق",
 "PUBLIC PROFILE DATA UPDATED":"تم تحديث بيانات الملف العام",
 "REFRESH SIGNAL ↻":"تحديث البيانات ↻","RELOAD HISTORY ↻":"إعادة تحميل السجل ↻",
@@ -96,6 +97,11 @@ const applyExpansionLanguage=()=>{
    else if(!isArabic&&textNode.nodeValue!==original)textNode.nodeValue=original;
   }
  });
+ document.querySelectorAll<HTMLElement>(".expansion-section [aria-label]").forEach(element=>{
+   if(!element.dataset.expansionAriaEn)element.dataset.expansionAriaEn=element.getAttribute("aria-label")??"";
+   const original=element.dataset.expansionAriaEn??"";
+   element.setAttribute("aria-label",isArabic?(expansionArabic[original]??original):original);
+  });
  expansionApplyingLanguage=false;
 };
 const expansionObserver=new MutationObserver(()=>{if(!expansionApplyingLanguage)applyExpansionLanguage();});
