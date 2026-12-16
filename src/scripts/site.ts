@@ -23,8 +23,8 @@ try { alreadySeen = sessionStorage.getItem("senju-intro-seen") === "1"; } catch 
 
 if (intro && !reduceMotion && !alreadySeen) {
   if (signatureText) {
-    signatureText.style.strokeDasharray = "1800";
-    signatureText.style.strokeDashoffset = "1800";
+    signatureText.style.strokeDasharray = "10000";
+    signatureText.style.strokeDashoffset = "10000";
   }
   if (signatureFlourish) {
     const length = signatureFlourish.getTotalLength();
