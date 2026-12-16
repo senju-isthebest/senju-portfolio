@@ -4,7 +4,15 @@ const section = (id: string, number: string, title: string, subtitle: string, bo
   const node = document.createElement("section");
   node.className = "archive-expansion section-shell content-section";
   node.id = id;
-  node.innerHTML = '<div class="section-heading"><span>' + number + ' — ' + title + '</span><span class="section-rule"></span><span class="section-aside">' + subtitle + '</span></div>' + body;
+  const labels: Record<string, [string, string]> = {
+    "personal-manifesto": ["بيان شخصي", "مبادئ / ممارسة / اتجاه"],
+    "daily-transmission": ["رسالة اليوم", "إشارة يومية / كل يوم"],
+    "time-capsule": ["كبسولة زمنية", "تخزين محلي / كشف مستقبلي"],
+    "project-playground": ["مختبر المشاريع", "تفاعل / تكوين / تجربة"],
+    "profile-export": ["تصدير الملف الشخصي", "ملف موجز / واقعي"]
+  };
+  const [titleAr, subtitleAr] = labels[id] ?? [title, subtitle];
+  node.innerHTML = '<div class="section-heading"><span><span data-en>' + number + ' — ' + title + '</span><span data-ar hidden>' + number + ' — ' + titleAr + '</span></span><span class="section-rule"></span><span class="section-aside"><span data-en>' + subtitle + '</span><span data-ar hidden>' + subtitleAr + '</span></span></div>' + body;
   return node;
 };
 const sections = [
@@ -36,29 +44,34 @@ if (main && !q("#personal-manifesto")) {
   sections.forEach((node) => main.insertBefore(node, before ?? null));
 }
 
-const dailyMessages = [
-  "A clear question is often the beginning of a better system.",
-  "Do not confuse motion with progress. Give each change a reason.",
-  "The first version proves an idea. The next versions prove the care.",
-  "Curiosity opens the door; patience helps you understand what is inside.",
-  "A useful detail is one that makes the whole experience clearer.",
-  "Good systems leave room for people to think.",
-  "Build the smallest thing that can teach you something real.",
-  "Precision is not the absence of imagination. It gives imagination a shape.",
-  "When something breaks, follow the evidence before the assumption.",
-  "A quiet improvement can matter more than a loud feature.",
-  "Keep the question alive, even after the answer starts working.",
-  "Make the complicated understandable, not merely impressive.",
-  "Every interface is a conversation between intention and attention.",
-  "Learn the tool, then remember that the tool is not the destination."
+const dailyMessages: Array<[string, string]> = [
+  ["A clear question is often the beginning of a better system.", "السؤال الواضح هو غالبًا بداية النظام الأفضل."],
+  ["Do not confuse motion with progress. Give each change a reason.", "لا تخلط الحركة بالتقدّم؛ امنح كل تغيير سببًا."],
+  ["The first version proves an idea. The next versions prove the care.", "الإصدار الأول يثبت الفكرة، وما بعده يثبت العناية بها."],
+  ["Curiosity opens the door; patience helps you understand what is inside.", "يفتح الفضول الباب، ويمنحك الصبر فرصة فهم ما وراءه."],
+  ["A useful detail is one that makes the whole experience clearer.", "التفصيل المفيد هو ما يجعل التجربة بأكملها أوضح."],
+  ["Good systems leave room for people to think.", "الأنظمة الجيدة تترك للناس مساحة للتفكير."],
+  ["Build the smallest thing that can teach you something real.", "ابنِ أصغر شيء يمكنه أن يعلّمك شيئًا حقيقيًا."],
+  ["Precision is not the absence of imagination. It gives imagination a shape.", "الدقة لا تلغي الخيال؛ إنها تمنحه شكلًا."],
+  ["When something breaks, follow the evidence before the assumption.", "حين يتعطّل شيء، اتبع الدليل قبل الافتراض."],
+  ["A quiet improvement can matter more than a loud feature.", "قد يكون التحسين الهادئ أهم من ميزة صاخبة."],
+  ["Keep the question alive, even after the answer starts working.", "أبقِ السؤال حيًا، حتى بعد أن يبدأ الجواب بالعمل."],
+  ["Make the complicated understandable, not merely impressive.", "اجعل المعقّد مفهومًا، لا مثيرًا للإعجاب فحسب."],
+  ["Every interface is a conversation between intention and attention.", "كل واجهة حوار بين القصد والانتباه."],
+  ["Learn the tool, then remember that the tool is not the destination.", "تعلّم الأداة، ثم تذكّر أنها ليست الغاية."]
 ];
 const today = new Date();
 const dayKey = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, "0"), String(today.getDate()).padStart(2, "0")].join("-");
 const dayNumber = Math.floor(new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime() / 86400000);
 const transmissionDate = q<HTMLElement>("#transmission-date");
 const transmissionMessage = q<HTMLElement>("#transmission-message");
+const updateTransmission = () => {
+  const pair = dailyMessages[((dayNumber % dailyMessages.length) + dailyMessages.length) % dailyMessages.length];
+  if (transmissionMessage) transmissionMessage.textContent = pair[document.documentElement.lang === "ar" ? 1 : 0];
+};
 if (transmissionDate) transmissionDate.textContent = dayKey;
-if (transmissionMessage) transmissionMessage.textContent = dailyMessages[((dayNumber % dailyMessages.length) + dailyMessages.length) % dailyMessages.length];
+updateTransmission();
+new MutationObserver(updateTransmission).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
 const capsuleKey = "senju-void-time-capsules-v1";
 const readCapsules = (): CapsuleEntry[] => {
@@ -133,6 +146,15 @@ const renderPlayground = () => {
     point.className = "playground-point";
     point.style.setProperty("--point-index", String(index));
     point.style.setProperty("--point-count", String(count));
+    if (playgroundMode === "grid") {
+      point.style.left = (10 + (index % 7) * 13) + "%";
+      point.style.top = (15 + Math.floor(index / 7) * 24) + "%";
+    } else if (playgroundMode === "scatter") {
+      point.style.left = (8 + ((index * 37) % 85)) + "%";
+      point.style.top = (8 + ((index * 61) % 82)) + "%";
+    } else {
+      point.style.left = "50%"; point.style.top = "50%";
+    }
     return point;
   }));
   if (playgroundStage) playgroundStage.dataset.playgroundMode = playgroundMode;
