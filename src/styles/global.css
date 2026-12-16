@@ -177,3 +177,7 @@ body>*:not(.void-particles):not(.grain):not(.custom-cursor):not(.site-header):no
 .offline-note[hidden]{display:none!important}
 .void-dock button[hidden]{display:none}
 @media(max-width:700px){.offline-note{bottom:116px;right:10px;font-size:7px}}
+
+.void-dock button,.enter-button,.text-link,.contact-email{will-change:transform}
+.hero-symbol{cursor:pointer;transition:color .25s,filter .25s}.hero-symbol:hover{color:var(--accent);filter:drop-shadow(0 0 18px var(--accent-soft))}
+@media(hover:none),(pointer:coarse){.void-dock button,.enter-button,.text-link,.contact-email{transform:none!important}}
