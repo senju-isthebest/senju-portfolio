@@ -186,3 +186,10 @@ body>*:not(.void-particles):not(.grain):not(.custom-cursor):not(.site-header):no
 .privacy-dialog{max-width:min(30rem,90vw);background:#070709;color:#ddd;border:1px solid #8886;padding:1.5rem;line-height:1.6}
 .privacy-dialog::backdrop{background:#000b}
 .privacy-dialog button{margin-inline-end:.75rem}
+
+.explorer{display:grid;gap:.75rem;margin-top:3rem}
+.explorer :is(input,select,button){font:inherit;color:inherit;background:#070709;border:1px solid #8886;padding:.6em}
+.explorer ul{list-style:none;padding:0;max-height:22rem;overflow:auto}
+.explorer li{display:flex;flex-wrap:wrap;gap:.25rem 1rem;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid #8883;overflow-wrap:anywhere}
+.explorer table{width:100%;table-layout:fixed;border-collapse:collapse;overflow-wrap:anywhere}
+.explorer :is(th,td){border:1px solid #8884;padding:.4rem;text-align:start}
