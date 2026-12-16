@@ -265,7 +265,6 @@ const applySignalLanguage=()=>{
   let node:Node|null;
   while((node=walker.nextNode())){
    const textNode=node as Text;
-   if(!textNode.dataset)continue;
    const original=(textNode as any).__signalOriginal??textNode.nodeValue??"";
    (textNode as any).__signalOriginal=original;
    const trimmed=original.trim(),translated=signalArabic[trimmed];
