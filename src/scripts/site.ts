@@ -211,6 +211,12 @@ const paletteItems = [
   {label:"Time capsule", detail:"Local future notes", href:"#time-capsule"},
   {label:"Project playground", detail:"Interactive visual sandbox", href:"#project-playground"},
   {label:"Profile export", detail:"Print-friendly profile sheet", href:"#profile-export"},
+  {label:"Living identity", detail:"Local time and ambient states", href:"#living-identity"},
+  {label:"Engineering decisions", detail:"Design choices and trade-offs", href:"#engineering-decisions"},
+  {label:"Public changelog", detail:"Portfolio repository commits", href:"#public-changelog"},
+  {label:"The hidden layer", detail:"Three small portfolio riddles", href:"#hidden-layer"},
+  {label:"Achievement system", detail:"Local interaction milestones", href:"#achievement-system"},
+  {label:"Performance intelligence", detail:"Local browser diagnostics", href:"#performance-intelligence"},
   {label:"Open terminal", detail:"Interactive commands", action:openTerminal},
   {label:"Copy email", detail:"senjuspace@gmail.com", action:() => navigator.clipboard?.writeText("senjuspace@gmail.com")},
   {label:"Copy portfolio link", detail:"Share SENJU — VOID / Ω", action:() => navigator.clipboard?.writeText("https://senju.runs-on.dev/")}
