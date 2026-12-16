@@ -56,7 +56,18 @@ const expansionArabic:Record<string,string>={
 "Engineering through iteration":"هندسة عبر التكرار","Building, testing, tracing failures and refining the underlying structure instead of stopping at the first working version.":"البناء والاختبار وتتبع الأعطال وتحسين البنية الأساسية بدلًا من التوقف عند أول نسخة تعمل.","CODE · DEBUGGING · REFINEMENT":"برمجة · تصحيح · تحسين",
 "Ideas made tangible":"أفكار تصبح واقعًا","Turning concepts into software, visual systems, tools and artifacts that can be explored and used.":"تحويل المفاهيم إلى برمجيات وأنظمة بصرية وأدوات وتجارب قابلة للاستكشاف والاستخدام.","SŌRA · LYRIXBOT · VOID":"SŌRA · LYRIXBOT · VOID",
 "Select a node to explore the idea behind it and where it appears in the work.":"اختر عقدة لاستكشاف الفكرة التي تمثلها وموضع ظهورها في الأعمال.",
-"LEARNING SYSTEM":"نظام تعلّم","COMMUNITY ECOSYSTEM":"منظومة مجتمعية","INTERFACE DESIGN":"تصميم واجهات","TYPE ENGINEERING":"هندسة الخطوط"
+"LEARNING SYSTEM":"نظام تعلّم","COMMUNITY ECOSYSTEM":"منظومة مجتمعية","INTERFACE DESIGN":"تصميم واجهات","TYPE ENGINEERING":"هندسة الخطوط",
+"A personal profile shaped by analysis, exploration and the impulse to turn ideas into working systems.":"ملف شخصي تصوغه الرغبة في التحليل والاستكشاف وتحويل الأفكار إلى أنظمة قابلة للعمل.",
+"A learning environment connecting study material, AI assistance and focused workflows.":"بيئة تعليمية تربط المواد الدراسية بمساعدة الذكاء الاصطناعي وسير عمل يركز على التعلّم.",
+"A modular Discord ecosystem for music, moderation, tickets and staff operations.":"منظومة Discord معيارية للموسيقى والإشراف والتذاكر وإدارة الطاقم.",
+"A cinematic interface theme built around obsidian surfaces and ember light.":"ثيم واجهة سينمائي يتمحور حول الأسطح السوداء العميقة وتوهّج الجمر.",
+"An Arabic and Latin type project exploring glyph construction and shaping.":"مشروع خط عربي ولاتيني يستكشف بناء المحارف وتشكيلها.",
+"Repository data will appear when loaded.":"ستظهر بيانات المستودعات بعد تحميلها.",
+"Recent public events will appear when loaded.":"سيظهر النشاط العام الأخير بعد تحميله.",
+"LEARNING":"التعلّم","COMMUNITY":"المجتمع","INTERFACE":"الواجهات","ENGINEERING":"الهندسة",
+"WAITING FOR REPOSITORY HISTORY":"بانتظار سجل المستودعات",
+"OPEN PROJECT ↗":"افتح المشروع ↗","INSPECT PROJECT ↗":"استكشف المشروع ↗",
+"LOGIC · IMAGINATION · CREATION":"منطق · خيال · ابتكار"
 };
 const expansionOriginalText=new WeakMap<Text,string>();
 let expansionApplyingLanguage=false;
