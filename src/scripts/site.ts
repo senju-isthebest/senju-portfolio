@@ -3,7 +3,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches || (() => { try { return localStorage.getItem("senju-effects") === "reduced" || localStorage.getItem("senju-reading") === "on"; } catch { return false; } })();
 const intro = document.querySelector<HTMLElement>("#intro");
 const signatureText = document.querySelector<SVGTextElement>(".signature-name");
 const signatureFlourish = document.querySelector<SVGPathElement>(".signature-flourish");
@@ -77,15 +77,13 @@ if (!reduceMotion) {
 }
 
 const languageToggle = document.querySelector<HTMLButtonElement>("#lang-toggle");
-let language: "en" | "ar" = "en";
+let language: "en" | "ar" = (() => { try { return localStorage.getItem("senju-language") === "ar" ? "ar" : "en"; } catch { return "en"; } })();
+const applyLanguage = () => { document.documentElement.lang = language; document.body.dir = language === "ar" ? "rtl" : "ltr"; document.querySelectorAll<HTMLElement>("[data-en], [data-ar]").forEach((element) => { element.hidden = !element.hasAttribute("data-" + language); }); if (languageToggle) languageToggle.textContent = language === "en" ? "عربي" : "EN"; };
+applyLanguage();
 languageToggle?.addEventListener("click", () => {
   language = language === "en" ? "ar" : "en";
-  document.documentElement.lang = language;
-  document.body.dir = language === "ar" ? "rtl" : "ltr";
-  document.querySelectorAll<HTMLElement>("[data-en], [data-ar]").forEach((element) => {
-    element.hidden = !element.hasAttribute("data-" + language);
-  });
-  if (languageToggle) languageToggle.textContent = language === "en" ? "عربي" : "EN";
+  applyLanguage();
+  try { localStorage.setItem("senju-language", language); } catch { /* storage is optional */ }
   ScrollTrigger.refresh();
 });
 
@@ -155,11 +153,16 @@ const appendTerminal = (message: string, kind = "") => {
   terminalOutput.scrollTop = terminalOutput.scrollHeight;
 };
 const terminalCommands: Record<string, () => void> = {
-  help: () => appendTerminal("COMMANDS: help · about · projects · stack · status · contact · clear", "terminal-success"),
+  help: () => appendTerminal("COMMANDS: help · about · whoami · projects · stack · status · map · identity · archive · matrix · contact · clear. Demo interface; no shell access.", "terminal-success"),
   about: () => appendTerminal("SENJU — independent creator / developer. Logic / Imagination / Creation."),
   projects: () => appendTerminal("PROJECTS: SŌRA · LyrixBot · Phantom Ignition · Senju Font"),
   stack: () => appendTerminal("STACK: JavaScript · TypeScript · Python · Astro · GSAP · Node.js · Firebase · SQLite"),
-  status: () => appendTerminal("WORLD CLOCKS: Amman · Taipei · Toronto · New York · London · Berlin · Madrid"),
+  status: () => appendTerminal("LOCAL CLOCKS: Amman · Taipei · Toronto · New York · London · Berlin · Madrid · Paris. No network uptime is implied."),
+  whoami: () => appendTerminal("SENJU — VOID / Ω. Independent creator / developer."),
+  matrix: () => appendTerminal("THE VOID IS A PERSONAL INTERFACE. No hidden data collection is active."),
+  archive: () => appendTerminal("ARCHIVE: SŌRA · LyrixBot · Phantom Ignition · Senju Font."),
+  map: () => document.querySelector<HTMLButtonElement>("[data-void-open=world]")?.click(),
+  identity: () => document.querySelector<HTMLButtonElement>("[data-void-open=identity]")?.click(),
   contact: () => { appendTerminal("Opening contact channel..."); window.location.href = "mailto:senjuspace@gmail.com"; },
   clear: () => { if (terminalOutput) terminalOutput.innerHTML = ""; }
 };
@@ -193,7 +196,9 @@ const paletteItems = [
   {label:"Behind the build", detail:"Timeline", href:"#build-log"},
   {label:"Digital identity card", detail:"Share profile", href:"#identity-card"},
   {label:"Contact", detail:"Email Senju", href:"#contact"},
-  {label:"Open terminal", detail:"Interactive commands", action:openTerminal}
+  {label:"Open terminal", detail:"Interactive commands", action:openTerminal},
+  {label:"Copy email", detail:"senjuspace@gmail.com", action:() => navigator.clipboard?.writeText("senjuspace@gmail.com")},
+  {label:"Copy portfolio link", detail:"Share SENJU — VOID / Ω", action:() => navigator.clipboard?.writeText("https://senju.runs-on.dev/")}
 ];
 let paletteIndex = 0;
 const closePalette = () => { palette?.classList.remove("is-open"); palette?.setAttribute("aria-hidden","true"); };
