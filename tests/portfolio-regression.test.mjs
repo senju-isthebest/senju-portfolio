@@ -226,3 +226,15 @@ test("mobile layouts include phone/tablet breakpoints and coarse-pointer adaptat
   assert.match(globalCss, /touch-action/);
   assert.match(systemsCss, /@media\(max-width:700px\)\{html\[data-workspace-layout\]/);
 });
+
+
+test("knowledge graph derives project relationships from documented technology only", () => {
+  assert.match(systems, /type Mode=.*"graph"/);
+  assert.match(systems, /function renderKnowledgeGraph/);
+  assert.match(systems, /projects\.flatMap\(p=>p\.stack\.split\(" · "\)/);
+  assert.match(systems, /shared documented technologies/i);
+  assert.match(systems, /else if\(active\.mode==="graph"\)renderKnowledgeGraph\(work\)/);
+  for (const name of ["Personal Knowledge Graph","Technology Compatibility Matrix","Project DNA Analyzer","Cross-Project Intelligence","Personal Universe Map"]) {
+    assert.ok(systems.includes('["' + name + '"'), name + " should use the evidence-derived graph catalogue");
+  }
+});
