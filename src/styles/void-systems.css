@@ -1,0 +1,114 @@
+
+.systems-launch{position:fixed;z-index:70;inset-inline-start:24px;bottom:24px;width:52px;height:52px;border:1px solid #aaa8;border-radius:50%;background:#101014;color:#e9e9ee;font:22px var(--sans);box-shadow:0 8px 40px #0009;cursor:pointer;transition:transform .25s,border-color .25s}.systems-launch:hover{transform:translateY(-4px);border-color:#d8d8e8}
+.systems-dialog{width:min(1120px,calc(100vw - 28px));height:min(780px,calc(100dvh - 28px));max-width:none;max-height:none;padding:0;border:1px solid #8886;background:#09090c;color:#ededf0;box-shadow:0 30px 120px #000d}.systems-dialog::backdrop{background:#000b;backdrop-filter:blur(12px)}.systems-shell{height:100%;display:flex;flex-direction:column;font-family:var(--sans)}
+.systems-head,.systems-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 26px;border-bottom:1px solid #8883}.systems-kicker{font:9px var(--mono);letter-spacing:.18em;color:#9999a2}.systems-head h2{font-size:clamp(25px,4vw,42px);font-weight:400;letter-spacing:-.06em;margin:8px 0}.systems-subtitle{font-size:12px;color:#9999a2;margin:0}.systems-close{width:40px;height:40px;border:1px solid #8886;background:transparent;color:inherit;font-size:25px;cursor:pointer}
+.systems-body{display:grid;grid-template-columns:minmax(220px,.34fr) 1fr;min-height:0;flex:1}.systems-sidebar{padding:18px;border-inline-end:1px solid #8883;display:flex;flex-direction:column;gap:14px;min-height:0}.systems-search,.systems-workspace input,.systems-workspace textarea,.systems-workspace select{width:100%;background:#111116;color:#ededf0;border:1px solid #8886;padding:11px;font:12px var(--sans);border-radius:0}
+.systems-filters{display:flex;flex-wrap:wrap;gap:5px}.systems-filters button{background:transparent;border:1px solid #8884;color:#a8a8b1;padding:6px 8px;font:9px var(--mono);cursor:pointer}.systems-filters button.active{background:#e7e7eb;color:#09090c;border-color:#e7e7eb}.systems-list{overflow:auto;display:grid;align-content:start;gap:4px}.systems-item{display:grid;gap:4px;text-align:start;padding:10px;border:1px solid transparent;background:transparent;color:inherit;cursor:pointer}.systems-item:hover,.systems-item.active{background:#17171d;border-color:#8884}.systems-item strong{font-size:11px;font-weight:500}.systems-item small{font:9px var(--mono);color:#85858e}
+.systems-main{padding:clamp(18px,3vw,36px);overflow:auto}.systems-detail-head h3,.systems-detail h3{font-size:clamp(28px,4vw,48px);font-weight:400;letter-spacing:-.06em;margin:12px 0}.systems-description{max-width:680px;color:#aaaab3;font-size:13px;line-height:1.8}.systems-workspace{display:grid;gap:12px;margin-top:25px;padding:18px;border:1px solid #8884;background:linear-gradient(135deg,#121217,#0b0b0e)}.systems-workspace label{font-size:11px;color:#bbb}.systems-workspace button,.systems-action{justify-self:start;border:1px solid #8888;background:transparent;color:#ededf0;padding:10px 13px;font:9px var(--mono);letter-spacing:.08em;cursor:pointer}.systems-workspace button:hover,.systems-action:hover{background:#ededf0;color:#09090c}.systems-note,.systems-status{font:10px/1.7 var(--mono);color:#92929c}.systems-status{min-height:1.5em;margin:12px 0 0}
+.systems-compare-row{display:grid;grid-template-columns:110px 1fr 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #8883;font-size:11px;overflow-wrap:anywhere}.systems-compare-row b{font:9px var(--mono);color:#9696a0}.systems-timeline article{display:flex;align-items:center;gap:15px;border-bottom:1px solid #8883;padding:9px 0}.systems-timeline article b{font:10px var(--mono);color:#9999a2}.systems-timeline article p{font-size:12px}.systems-canvas{width:100%;height:auto;aspect-ratio:15/8;background:#08080b;border:1px solid #8885;touch-action:pan-y;cursor:crosshair}
+.systems-archive-list{display:grid;gap:8px;max-height:260px;overflow:auto}.systems-archive-list article,.systems-project-grid article{border:1px solid #8884;padding:12px}.systems-archive-list p,.systems-project-grid p{font-size:11px;line-height:1.6;color:#aaa}.systems-archive-list small,.systems-project-grid small{display:block;font:9px var(--mono);color:#8e8e98;margin-top:5px}.systems-project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.systems-project-grid h4{margin:0 0 6px;font-size:16px;font-weight:500}.systems-project-grid a{font:9px var(--mono);text-decoration:underline}
+.systems-foot{border-top:1px solid #8883;border-bottom:0;flex-wrap:wrap}.systems-foot span{font:9px var(--mono);letter-spacing:.1em;color:#8c8c96}.systems-foot button{border:1px solid #8886;background:transparent;color:inherit;padding:9px 12px;font:9px var(--mono);cursor:pointer}
+@media(max-width:700px){.systems-dialog{width:100vw;height:100dvh;margin:0;border-inline:0}.systems-body{grid-template-columns:1fr;grid-template-rows:minmax(180px,.42fr) 1fr}.systems-sidebar{border-inline-end:0;border-bottom:1px solid #8883;max-height:34dvh}.systems-list{grid-template-columns:repeat(2,minmax(0,1fr))}.systems-main{padding:18px}.systems-foot{gap:8px}.systems-foot span{width:100%}.systems-project-grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.systems-launch{transition:none}}
+
+/* Keyboard, touch and motion safeguards for the systems workspace. */
+.systems-dialog{color-scheme:dark}
+.systems-dialog :is(button,input,textarea,select,[tabindex]):focus-visible,.systems-launch:focus-visible{outline:2px solid #ededf0;outline-offset:3px}
+.systems-dialog button,.systems-launch{touch-action:manipulation}
+.systems-filters button{min-height:40px}
+.systems-item{min-height:48px}
+.systems-workspace button,.systems-action,.systems-foot button{min-height:42px}
+@media(prefers-reduced-motion:reduce){.systems-dialog *,.systems-launch{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* User-selectable layouts for the Ω systems workspace. */
+html[data-workspace-layout="compact"] .systems-body{grid-template-columns:minmax(160px,.25fr) 1fr}
+html[data-workspace-layout="focused"] .systems-body{grid-template-columns:minmax(200px,.3fr) 1fr}
+html[data-workspace-layout="expanded"] .systems-body{grid-template-columns:minmax(260px,.46fr) 1fr}
+@media(max-width:700px){html[data-workspace-layout] .systems-body{grid-template-columns:1fr;grid-template-rows:minmax(180px,.42fr) 1fr}}
+
+.systems-status-summary{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 12px}
+.systems-status-summary span{border:1px solid #8884;padding:7px 9px;font:9px/1.5 var(--mono);color:#aaaab3}
+
+
+/* Evidence-derived project / technology graph: responsive and keyboard operable. */
+.systems-graph-node{border:1px solid #7775;background:linear-gradient(145deg,#141419,#0b0b0f);padding:14px;min-width:0}
+.systems-graph-node h4{margin:0 0 7px;font:15px var(--sans);color:#eee}
+.systems-graph-node p{margin:6px 0;color:#a8a8b2;font:10px/1.7 var(--mono);overflow-wrap:anywhere}
+.systems-graph-node .systems-action{min-height:40px;margin-top:8px}
+.systems-graph-detail{margin-top:14px;padding:14px;border:1px solid #9995;background:#101015}
+.systems-graph-detail:empty{display:none}
+.systems-graph-detail h4{margin:0 0 8px}
+.systems-graph-detail ul{display:flex;flex-wrap:wrap;gap:8px;padding-inline-start:18px}
+.systems-graph-detail li{font:10px var(--mono);color:#ccc}
+.systems-workspace input[type=search],.systems-workspace select{max-width:100%;min-height:42px}
+
+
+/* User-authored navigation paths. */
+.systems-route-list{display:grid;gap:9px;padding-inline-start:24px;margin:14px 0}
+.systems-route-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #7775;background:#101015;padding:10px 12px;color:#ddd}
+.systems-route-list li>span{font:11px var(--mono)}
+.systems-route-list .systems-choice-row{display:flex;flex-wrap:wrap;gap:6px}
+.systems-route-list .systems-action{min-height:38px;padding:7px 10px}
+.systems-route-list .systems-action:disabled{opacity:.35;cursor:not-allowed}
+@media(max-width:520px){.systems-route-list li{align-items:stretch;flex-direction:column}.systems-route-list .systems-choice-row>*{flex:1}}
+
+
+/* Cancellable, user-initiated discovery tour. */
+.systems-workspace>.systems-note{line-height:1.8}
+.systems-workspace h4{color:#eee;font-size:clamp(18px,2.5vw,24px);font-weight:400}
+.systems-workspace .systems-choice-row{display:flex;flex-wrap:wrap;gap:8px}
+.systems-workspace .systems-action:disabled{opacity:.35;cursor:not-allowed}
+
+
+/* Searchable quick-action command deck. */
+.systems-command-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.systems-command-item{min-width:0;border:1px solid #7775;background:linear-gradient(145deg,#141419,#0b0b0f);padding:14px}
+.systems-command-item h4{font:14px var(--sans);margin:0 0 7px;color:#eee}
+.systems-command-item p{font:10px/1.7 var(--mono);color:#aaaab3;min-height:34px}
+.systems-command-item .systems-action{min-height:40px}
+@media(max-width:520px){.systems-command-list{grid-template-columns:1fr}}
+
+
+/* Structured user-authored engineering decision journal. */
+.systems-decision-list{display:grid;gap:9px;margin-top:16px}
+.systems-decision-list article{border:1px solid #7775;background:#101015;padding:13px}
+.systems-decision-list h4{margin:0 0 8px;color:#eee}
+.systems-decision-list p{white-space:pre-wrap;overflow-wrap:anywhere;color:#b9b9c2;font:10px/1.7 var(--mono)}
+.systems-decision-list small{color:#888;font:9px var(--mono)}
+.systems-workspace textarea{width:100%;min-height:84px;resize:vertical;background:#101015;color:#eee;border:1px solid #7777;padding:11px;font:11px/1.6 var(--mono)}
+
+
+/* Evidence-led impact records. */
+.systems-workspace input[type=url],.systems-workspace input[type=date]{width:100%;min-height:42px;background:#101015;color:#eee;border:1px solid #7777;padding:10px;font:10px var(--mono)}
+
+
+/* User-selected presentation contexts. */
+html[data-context-mode="reading"] .content-section{max-width:980px;margin-inline:auto}
+html[data-context-mode="reading"] .grain{opacity:.18}
+html[data-context-mode="focus"] .grain{opacity:.12}
+html[data-context-mode="projects"] #work,html[data-context-mode="projects"] #case-studies,html[data-context-mode="projects"] #constellation{border-color:#aaa8}
+html[data-context-mode="identity"] #identity,html[data-context-mode="identity"] #personal-manifesto,html[data-context-mode="identity"] #identity-card{border-color:#aaa8}
+.systems-context-sections{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.systems-context-sections .systems-action{min-height:42px}
+
+
+/* Chronological reconstruction of user-saved local records. */
+.systems-memory-timeline{display:grid;gap:10px;margin-top:14px}
+.systems-memory-timeline article{border:1px solid #7775;background:#101015;padding:13px}
+.systems-memory-timeline h4{margin:0 0 7px;color:#eee}
+.systems-memory-timeline p{white-space:pre-wrap;overflow-wrap:anywhere;color:#b9b9c2;font:10px/1.7 var(--mono)}
+.systems-memory-timeline small{display:block;color:#888;font:9px var(--mono);margin-bottom:8px}
+.systems-memory-timeline .systems-action{min-height:38px}
+
+
+/* Layered project display and deterministic procedural visual field. */
+.systems-holo-card{position:relative;overflow:hidden;min-height:220px;padding:clamp(18px,4vw,32px);border:1px solid #aab7;background:linear-gradient(135deg,rgba(120,120,140,.16),rgba(20,20,28,.96) 52%,rgba(80,70,110,.2));box-shadow:inset 0 0 35px #cbd3ff12,0 18px 50px #0007}
+.systems-holo-card::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 5px,#fff06 6px);pointer-events:none;opacity:.22}
+.systems-holo-card>*{position:relative}
+.systems-holo-card h4{font-size:clamp(24px,4vw,40px);font-weight:400;letter-spacing:-.04em;margin:10px 0}
+.systems-holo-card li{font:10px/1.8 var(--mono);color:#c5c5ce}
+.systems-procedural-world{display:block;width:100%;height:auto;max-height:520px;border:1px solid #7775;background:#09090d}
+.world-background{fill:#09090d}
+.world-connection{stroke:#8f83cc;stroke-opacity:.42;stroke-width:1.2}
+.world-node-dot{fill:#d9d9e3;filter:drop-shadow(0 0 4px #bdb5ff99)}
+.systems-world-alt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 18px;padding-inline-start:20px;font:9px/1.6 var(--mono);color:#aaa}
+@media(max-width:520px){.systems-world-alt{grid-template-columns:repeat(2,minmax(0,1fr))}}

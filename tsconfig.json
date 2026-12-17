@@ -1,1 +1,12 @@
-{"exclude":["dist","public"],"extends":"astro/tsconfigs/strict","compilerOptions":{"allowJs":true,"checkJs":true,"baseUrl":".","paths":{"@/*":["src/*"]}}}
+{
+  "exclude": ["dist", "public", "tests/**/*.mjs"],
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    }
+  }
+}

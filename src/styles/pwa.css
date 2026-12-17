@@ -1,0 +1,4 @@
+/* Extend the existing local offline notice without adding a second PWA surface. */
+.offline-note{bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;max-width:min(560px,calc(100vw - 36px));line-height:1.7;overflow-wrap:anywhere}
+@media(max-width:700px){.offline-note{right:12px;left:12px;bottom:calc(116px + env(safe-area-inset-bottom,0px))!important;max-width:none;font-size:8px;padding:12px}}
+@media(prefers-reduced-motion:reduce){.offline-note{transition:none!important;animation:none!important}}
