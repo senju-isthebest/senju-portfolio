@@ -327,3 +327,13 @@ Validation:
 - High-contrast and larger-text preferences are local to the browser and can be toggled back off.
 - Exact-head CI run 50059807830 passed `npm run check`, `npm run build`, all **9 regression tests**, and both dependency-audit steps; the audit reported **0 vulnerabilities**.
 - Cloudflare Pages preview for commit 3e81612 was still building when this entry was written. Visual, touch, screen-reader and RTL checks remain outstanding because no connected browser session is available.
+
+
+## Slice 11 — VOID dialog keyboard accessibility (2026-12-17)
+
+- Corrected the dialog's initial-focus target: opening a VOID panel now focuses the actual close button, not the non-focusable backdrop.
+- Added a keyboard focus loop so Tab and Shift+Tab remain inside the modal while it is open.
+- Closing by Escape, backdrop, or close button restores focus to the control that opened the panel when that control is still connected.
+- Added regression assertions for the focus target, focus loop, and focus restoration.
+- Exact-head CI passed on `e7d23fa7779742c79c4a88aae4eb1a4a97e1bff7` (Build run **50077266454**): type-check, production build, all nine regression tests, dependency advisory report, and `npm audit --audit-level=moderate`.
+- Cloudflare Pages preview check was still running at the time of this entry; this slice has not received manual browser/device QA.
