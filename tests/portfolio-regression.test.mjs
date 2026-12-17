@@ -100,6 +100,7 @@ test("the project demo gallery provides four accessible local-only samples", () 
 test("world clock updates once per second and clears its timer when the panel closes", () => {
   assert.match(voidExperience, /window\.setInterval\(update,1000\)/);
   assert.match(voidExperience, /clearInterval\(cityClockTimer\)/);
+  assert.match(voidExperience, /if\(cityClockTimer!==null\)\{clearInterval\(cityClockTimer\);cityClockTimer=null;\}\\n   const update/);
   assert.match(voidExperience, /document\.documentElement\.lang==="ar"\?"ar-JO":"en-GB"/);
 });
 
