@@ -57,3 +57,12 @@ html[data-workspace-layout="expanded"] .systems-body{grid-template-columns:minma
 .systems-workspace h4{color:#eee;font-size:clamp(18px,2.5vw,24px);font-weight:400}
 .systems-workspace .systems-choice-row{display:flex;flex-wrap:wrap;gap:8px}
 .systems-workspace .systems-action:disabled{opacity:.35;cursor:not-allowed}
+
+
+/* Searchable quick-action command deck. */
+.systems-command-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.systems-command-item{min-width:0;border:1px solid #7775;background:linear-gradient(145deg,#141419,#0b0b0f);padding:14px}
+.systems-command-item h4{font:14px var(--sans);margin:0 0 7px;color:#eee}
+.systems-command-item p{font:10px/1.7 var(--mono);color:#aaaab3;min-height:34px}
+.systems-command-item .systems-action{min-height:40px}
+@media(max-width:520px){.systems-command-list{grid-template-columns:1fr}}
