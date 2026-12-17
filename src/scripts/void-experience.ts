@@ -86,8 +86,10 @@ document.body.append(overlay);
 const contentNode=overlay.querySelector<HTMLElement>("#void-content");
 const titleNode=overlay.querySelector<HTMLElement>("#void-title");
 let returnFocus:HTMLElement|null=null;
+let cityClockTimer:ReturnType<typeof setInterval>|null=null;
 const closeOverlay=()=>{
  if(!overlay.classList.contains("is-open"))return;
+ if(cityClockTimer!==null){clearInterval(cityClockTimer);cityClockTimer=null;}
  overlay.classList.remove("is-open");
  overlay.setAttribute("aria-hidden","true");
  const target=returnFocus;
@@ -174,6 +176,7 @@ const panels:Record<string,{title:string;html:()=>string}>={
  settings:{title:"Experience settings",html:settingsMarkup}
 };
 const openPanel=(key:string)=>{
+ if(cityClockTimer!==null){clearInterval(cityClockTimer);cityClockTimer=null;}
  if(!overlay.classList.contains("is-open"))returnFocus=document.activeElement instanceof HTMLElement?document.activeElement:null;
  const panel=panels[key]??panels.identity;
  if(titleNode)titleNode.textContent=panel.title;
@@ -183,7 +186,14 @@ const openPanel=(key:string)=>{
  if(key==="world") overlay.querySelectorAll<HTMLButtonElement>("[data-city]").forEach(button=>button.addEventListener("click",()=>{
    const city=cities[Number(button.dataset.city)];
    const output=overlay.querySelector<HTMLElement>("#map-time");
-   if(output&&city){const now=new Intl.DateTimeFormat("en-GB",{timeZone:city[2],hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date());output.textContent=city[0]+" / "+city[1]+" — "+now;}
+   if(!output||!city)return;
+   const update=()=>{
+     const locale=document.documentElement.lang==="ar"?"ar-JO":"en-GB";
+     const now=new Intl.DateTimeFormat(locale,{timeZone:city[2],hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date());
+     output.textContent=city[0]+" / "+city[1]+" — "+now;
+   };
+   update();
+   cityClockTimer=window.setInterval(update,1000);
  }));
  if(key==="settings") bindSettings();
  if(key==="demos") bindDemos();
