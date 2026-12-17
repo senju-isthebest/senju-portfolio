@@ -239,13 +239,13 @@ function renderNavigationPath(host:HTMLElement){
   select.setAttribute("aria-label",t("Choose a portfolio destination","اختر وجهة في البورتفوليو"));
   for(const [id,label] of destinations)select.append(new Option(label,id));
   let route:Array<{id:string;label:string}>=[];
-  try{const raw=JSON.parse(localStorage.getItem(key)??"[]");if(Array.isArray(raw))route=raw.filter((x:any)=>x&&destinations.some(d=>d[0]===x.id)&&typeof x.label==="string").slice(0,9);}catch{route=[];}
+  try{const raw=JSON.parse(localStorage.getItem(key)??"[]");if(Array.isArray(raw)){const seen=new Set<string>();route=raw.filter((x:any)=>x&&destinations.some(d=>d[0]===x.id)&&!seen.has(x.id)&&seen.add(x.id)).slice(0,9).map((x:any)=>({id:x.id,label:destinations.find(d=>d[0]===x.id)![1]}));}}catch{route=[];}
   const save=()=>{try{localStorage.setItem(key,JSON.stringify(route));status.textContent=t("Route saved locally.","تم حفظ المسار محليًا.");}catch{status.textContent=t("Local storage is unavailable.","التخزين المحلي غير متاح.");}};
   const draw=()=>{
     list.replaceChildren();
     route.forEach((stop,index)=>{
       const row=el("li"),label=el("span"),controls=el("div","systems-choice-row"),up=button("↑",()=>{if(index===0)return;[route[index-1],route[index]]=[route[index],route[index-1]];save();draw();}),down=button("↓",()=>{if(index===route.length-1)return;[route[index+1],route[index]]=[route[index],route[index+1]];save();draw();}),remove=button(t("REMOVE","حذف"),()=>{route.splice(index,1);save();draw();}),open=button(t("OPEN","افتح"),()=>{const target=document.getElementById(stop.id);dialog.close();target?.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});});
-      label.textContent=stop.label;up.disabled=index===0;down.disabled=index===route.length-1;controls.append(up,down,remove,open);row.append(label,controls);list.append(row);
+      label.textContent=stop.label;up.setAttribute("aria-label",t("Move "+stop.label+" up","انقل "+stop.label+" للأعلى"));down.setAttribute("aria-label",t("Move "+stop.label+" down","انقل "+stop.label+" للأسفل"));remove.setAttribute("aria-label",t("Remove "+stop.label,"احذف "+stop.label));open.setAttribute("aria-label",t("Open "+stop.label,"افتح "+stop.label));up.disabled=index===0;down.disabled=index===route.length-1;controls.append(up,down,remove,open);row.append(label,controls);list.append(row);
     });
     if(!route.length){const empty=el("li");empty.textContent=t("Your route is empty. Add portfolio destinations to build a personal path.","مسارك فارغ. أضف وجهات من البورتفوليو لبناء مسارك الخاص.");list.append(empty);}
     start.disabled=!route.length;
