@@ -11,6 +11,9 @@ const systemsCss = read("src/styles/void-systems.css");
 const index = read("src/pages/index.astro");
 const pwa = read("src/scripts/pwa.ts");
 const pwaCss = read("src/styles/pwa.css");
+const expansionCss = read("src/styles/expansion.css");
+const signalCss = read("src/styles/signal-expansion.css");
+const atmosphereCss = read("src/styles/atmosphere-expansion.css");
 
 function catalogueRows() {
   const block = systems.match(/const systems:System\[\]=\[([\s\S]*?)\]\.map\(/);
@@ -209,4 +212,16 @@ test("PWA registration, offline feedback and install prompting are capability-ga
   assert.match(pwaCss, /env\(safe-area-inset-bottom/);
   assert.match(pwaCss, /:focus-visible/);
   assert.match(pwaCss, /prefers-reduced-motion:reduce/);
+});
+
+
+test("mobile layouts include phone/tablet breakpoints and coarse-pointer adaptations", () => {
+  assert.match(globalCss, /@media\(max-width:420px\)/);
+  assert.match(globalCss, /@media\(max-width:520px\)/);
+  assert.match(expansionCss, /@media\(max-width:650px\)/);
+  assert.match(signalCss, /@media\(max-width:420px\)/);
+  assert.match(atmosphereCss, /@media\(max-width:440px\)/);
+  assert.match(globalCss, /@media\(hover:none\),\(pointer:coarse\)/);
+  assert.match(globalCss, /touch-action/);
+  assert.match(systemsCss, /@media\(max-width:700px\)\{html\[data-workspace-layout\]/);
 });
