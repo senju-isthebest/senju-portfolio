@@ -387,3 +387,12 @@ test("layered project display uses documented records and procedural world is de
   assert.match(systems, /else if\(active\.mode==="display"\)renderHolographicDisplay\(work\)/);
   assert.match(systems, /else if\(active\.mode==="world"\)renderProceduralWorld\(work\)/);
 });
+
+
+test("skip navigation is the first focusable control after body", () => {
+  const body = index.indexOf("<body>");
+  const skip = index.indexOf('<a class="skip-link"');
+  const intro = index.indexOf('class="intro"', body);
+  assert.ok(body >= 0 && skip > body && intro > skip, "skip link should precede the intro overlay and its Enter button");
+  assert.match(globalCss, /\.skip-link:focus\{transform:translateY\(0\)\}/);
+});
