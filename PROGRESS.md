@@ -246,3 +246,13 @@ Validation:
 - CI for the current interaction-depth commit is queued/running; do not mark this slice CI-verified until its exact SHA passes.
 - Manual keyboard, touch, Arabic/RTL, reduced-motion and browser-storage QA remain outstanding.
 - The systems hub still contains 60 named entries. Each entry routes to a shared functional workspace or an existing implementation; shared workspace types are intentional composition, not 60 wholly separate backends.
+
+
+## Slice 5 — identity, discovery and project navigation
+
+- Identity snapshots now show saved history and allow side-by-side comparison of two user-authored reflections. No profiling or psychological claims are made.
+- Autonomous Discovery Mode now provides a cancellable five-stop tour through existing sections (identity, work, constellation, build log and contact).
+- Hidden Intelligence Protocol documents real shortcuts and the demo terminal's non-shell limitation; it does not imply hidden access or privileged operations.
+- Multi-dimensional project explorer now searches documented name, purpose, stack and status, filters by project type, and links to the exact case-file anchors and project destinations.
+- Project records remain intentionally small and evidence-based. A project's status is editorial portfolio data, not a live uptime assertion.
+- All of the above is implemented in the Ω Systems Hub; current CI and browser-level QA are tracked separately below.
