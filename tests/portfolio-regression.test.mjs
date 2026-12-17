@@ -58,6 +58,14 @@ test("idea canvas supports explicit pointer and select-based node connections", 
   assert.match(systems, /Choose two different existing nodes/);
 });
 
+test("local data export includes canvas connections and workspace preferences", () => {
+  assert.match(systems, /version:2,exportedAt/);
+  assert.match(systems, /canvas:\{nodes:readLocalJson\("senju-void-canvas-v1"\)/);
+  assert.match(systems, /connections:readLocalJson\("senju-void-canvas-connections-v1"\)/);
+  assert.match(systems, /experiencePreset:readLocalText\("senju-preset-choice"/);
+  assert.match(systems, /workspaceLayout:readLocalText\("senju-workspace-layout"/);
+});
+
 test("local archive supports editing saved titles and bodies without changing their timestamps", () => {
   assert.match(systems, /EDIT/);
   assert.match(systems, /Edit note title/);
