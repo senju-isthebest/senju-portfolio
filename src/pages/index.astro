@@ -5,6 +5,7 @@ import "../styles/archive-expansion.css";
 import "../styles/signal-expansion.css";
 import "../styles/atmosphere-expansion.css";
 import "../styles/void-systems.css";
+import "../styles/pwa.css";
 ---
 <!doctype html>
 <html lang="en">
@@ -15,6 +16,7 @@ import "../styles/void-systems.css";
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"/><title>SENJU — VOID / Ω</title>
 </head>
 <body>
+<aside class="network-status" id="network-status" role="status" aria-live="polite" aria-atomic="true" hidden><span data-network-message></span><button id="install-app" type="button" hidden>INSTALL APP</button></aside>
 <div class="grain" aria-hidden="true"></div>
 <div class="custom-cursor" id="custom-cursor" aria-hidden="true"></div>
 <div class="intro" id="intro">
@@ -178,5 +180,5 @@ import "../styles/void-systems.css";
 <footer class="site-footer"><a class="footer-mark" href="#home">SENJU <span>Ω</span></a><span>DESIGNED IN THE VOID / BUILT WITH INTENT · LOCAL-FIRST EXPERIENCE</span><span>© 2026 SENJU</span><a href="#home" class="back-top">BACK TO TOP ↑</a></footer>
 <script>import "../scripts/site"; import "../scripts/void-experience"; import "../scripts/expansion"; import "../scripts/archive-expansion"; import "../scripts/signal-expansion"; import "../scripts/atmosphere-expansion";</script>
 <script>import "../scripts/privacy";</script>
-<script>import "../scripts/void-systems";</script>
+<script>import "../scripts/void-systems"; import "../scripts/pwa";</script>
 </body></html>
