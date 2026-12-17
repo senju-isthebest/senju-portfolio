@@ -1,4 +1,4 @@
-type Mode="reflect"|"compare"|"timeline"|"canvas"|"archive"|"challenge"|"matrix"|"preset"|"explore"|"graph"|"path";
+type Mode="reflect"|"compare"|"timeline"|"canvas"|"archive"|"challenge"|"matrix"|"preset"|"explore"|"graph"|"path"|"tour";
 type System={name:string;group:string;description:string;mode:Mode;existing?:string};
 const systems:System[]=[
 ["AI Identity Assistant","Identity","A transparent local reflection guide; no AI service or invented facts.","reflect"],
@@ -58,7 +58,7 @@ const systems:System[]=[
 ["Personal Universe Map","Universe","Navigate project and idea constellation from one map.","explore","#constellation"],
 ["Interactive Data Sculpture","Universe","Shape a local visual arrangement from user-created data points.","canvas"],
 ["Neural Navigation Paths","Control","Build a personal route through selected portfolio sections.","explore"],
-["Autonomous Discovery Mode","Discovery","Offer a cancellable guided tour through existing features.","challenge"],
+["Autonomous Discovery Mode","Discovery","Offer a cancellable guided tour through existing features.","tour"],
 ["The Infinite Archive","Archive","Search, edit and export local notes with a visible storage limit.","archive","#time-capsule"],
 ["Ω — Singularity Experience","Atmosphere","Synthesize identity, projects, knowledge, archive and visual layers.","preset"]
 ].map(([name,group,description,mode,existing])=>({name:String(name),group:String(group),description:String(description),mode:mode as Mode,existing:existing?String(existing):undefined}));
@@ -232,6 +232,24 @@ function renderTimeline(host:HTMLElement){
   }
   
 
+
+function renderDiscoveryTour(host:HTMLElement){
+  const stops=[
+    {id:"identity",title:t("Identity / the signal","الهوية / الإشارة"),body:t("Begin with the personal identity, manifesto and the ideas behind this space.","ابدأ بالهوية الشخصية والبيان والأفكار التي تقف خلف هذه المساحة.")},
+    {id:"work",title:t("Selected work / the builds","الأعمال / المشاريع"),body:t("Explore the documented projects and their case files.","استكشف المشاريع الموثقة وملفاتها التفصيلية.")},
+    {id:"capabilities",title:t("Capabilities / the craft","القدرات / المهارات"),body:t("Review the documented capabilities and evidence without inferred proficiency scores.","راجع القدرات والأدلة الموثقة دون درجات مهارة مستنتجة.")},
+    {id:"stack",title:t("Technology / the tools","التقنيات / الأدوات"),body:t("See the technologies recorded across the portfolio.","اطّلع على التقنيات المسجلة في البورتفوليو.")},
+    {id:"constellation",title:t("Constellation / connections","الكوكبة / الروابط"),body:t("Explore the relationships between the featured projects.","استكشف الروابط بين المشاريع المعروضة.")},
+    {id:"build-log",title:t("Build log / the evolution","سجل البناء / التطور"),body:t("Follow the documented decisions and changes over time.","تابع القرارات والتغييرات الموثقة عبر الزمن.")},
+    {id:"contact",title:t("Contact / the signal out","التواصل / الإشارة للخارج"),body:t("Reach the contact section when you are ready.","انتقل إلى قسم التواصل عندما تكون مستعدًا.")}
+  ];
+  let index=0;
+  const count=el("p","systems-note"),title=el("h4"),body=el("p"),actions=el("div","systems-choice-row"),back=button(t("BACK","السابق"),()=>{index=Math.max(0,index-1);draw();}),next=button(t("NEXT","التالي"),()=>{index=Math.min(stops.length-1,index+1);draw();}),open=button(t("OPEN THIS SECTION","افتح هذا القسم"),()=>{const target=document.getElementById(stops[index].id);dialog.close();target?.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});}),cancel=button(t("CANCEL TOUR","إلغاء الجولة"),()=>{host.replaceChildren();const note=el("p","systems-note");note.textContent=t("Tour cancelled. Your saved data was not changed.","تم إلغاء الجولة. لم تتغير بياناتك المحفوظة.");host.append(note);});
+  const draw=()=>{const stop=stops[index];count.textContent=t("DISCOVERY "+(index+1)+" / "+stops.length,"الاكتشاف "+(index+1)+" / "+stops.length);title.textContent=stop.title;body.textContent=stop.body;back.disabled=index===0;next.disabled=index===stops.length-1;next.textContent=index===stops.length-1?t("FINISH","إنهاء"):t("NEXT","التالي");};
+  back.setAttribute("aria-label",t("Previous discovery step","خطوة الاكتشاف السابقة"));next.setAttribute("aria-label",t("Next discovery step","خطوة الاكتشاف التالية"));
+  actions.append(back,next,open,cancel);host.append(count,title,body,actions);draw();
+}
+
 function renderNavigationPath(host:HTMLElement){
   const key="senju-void-navigation-path-v1";
   const destinations=[["identity",t("Identity","الهوية")],["work",t("Selected work","الأعمال")],["capabilities",t("Capabilities","المهارات")],["stack",t("Technology stack","التقنيات")],["status",t("Live status","الحالة")],["case-studies",t("Case studies","دراسات المشاريع")],["constellation",t("Project constellation","كوكبة المشاريع")],["build-log",t("Build log","سجل البناء")],["contact",t("Contact","التواصل")]];
@@ -283,7 +301,7 @@ function renderKnowledgeGraph(host:HTMLElement){
   host.append(intro,search,techFilter,summary,grid,detail);draw();
 }
 
-function renderDetail(){detail.replaceChildren();status.textContent="";const tag=el("span","systems-kicker"),h=el("h3"),p=el("p","systems-description");tag.textContent=active.group.toUpperCase();h.textContent=active.name;p.textContent=active.description;detail.append(tag,h,p);if(active.existing)detail.append(button("OPEN EXISTING IMPLEMENTATION ↗",()=>{dialog.close();document.querySelector(active.existing!)?.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});}));const work=el("div","systems-workspace");detail.append(work);if(active.mode==="reflect")renderReflect(work);else if(active.mode==="compare")renderCompare(work);else if(active.mode==="timeline")renderTimeline(work);else if(active.mode==="canvas")renderCanvas(work);else if(active.mode==="archive")renderArchive(work);else if(active.mode==="challenge")renderChallenge(work);else if(active.mode==="matrix")renderMatrix(work);else if(active.mode==="graph")renderKnowledgeGraph(work);else if(active.mode==="path")renderNavigationPath(work);else if(active.mode==="preset")renderPreset(work);else renderExplore(work);detail.append(button("SAVE THIS SYSTEM NOTE",()=>saveRecord(active.name,active.description)));}
+function renderDetail(){detail.replaceChildren();status.textContent="";const tag=el("span","systems-kicker"),h=el("h3"),p=el("p","systems-description");tag.textContent=active.group.toUpperCase();h.textContent=active.name;p.textContent=active.description;detail.append(tag,h,p);if(active.existing)detail.append(button("OPEN EXISTING IMPLEMENTATION ↗",()=>{dialog.close();document.querySelector(active.existing!)?.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});}));const work=el("div","systems-workspace");detail.append(work);if(active.mode==="reflect")renderReflect(work);else if(active.mode==="compare")renderCompare(work);else if(active.mode==="timeline")renderTimeline(work);else if(active.mode==="canvas")renderCanvas(work);else if(active.mode==="archive")renderArchive(work);else if(active.mode==="challenge")renderChallenge(work);else if(active.mode==="matrix")renderMatrix(work);else if(active.mode==="graph")renderKnowledgeGraph(work);else if(active.mode==="path")renderNavigationPath(work);else if(active.mode==="tour")renderDiscoveryTour(work);else if(active.mode==="preset")renderPreset(work);else renderExplore(work);detail.append(button("SAVE THIS SYSTEM NOTE",()=>saveRecord(active.name,active.description)));}
 launch.addEventListener("click",()=>{dialog.showModal();search.focus();});document.addEventListener("keydown",e=>{const k=e as KeyboardEvent;if((k.ctrlKey||k.metaKey)&&k.shiftKey&&k.key.toLowerCase()==="o"){k.preventDefault();dialog.showModal();search.focus();}});close.addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});search.addEventListener("input",renderList);
 savedButton.addEventListener("click",()=>{active={name:"Local Archive",group:"Archive",description:"Search saved records stored in this browser.",mode:"archive"};renderList();renderDetail();});
 exportButton.addEventListener("click",()=>{const readLocalJson=(key:string)=>{try{return JSON.parse(localStorage.getItem(key)??"null");}catch{return null;}},readLocalText=(key:string,fallback:string)=>{try{return localStorage.getItem(key)??fallback;}catch{return fallback;}};const data={version:2,exportedAt:new Date().toISOString(),records:read(),systems:systems.map(s=>({name:s.name,group:s.group})),canvas:{nodes:readLocalJson("senju-void-canvas-v1")??[],connections:readLocalJson("senju-void-canvas-connections-v1")??[]},preferences:{theme:readLocalText("senju-theme","void"),experiencePreset:readLocalText("senju-preset-choice","void"),workspaceLayout:readLocalText("senju-workspace-layout","expanded")}};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=el("a");a.href=url;a.download="senju-void-systems.json";a.click();URL.revokeObjectURL(url);});
