@@ -65,8 +65,14 @@ const draw = (now: number) => {
   }
   raf=requestAnimationFrame(draw);
 };
-const startParticles=()=>{if(!raf&&!reducedMotion.matches&&root.dataset.ambient==="on")raf=requestAnimationFrame(draw);};
+const startParticles=()=>{if(!raf&&!reducedMotion.matches&&root.dataset.effects!=="reduced"&&root.dataset.ambient==="on")raf=requestAnimationFrame(draw);};
 const stopParticles=()=>{if(raf)cancelAnimationFrame(raf);raf=0;};
+reducedMotion.addEventListener("change",event=>{
+  if(event.matches){stopParticles();return;}
+  lastFrame=0;
+  frameSamples=[];
+  startParticles();
+});
 const particleObserver=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);if(visible)startParticles();else stopParticles();});
 particleObserver.observe(document.body);
 window.addEventListener("resize",resize,{passive:true});
