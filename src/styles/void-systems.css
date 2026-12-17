@@ -27,3 +27,16 @@ html[data-workspace-layout="expanded"] .systems-body{grid-template-columns:minma
 
 .systems-status-summary{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 12px}
 .systems-status-summary span{border:1px solid #8884;padding:7px 9px;font:9px/1.5 var(--mono);color:#aaaab3}
+
+
+/* Evidence-derived project / technology graph: responsive and keyboard operable. */
+.systems-graph-node{border:1px solid #7775;background:linear-gradient(145deg,#141419,#0b0b0f);padding:14px;min-width:0}
+.systems-graph-node h4{margin:0 0 7px;font:15px var(--sans);color:#eee}
+.systems-graph-node p{margin:6px 0;color:#a8a8b2;font:10px/1.7 var(--mono);overflow-wrap:anywhere}
+.systems-graph-node .systems-action{min-height:40px;margin-top:8px}
+.systems-graph-detail{margin-top:14px;padding:14px;border:1px solid #9995;background:#101015}
+.systems-graph-detail:empty{display:none}
+.systems-graph-detail h4{margin:0 0 8px}
+.systems-graph-detail ul{display:flex;flex-wrap:wrap;gap:8px;padding-inline-start:18px}
+.systems-graph-detail li{font:10px var(--mono);color:#ccc}
+.systems-workspace input[type=search],.systems-workspace select{max-width:100%;min-height:42px}
