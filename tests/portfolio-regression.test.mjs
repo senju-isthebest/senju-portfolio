@@ -5,6 +5,8 @@ import test from "node:test";
 const root = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
 const systems = read("src/scripts/void-systems.ts");
+const voidExperience = read("src/scripts/void-experience.ts");
+const globalCss = read("src/styles/global.css");
 const systemsCss = read("src/styles/void-systems.css");
 const index = read("src/pages/index.astro");
 
@@ -81,4 +83,16 @@ test("the dependency tree pins the audited Astro and patched CSS parser versions
   const packageJson = JSON.parse(read("package.json"));
   assert.equal(packageJson.dependencies.astro, "7.5.1");
   assert.equal(packageJson.overrides["css-what"], "8.1.0");
+});
+
+test("the project demo gallery provides four accessible local-only samples", () => {
+  assert.match(voidExperience, /demosMarkup/);
+  assert.match(voidExperience, /data-void-open="demos"/);
+  assert.match(voidExperience, /data-demo-command/);
+  assert.match(voidExperience, /data-demo-theme-choice/);
+  assert.match(voidExperience, /demo-specimen-input/);
+  assert.match(voidExperience, /No Discord request is sent/);
+  assert.match(voidExperience, /do not change project data or contact external services/);
+  assert.match(globalCss, /\.demo-gallery/);
+  assert.match(globalCss, /prefers-reduced-motion:reduce/);
 });
