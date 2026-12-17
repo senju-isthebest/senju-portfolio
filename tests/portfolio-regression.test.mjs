@@ -364,3 +364,13 @@ test("identity reflection guide offers prompts without claiming remote AI or inf
   assert.match(systems, /not an AI model, psychological assessment or inferred profile/);
   assert.match(systems, /host\.append\(label,input,choices,prompts,save,note/);
 });
+
+
+test("logic challenges and hidden protocol expose bounded puzzles and documented shortcuts", () => {
+  assert.match(systems, /function renderChallenge/);
+  assert.match(systems, /Hidden Intelligence Protocol/);
+  assert.match(systems, /Ctrl \/ Cmd \+ K opens the command palette/);
+  assert.match(systems, /does not execute shell commands/);
+  assert.match(systems, /CHECK ANSWER/);
+  assert.match(systems, /evaluate\(\)/);
+});
