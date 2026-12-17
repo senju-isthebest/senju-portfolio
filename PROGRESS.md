@@ -171,7 +171,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 51 | Procedural Visual Worlds | Not started or unaudited |
 | 52 | Project Universe Generator | Not started or unaudited |
 | 53 | Cross-Project Intelligence | Partial |
-| 54 | Digital Legacy System | Partial: version 2 JSON export includes archive records, canvas nodes and links, plus theme / workspace preferences; full restore is not yet supported |
+| 54 | Digital Legacy System | Partial: version 2 JSON export/import restores archive records, canvas nodes/links and theme / preset / layout preferences; browser round-trip QA pending |
 | 55 | Personal Universe Map | Partial |
 | 56 | Interactive Data Sculpture | Not started or unaudited |
 | 57 | Neural Navigation Paths | Not started or unaudited |
@@ -418,3 +418,14 @@ Validation:
 - The existing archive import still restores archive records only. Full round-trip restoration of canvas and preferences is intentionally not claimed yet.
 - Updated Digital Legacy System to Partial with a precise export scope.
 - Exact-head CI passed on `575bc782a4575bb26ae7a2aa034cd698d46765ea` (Build run **50080348248**): type-check, production build, all **18 regression tests**, dependency advisory report and `npm audit --audit-level=moderate`.
+
+
+## Slice 20 — full version 2 backup restoration (2026-12-17)
+
+- Extended backup import so version 2 exports restore archive records, idea-canvas nodes, explicit connections, theme, experience preset and workspace layout.
+- Import validates node coordinates and labels, caps nodes at 100, rejects invalid/self/out-of-range edges and deduplicates reversed duplicate links.
+- Theme, preset and layout values are restricted to known options before applying them.
+- Legacy array / version 1 archive backups remain supported as records-only imports.
+- Replacement still requires explicit confirmation. If the archive is saved but optional canvas/preference storage fails, the UI reports the partial restore rather than claiming full success.
+- Updated Digital Legacy System to Partial with full v2 round-trip support; actual browser round-trip QA remains pending.
+- Exact-head CI passed on `7af44d9c19f0159093c5bdeef5be4f6cee21d413` (Build run **50080913253**): type-check, production build, all **19 regression tests**, dependency advisory report and `npm audit --audit-level=moderate`.
