@@ -243,7 +243,8 @@ Implemented in the current PR head:
 
 Validation:
 - Previous latest CI passed for archive work at `973ca76610da65f9ca8ffea9c571c7325715feb1`.
-- CI for the current interaction-depth commit is queued/running; do not mark this slice CI-verified until its exact SHA passes.
+- CI passed for the identity/discovery/archive-continuity head `eca2a08dfabbbdc6408d32de253dc4df879ad9f5` (Build run 50051190852, including `npm install`, `npm run check`, and `npm run build`).
+- The later UX-polish commit `6a2c56987d44c8715244543d99fce0df95e545d4` has not yet returned a workflow run; do not claim that exact SHA is CI-verified.
 - Manual keyboard, touch, Arabic/RTL, reduced-motion and browser-storage QA remain outstanding.
 - The systems hub still contains 60 named entries. Each entry routes to a shared functional workspace or an existing implementation; shared workspace types are intentional composition, not 60 wholly separate backends.
 
@@ -264,3 +265,12 @@ Validation:
 - Migration validates legacy record shapes, deduplicates against existing hub records, sorts newest-first, caps the combined archive at 80 entries, and writes a migration marker only after the destination write succeeds.
 - The older key is left intact as a safety copy; subsequent hub edits operate on the migrated hub archive.
 - Browser verification of migration with real pre-existing localStorage data is still pending.
+
+
+## Slice 7 — interaction polish
+
+- Timeline range now controls the number of built-in portfolio phases shown without hiding user-entered milestones.
+- Timeline date defaults to the user's local calendar date (not a UTC date slice), and title/date controls have accessible names.
+- Logic challenges can be submitted with Enter as well as the visible check button.
+- Local archive search, privacy notice, save/import/export labels, prompts, confirmations and feedback now use the active English/Arabic locale.
+- CI for this exact slice is pending/not yet returned; browser interaction QA is still required.
