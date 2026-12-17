@@ -374,3 +374,16 @@ test("logic challenges and hidden protocol expose bounded puzzles and documented
   assert.match(systems, /CHECK ANSWER/);
   assert.match(systems, /evaluate\(\)/);
 });
+
+
+test("layered project display uses documented records and procedural world is deterministic", () => {
+  assert.match(systems, /function renderHolographicDisplay/);
+  assert.match(systems, /Technology layer/);
+  assert.match(systems, /Portfolio-recorded status; not a live uptime probe/);
+  assert.match(systems, /function renderProceduralWorld/);
+  assert.match(systems, /2166136261/);
+  assert.match(systems, /nearest-neighbour links/);
+  assert.match(systems, /not a map of real infrastructure or project dependencies/);
+  assert.match(systems, /else if\(active\.mode==="display"\)renderHolographicDisplay\(work\)/);
+  assert.match(systems, /else if\(active\.mode==="world"\)renderProceduralWorld\(work\)/);
+});
