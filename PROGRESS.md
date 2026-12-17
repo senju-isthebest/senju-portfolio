@@ -119,11 +119,11 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | # | System | Status |
 |---|---|---|
 | 1 | AI Identity Assistant | Not started or unaudited |
-| 2 | Interactive Developer DNA | Partial: per-project technology strands, rendering tested |
-| 3 | Personal Knowledge Graph | Partial |
+| 2 | Interactive Developer DNA | Partial: interactive project/technology graph derived from documented stacks; browser QA pending |
+| 3 | Personal Knowledge Graph | Partial: interactive project/technology relationship explorer; no inferred dependencies |
 | 4 | Dynamic Project Storytelling | Not started or unaudited |
 | 5 | Project Comparison Engine | Partial |
-| 6 | Technology Compatibility Matrix | Partial |
+| 6 | Technology Compatibility Matrix | Partial: shared documented technology labels are shown; compatibility is explicitly not inferred |
 | 7 | Interactive Skill Tree | Tested: keyboard open; evidence is project use |
 | 8 | Skill Progression Timeline | Partial: dated user-entered milestones with optional evidence notes and validated HTTP/HTTPS source links; no inferred proficiency scores |
 | 9 | Personal Command Center | Partial |
@@ -140,11 +140,11 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 20 | VOID Experience Presets | Partial |
 | 21 | Adaptive Identity Engine | Not started or unaudited |
 | 22 | Interactive Thought Map | Partial: local nodes with explicit keyboard/select and pointer-based connections |
-| 23 | Project DNA Analyzer | Not started or unaudited |
+| 23 | Project DNA Analyzer | Partial: interactive documented purpose, status, category and technology explorer |
 | 24 | Code Philosophy Showcase | Not started or unaudited |
 | 25 | System Architecture Simulator | Not started or unaudited |
 | 26 | Technology Evolution Tracker | Not started or unaudited |
-| 27 | Interactive Knowledge Constellation | Not started or unaudited |
+| 27 | Interactive Knowledge Constellation | Partial: project/technology graph with search and inspect actions |
 | 28 | Multi-Project Connection Engine | Partial: user-created local links between canvas nodes; project-specific schemas remain open |
 | 29 | Dynamic Experience Generator | Not started or unaudited |
 | 30 | Personal Digital Twin | Not started or unaudited |
@@ -163,16 +163,16 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 43 | Interactive Reality Layers | Not started or unaudited |
 | 44 | Infinite Canvas | Partial |
 | 45 | Holographic Project Display | Not started or unaudited |
-| 46 | Living Code Constellation | Not started or unaudited |
+| 46 | Living Code Constellation | Partial: technology strands connect projects only where labels match |
 | 47 | Temporal Navigation System | Not started or unaudited |
 | 48 | Memory Reconstruction Engine | Not started or unaudited |
 | 49 | Interactive Signal Network | Partial: explicit local node connections with duplicate/self-link validation |
 | 50 | Dynamic Environment Composer | Not started or unaudited |
 | 51 | Procedural Visual Worlds | Not started or unaudited |
-| 52 | Project Universe Generator | Not started or unaudited |
-| 53 | Cross-Project Intelligence | Partial |
+| 52 | Project Universe Generator | Partial: project universe view is derived from the four documented project records |
+| 53 | Cross-Project Intelligence | Partial: shared technology labels and related project inspection |
 | 54 | Digital Legacy System | Partial: version 2 JSON export/import restores archive records, canvas nodes/links and theme / preset / layout preferences; browser round-trip QA pending |
-| 55 | Personal Universe Map | Partial |
+| 55 | Personal Universe Map | Partial: searchable project/technology relationship view |
 | 56 | Interactive Data Sculpture | Not started or unaudited |
 | 57 | Neural Navigation Paths | Not started or unaudited |
 | 58 | Autonomous Discovery Mode | Not started or unaudited |
@@ -447,3 +447,13 @@ Validation:
 - Updated Adaptive Mobile Experience from Needs inspection to Present, untested. This is a source-presence finding only, not a claim of successful phone testing.
 - Added regression assertions for the responsive breakpoints, coarse-pointer rules and mobile workspace override.
 - Real device checks at narrow and wide phone widths, tablet widths, orientation changes, browser chrome / dynamic viewport behavior and touch target usability remain outstanding.
+
+
+## Slice 23 — evidence-derived project knowledge graph (2026-12-17)
+
+- Added an interactive project / technology graph workspace to the Ω Systems Hub, shared by the Developer DNA, Personal Knowledge Graph, Technology Compatibility, Project DNA, Knowledge Constellation, Living Code Constellation, Project Universe, Cross-Project Intelligence and Personal Universe Map entries.
+- The graph derives technology nodes and project relationships only from the existing four documented project records. Search and technology filters narrow the project set; Inspect reveals each project's documented stack and projects sharing exact technology labels.
+- Explicitly labels the graph as an evidence-derived overlap view: shared labels do not prove compatibility, architecture dependency, deployment health or runtime integration.
+- Added responsive, keyboard-operable project cards and accessible search/filter controls, plus regression coverage.
+- Updated nine corresponding matrix rows from unaudited/partial descriptions to reflect the actual shared implementation.
+- Browser interaction and visual QA remain outstanding; the catalogue entries share one implementation rather than claiming nine separate engines.
