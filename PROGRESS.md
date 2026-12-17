@@ -94,7 +94,7 @@ Supersedes earlier notes about the missing list. Based on a rendered-section and
 | 59 | Reading Mode | Present, untested |
 | 60 | Accessibility Controls | Partial: reading, reduced effects, keyboard focus, high contrast and larger-text controls; comprehensive browser QA remains |
 | 61 | Reduced Effects Toggle | Partial |
-| 62 | Adaptive Mobile Experience | Needs inspection |
+| 62 | Adaptive Mobile Experience | Present, untested: responsive breakpoints from 420px to 900px, coarse-pointer overrides, touch handling and a single-column mobile Ω workspace; real-device QA remains pending |
 | 63 | Advanced Responsive Layouts | Present, untested: responsive breakpoints across core and expansion styles |
 | 64 | PWA Expansion | Partial: registered service worker, install-prompt handling when supported, and safe-area-aware mobile status UI; installability still depends on browser/platform requirements |
 | 65 | Offline Experience | Partial: service worker now registers on secure contexts, serves cached shell/offline fallback, and announces connection changes; real offline browser verification remains pending |
@@ -439,3 +439,11 @@ Validation:
 - The install prompt is capability-gated; unsupported browsers do not see a nonfunctional install button.
 - Source-level regression coverage checks registration, connection feedback, install-event gating, safe-area styling and page integration.
 - Browser verification is still required for first-visit caching, offline reload, install prompts on supported Android/desktop browsers, iOS manual install guidance, and service-worker update lifecycle. These remain Partial until exercised on real browsers/devices.
+
+
+## Slice 22 — responsive mobile source audit (2026-12-17)
+
+- Re-audited the existing responsive styles instead of treating the feature as missing: the core and expansion styles include narrow-phone through tablet breakpoints, coarse-pointer rules, touch-aware controls and a single-column mobile Ω workspace.
+- Updated Adaptive Mobile Experience from Needs inspection to Present, untested. This is a source-presence finding only, not a claim of successful phone testing.
+- Added regression assertions for the responsive breakpoints, coarse-pointer rules and mobile workspace override.
+- Real device checks at narrow and wide phone widths, tablet widths, orientation changes, browser chrome / dynamic viewport behavior and touch target usability remain outstanding.
