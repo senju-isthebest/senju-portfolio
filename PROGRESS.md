@@ -347,3 +347,12 @@ Validation:
 - Added regression coverage for the update interval, locale selection, and timer cleanup on city changes and panel close.
 - Exact-head CI passed on `53b1ec5d139481a52ddc7ce9ba130cb42ab9a4a7` (Build run **50077731789**): type-check, production build, all ten regression tests, dependency advisory report, and `npm audit --audit-level=moderate`.
 - Cloudflare Pages preview was still deploying at the time of this entry; live browser/device interaction checks remain outstanding.
+
+
+## Slice 13 — skip-navigation order (2026-12-17)
+
+- Moved the skip-to-content link ahead of the site header so it is the first keyboard-accessible control in document order.
+- Preserved the existing focus-reveal styling and the `#home` destination.
+- Added a regression assertion that the skip link precedes the site header.
+- Exact-head CI passed on `110de9a249793c0a3d4ab2dc4a5c1d55969a0d05` (Build run **50078037113**): `npm install`, `npm run check`, `npm run build`, all **12 regression tests**, dependency advisory report, and `npm audit --audit-level=moderate`.
+- Cloudflare Pages branch preview check also passed for this commit. This confirms preview deployment, not manual visual or device QA.
