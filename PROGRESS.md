@@ -134,7 +134,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 14 | Custom Workspace Layouts | Partial: persistent compact, focused and expanded Ω hub layouts with mobile override |
 | 15 | Multi-Layer Navigation | Not started or unaudited |
 | 16 | Interactive Timeline Explorer | Not started or unaudited |
-| 17 | Digital Memory Gallery | Partial: saved entries; save, reload and delete tested |
+| 17 | Digital Memory Gallery | Partial: local save, search, edit, delete, JSON import and export; browser interaction QA pending |
 | 18 | Personal Archive Search | Partial: entries indexed by palette search, untested |
 | 19 | Dynamic Status Console | Partial: counts and filters the documented project states; explicitly not a live uptime monitor |
 | 20 | VOID Experience Presets | Partial |
@@ -388,3 +388,12 @@ Validation:
 - Updated the 60-system matrix: Dynamic Status Console is now Partial.
 - Exact-head CI passed on `93a7ef171caa9b08d8e8318abeafde33bdd9f45f` (Build run **50079410421**): type-check, production build, all **15 regression tests**, dependency advisory report and `npm audit --audit-level=moderate`.
 - Browser interaction and responsive QA remain outstanding.
+
+
+## Slice 17 — editable local memory gallery (2026-12-17)
+
+- Added an Edit action to each saved archive record. Users can update the title and body without changing the original timestamp.
+- Editing validates title length and body length against the archive's existing limits, preserves local-only storage and reports write failures.
+- Existing search, delete, JSON import/export, migration and 80-record cap remain in place.
+- Updated Digital Memory Gallery to Partial with edit support; real-browser persistence and import/export interaction QA remains outstanding.
+- Exact-head CI passed on `fc5013ffbd268f452e3450494fff9ac69f527394` (Build run **50079681921**): type-check, production build, all **16 regression tests**, dependency advisory report and `npm audit --audit-level=moderate`.
