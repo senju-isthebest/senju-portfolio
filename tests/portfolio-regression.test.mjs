@@ -97,6 +97,12 @@ test("the project demo gallery provides four accessible local-only samples", () 
   assert.match(globalCss, /prefers-reduced-motion:reduce/);
 });
 
+test("world clock updates once per second and clears its timer when the panel closes", () => {
+  assert.match(voidExperience, /window\.setInterval\(update,1000\)/);
+  assert.match(voidExperience, /clearInterval\(cityClockTimer\)/);
+  assert.match(voidExperience, /document\.documentElement\.lang==="ar"\?"ar-JO":"en-GB"/);
+});
+
 test("VOID dialog moves focus into the dialog, traps Tab, and restores the opener", () => {
   assert.match(voidExperience, /let returnFocus:HTMLElement\|null=null/);
   assert.match(voidExperience, /button\[data-void-close\]/);
