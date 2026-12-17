@@ -274,3 +274,12 @@ Validation:
 - Logic challenges can be submitted with Enter as well as the visible check button.
 - Local archive search, privacy notice, save/import/export labels, prompts, confirmations and feedback now use the active English/Arabic locale.
 - CI for this exact slice is pending/not yet returned; browser interaction QA is still required.
+
+
+## Slice 8 — systems hub accessibility polish
+
+- Added explicit high-contrast keyboard focus outlines to hub controls and the floating launcher.
+- Raised minimum touch target heights for filters, system entries and action buttons.
+- Added manipulation touch behavior for buttons and applied reduced-motion overrides across the full hub, not only the launcher.
+- Set a dark native control color scheme to keep date, select and form controls consistent with the Obsidian interface.
+- CI for this exact slice is pending; verify its exact SHA before marking it complete. Browser-based touch, keyboard and reduced-motion checks remain open.
