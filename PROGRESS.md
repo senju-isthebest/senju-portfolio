@@ -142,7 +142,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 22 | Interactive Thought Map | Partial: local nodes with explicit keyboard/select and pointer-based connections |
 | 23 | Project DNA Analyzer | Partial: interactive documented purpose, status, category and technology explorer |
 | 24 | Code Philosophy Showcase | Not started or unaudited |
-| 25 | System Architecture Simulator | Not started or unaudited |
+| 25 | System Architecture Simulator | Partial: generic illustrative client/application/data/external-service scaffold on the editable local canvas; not a model of any real project's architecture |
 | 26 | Technology Evolution Tracker | Not started or unaudited |
 | 27 | Interactive Knowledge Constellation | Partial: project/technology graph with search and inspect actions |
 | 28 | Multi-Project Connection Engine | Partial: user-created local links between canvas nodes; project-specific schemas remain open |
@@ -508,3 +508,11 @@ Validation:
 - Updated SEO and Open Graph quality-check rows to distinguish source-level metadata coverage from external crawler and social-card rendering checks.
 - Exact-head CI for README and all current implementation changes passed on 89a384d25afd09e3a141bae5d02f841e97e8acb5 (Build run 50087697654): Astro/TypeScript check, production build, 27/27 regression tests, dependency advisory report and npm audit with 0 vulnerabilities.
 - The 20-item QA matrix remains open where browser, device, browser-engine or deployment verification is required; CI is not treated as a substitute for those checks.
+
+
+## Slice 30 — illustrative architecture scaffold (2026-12-17)
+
+- Added an optional generic architecture starter to the local canvas with example client, application, data-store and external-service nodes.
+- The scaffold is offered only on an empty canvas; existing user work is never overwritten.
+- Labels and UI copy explicitly identify it as illustrative and require replacement with verified architecture details before being treated as a real system diagram.
+- Added regression coverage and updated the System Architecture Simulator status.
