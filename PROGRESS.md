@@ -175,7 +175,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 55 | Personal Universe Map | Partial: searchable project/technology relationship view |
 | 56 | Interactive Data Sculpture | Not started or unaudited |
 | 57 | Neural Navigation Paths | Partial: persistent local route builder with keyboard-operable controls |
-| 58 | Autonomous Discovery Mode | Not started or unaudited |
+| 58 | Autonomous Discovery Mode | Partial: seven-step user-initiated tour through known sections, with back/next/open/cancel controls; browser QA pending |
 | 59 | The Infinite Archive | Partial: local notes, capped at 80, exportable; validated JSON backup restore added, browser-tested pending |
 | 60 | Ω — Singularity Experience | Not started or unaudited |
 
@@ -483,3 +483,12 @@ Validation:
 - Imported local route data is restricted to known section IDs and capped at nine stops; arbitrary selectors and external URLs are never accepted.
 - Added responsive controls and regression coverage for route validation, ordering and persistence.
 - Four catalogue entries share this route-builder implementation; they are not counted as four independent engines. Real browser keyboard/touch testing remains pending.
+
+
+## Slice 27 — cancellable discovery tour (2026-12-17)
+
+- Added a seven-step guided tour through verified sections: identity, work, capabilities, technology stack, constellation, build log and contact.
+- The tour is user-initiated, bounded, and cancellable; users can move backward/forward or open the current section explicitly.
+- Reduced-motion preference is respected when opening a section. No autonomous navigation or background actions occur.
+- Added regression coverage and updated the Autonomous Discovery Mode row.
+- Keyboard and touch interaction still require browser QA.
