@@ -98,3 +98,17 @@ html[data-context-mode="identity"] #identity,html[data-context-mode="identity"] 
 .systems-memory-timeline p{white-space:pre-wrap;overflow-wrap:anywhere;color:#b9b9c2;font:10px/1.7 var(--mono)}
 .systems-memory-timeline small{display:block;color:#888;font:9px var(--mono);margin-bottom:8px}
 .systems-memory-timeline .systems-action{min-height:38px}
+
+
+/* Layered project display and deterministic procedural visual field. */
+.systems-holo-card{position:relative;overflow:hidden;min-height:220px;padding:clamp(18px,4vw,32px);border:1px solid #aab7;background:linear-gradient(135deg,rgba(120,120,140,.16),rgba(20,20,28,.96) 52%,rgba(80,70,110,.2));box-shadow:inset 0 0 35px #cbd3ff12,0 18px 50px #0007}
+.systems-holo-card::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 5px,#fff06 6px);pointer-events:none;opacity:.22}
+.systems-holo-card>*{position:relative}
+.systems-holo-card h4{font-size:clamp(24px,4vw,40px);font-weight:400;letter-spacing:-.04em;margin:10px 0}
+.systems-holo-card li{font:10px/1.8 var(--mono);color:#c5c5ce}
+.systems-procedural-world{display:block;width:100%;height:auto;max-height:520px;border:1px solid #7775;background:#09090d}
+.world-background{fill:#09090d}
+.world-connection{stroke:#8f83cc;stroke-opacity:.42;stroke-width:1.2}
+.world-node-dot{fill:#d9d9e3;filter:drop-shadow(0 0 4px #bdb5ff99)}
+.systems-world-alt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 18px;padding-inline-start:20px;font:9px/1.6 var(--mono);color:#aaa}
+@media(max-width:520px){.systems-world-alt{grid-template-columns:repeat(2,minmax(0,1fr))}}
