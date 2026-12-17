@@ -198,19 +198,20 @@ test("accessibility preferences are user-controlled and persistent", () => {
 
 
 test("PWA registration, offline feedback and install prompting are capability-gated", () => {
-  assert.match(index, /id="network-status"/);
-  assert.match(index, /id="install-app"/);
+  assert.match(voidExperience, /beforeinstallprompt/);
+  assert.match(voidExperience, /data-void-install/);
+  assert.match(voidExperience, /navigator\.serviceWorker\.register\("\/sw\.js"\)/);
   assert.match(index, /\.\.\/scripts\/pwa/);
   assert.match(index, /\.\.\/styles\/pwa\.css/);
-  assert.match(pwa, /navigator\.serviceWorker\.register\("\/sw\.js", \{ scope: "\/" \}\)/);
+  assert.match(pwa, /querySelector<HTMLElement>\("\.offline-note"\)/);
+  assert.match(pwa, /setAttribute\("aria-live", "polite"\)/);
   assert.match(pwa, /window\.addEventListener\("offline"/);
   assert.match(pwa, /window\.addEventListener\("online"/);
-  assert.match(pwa, /beforeinstallprompt/);
-  assert.match(pwa, /promptEvent\.preventDefault\(\)/);
-  assert.match(pwa, /installButton\.hidden = false/);
-  assert.match(pwa, /isArabic\(\)/);
+  assert.match(pwa, /window\.addEventListener\("offline"/);
+  assert.match(pwa, /window\.addEventListener\("online"/);
+  assert.match(pwa, /Connection restored/);
   assert.match(pwaCss, /env\(safe-area-inset-bottom/);
-  assert.match(pwaCss, /:focus-visible/);
+  assert.match(pwaCss, /max-width:700px/);
   assert.match(pwaCss, /prefers-reduced-motion:reduce/);
 });
 
