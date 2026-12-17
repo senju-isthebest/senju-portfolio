@@ -187,6 +187,7 @@ const openPanel=(key:string)=>{
    const city=cities[Number(button.dataset.city)];
    const output=overlay.querySelector<HTMLElement>("#map-time");
    if(!output||!city)return;
+   if(cityClockTimer!==null){clearInterval(cityClockTimer);cityClockTimer=null;}
    const update=()=>{
      const locale=document.documentElement.lang==="ar"?"ar-JO":"en-GB";
      const now=new Intl.DateTimeFormat(locale,{timeZone:city[2],hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date());
