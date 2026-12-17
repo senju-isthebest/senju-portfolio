@@ -284,6 +284,8 @@ test("discovery tour is user-initiated, cancellable and bounded to known section
   assert.match(systems, /function renderDiscoveryTour/);
   assert.match(systems, /DISCOVERY /);
   assert.match(systems, /CANCEL TOUR/);
+  assert.match(systems, /Tour complete\\. Explore the portfolio/);
+  assert.match(systems, /next.disabled=false/);
   assert.match(systems, /stops\.length-1/);
   assert.match(systems, /getElementById\(stops\[index\]\.id\)/);
   assert.match(systems, /else if\(active\.mode==="tour"\)renderDiscoveryTour\(work\)/);
