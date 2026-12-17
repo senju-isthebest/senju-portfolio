@@ -66,3 +66,12 @@ html[data-workspace-layout="expanded"] .systems-body{grid-template-columns:minma
 .systems-command-item p{font:10px/1.7 var(--mono);color:#aaaab3;min-height:34px}
 .systems-command-item .systems-action{min-height:40px}
 @media(max-width:520px){.systems-command-list{grid-template-columns:1fr}}
+
+
+/* Structured user-authored engineering decision journal. */
+.systems-decision-list{display:grid;gap:9px;margin-top:16px}
+.systems-decision-list article{border:1px solid #7775;background:#101015;padding:13px}
+.systems-decision-list h4{margin:0 0 8px;color:#eee}
+.systems-decision-list p{white-space:pre-wrap;overflow-wrap:anywhere;color:#b9b9c2;font:10px/1.7 var(--mono)}
+.systems-decision-list small{color:#888;font:9px var(--mono)}
+.systems-workspace textarea{width:100%;min-height:84px;resize:vertical;background:#101015;color:#eee;border:1px solid #7777;padding:11px;font:11px/1.6 var(--mono)}
