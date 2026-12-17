@@ -396,3 +396,13 @@ test("skip navigation is the first focusable control after body", () => {
   assert.ok(body >= 0 && skip > body && intro > skip, "skip link should precede the intro overlay and its Enter button");
   assert.match(globalCss, /\.skip-link:focus\{transform:translateY\(0\)\}/);
 });
+
+
+test("particle animation follows live OS reduced-motion changes and saved effects preference", () => {
+  assert.match(voidExperience, /reducedMotion\.addEventListener\("change"/);
+  assert.match(voidExperience, /if\(event\.matches\)\{stopParticles\(\);return;\}/);
+  assert.match(voidExperience, /frameSamples=\[\];\s*startParticles\(\);/);
+  assert.match(voidExperience, /root\.dataset\.effects!=="reduced"&&root\.dataset\.ambient==="on"/);
+  assert.match(voidExperience, /storage\.set\("senju-effects",root\.dataset\.effects\)/);
+  assert.match(globalCss, /:root\[data-effects="reduced"\] \.void-particles\{display:none\}/);
+});
