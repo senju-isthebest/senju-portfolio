@@ -305,8 +305,8 @@ test("command center actions connect only to existing site controls and sections
 
 test("architecture canvas starter is generic, explicitly illustrative and non-destructive", () => {
   assert.match(systems, /ADD GENERIC ARCHITECTURE TEMPLATE/);
-  assert.match(systems, /Client \\(example\\)/);
-  assert.match(systems, /Application \\(example\\)/);
+  assert.match(systems, /Client \(example\)/);
+  assert.match(systems, /Application \(example\)/);
   assert.match(systems, /Illustrative scaffold only/);
-  assert.match(systems, /if\\(points\\.length\\)\\{hint\\.textContent=t\\("Use an empty canvas/);
+  assert.match(systems, /if\(points\.length\)\{hint\.textContent=t\("Use an empty canvas/);
 });
