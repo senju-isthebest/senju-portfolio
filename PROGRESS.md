@@ -125,7 +125,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 5 | Project Comparison Engine | Partial |
 | 6 | Technology Compatibility Matrix | Partial |
 | 7 | Interactive Skill Tree | Tested: keyboard open; evidence is project use |
-| 8 | Skill Progression Timeline | Not started or unaudited |
+| 8 | Skill Progression Timeline | Partial: dated user-entered milestones with optional evidence notes and validated HTTP/HTTPS source links; no inferred proficiency scores |
 | 9 | Personal Command Center | Partial |
 | 10 | Context-Aware Interface | Not started or unaudited |
 | 11 | Dynamic Content Engine | Not started or unaudited |
@@ -356,3 +356,14 @@ Validation:
 - Added a regression assertion that the skip link precedes the site header.
 - Exact-head CI passed on `110de9a249793c0a3d4ab2dc4a5c1d55969a0d05` (Build run **50078037113**): `npm install`, `npm run check`, `npm run build`, all **12 regression tests**, dependency advisory report, and `npm audit --audit-level=moderate`.
 - Cloudflare Pages branch preview check also passed for this commit. This confirms preview deployment, not manual visual or device QA.
+
+
+## Slice 14 — evidence-backed skill and project timeline (2026-12-17)
+
+- Extended the shared timeline workspace used by Skill Progression Timeline, Interactive Timeline Explorer and related dated systems.
+- Entries now accept a milestone / skill / technology title, a user-selected date, an optional evidence description and an optional source URL.
+- Source links are parsed and restricted to HTTP/HTTPS; displayed links use `target="_blank"` with `rel="noopener noreferrer"`.
+- Timeline entries remain user-authored local archive records. No skill levels, scores, achievements or dates are inferred.
+- Updated the 60-system matrix: Skill Progression Timeline is now Partial rather than Not started.
+- Exact-head CI passed on `20deb7d057722ab34c0df1b87e4c9b5f139cde4e` (Build run **50078530049**): type-check, production build, all **13 regression tests**, dependency advisory report and `npm audit --audit-level=moderate`.
+- Browser interaction testing of adding entries, following links and Arabic/RTL layout remains outstanding.
