@@ -24,3 +24,6 @@ html[data-workspace-layout="compact"] .systems-body{grid-template-columns:minmax
 html[data-workspace-layout="focused"] .systems-body{grid-template-columns:minmax(200px,.3fr) 1fr}
 html[data-workspace-layout="expanded"] .systems-body{grid-template-columns:minmax(260px,.46fr) 1fr}
 @media(max-width:700px){html[data-workspace-layout] .systems-body{grid-template-columns:1fr;grid-template-rows:minmax(180px,.42fr) 1fr}}
+
+.systems-status-summary{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 12px}
+.systems-status-summary span{border:1px solid #8884;padding:7px 9px;font:9px/1.5 var(--mono);color:#aaaab3}
