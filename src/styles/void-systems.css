@@ -40,3 +40,13 @@ html[data-workspace-layout="expanded"] .systems-body{grid-template-columns:minma
 .systems-graph-detail ul{display:flex;flex-wrap:wrap;gap:8px;padding-inline-start:18px}
 .systems-graph-detail li{font:10px var(--mono);color:#ccc}
 .systems-workspace input[type=search],.systems-workspace select{max-width:100%;min-height:42px}
+
+
+/* User-authored navigation paths. */
+.systems-route-list{display:grid;gap:9px;padding-inline-start:24px;margin:14px 0}
+.systems-route-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #7775;background:#101015;padding:10px 12px;color:#ddd}
+.systems-route-list li>span{font:11px var(--mono)}
+.systems-route-list .systems-choice-row{display:flex;flex-wrap:wrap;gap:6px}
+.systems-route-list .systems-action{min-height:38px;padding:7px 10px}
+.systems-route-list .systems-action:disabled{opacity:.35;cursor:not-allowed}
+@media(max-width:520px){.systems-route-list li{align-items:stretch;flex-direction:column}.systems-route-list .systems-choice-row>*{flex:1}}
