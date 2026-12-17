@@ -1,4 +1,4 @@
-type Mode="reflect"|"compare"|"timeline"|"canvas"|"archive"|"challenge"|"matrix"|"preset"|"explore";
+type Mode="reflect"|"compare"|"timeline"|"canvas"|"archive"|"challenge"|"matrix"|"preset"|"explore"|"graph";
 type System={name:string;group:string;description:string;mode:Mode;existing?:string};
 const systems:System[]=[
 ["AI Identity Assistant","Identity","A transparent local reflection guide; no AI service or invented facts.","reflect"],
@@ -230,7 +230,36 @@ function renderTimeline(host:HTMLElement){
     statusSummary.replaceChildren();for(const status of statuses){const item=el("span");item.textContent=status+" · "+projects.filter(p=>p.status===status).length;statusSummary.append(item);}
     search.addEventListener("input",draw);filter.addEventListener("change",draw);statusFilter.addEventListener("change",draw);host.append(intro,search,filter,statusFilter,count,statusSummary,grid);draw();
   }
-  function renderDetail(){detail.replaceChildren();status.textContent="";const tag=el("span","systems-kicker"),h=el("h3"),p=el("p","systems-description");tag.textContent=active.group.toUpperCase();h.textContent=active.name;p.textContent=active.description;detail.append(tag,h,p);if(active.existing)detail.append(button("OPEN EXISTING IMPLEMENTATION ↗",()=>{dialog.close();document.querySelector(active.existing!)?.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});}));const work=el("div","systems-workspace");detail.append(work);if(active.mode==="reflect")renderReflect(work);else if(active.mode==="compare")renderCompare(work);else if(active.mode==="timeline")renderTimeline(work);else if(active.mode==="canvas")renderCanvas(work);else if(active.mode==="archive")renderArchive(work);else if(active.mode==="challenge")renderChallenge(work);else if(active.mode==="matrix")renderMatrix(work);else if(active.mode==="preset")renderPreset(work);else renderExplore(work);detail.append(button("SAVE THIS SYSTEM NOTE",()=>saveRecord(active.name,active.description)));}
+  
+function renderKnowledgeGraph(host:HTMLElement){
+  const intro=el("p","systems-note"),search=el("input"),techFilter=el("select"),summary=el("p","systems-note"),grid=el("div","systems-project-grid"),detail=el("section","systems-graph-detail");
+  intro.textContent=t("Relationships below are derived only from the documented project technology lists. A shared label means overlap, not verified compatibility or dependency.","العلاقات هنا مستنتجة فقط من قوائم التقنيات الموثقة للمشاريع. تشابه التقنية لا يعني توافقًا أو اعتمادًا مؤكدًا.");
+  search.type="search";search.placeholder=t("Search projects or technologies…","ابحث عن المشاريع أو التقنيات…");search.setAttribute("aria-label",search.placeholder);
+  const technologies=[...new Set(projects.flatMap(p=>p.stack.split(" · ").map(x=>x.trim())))].sort((a,b)=>a.localeCompare(b));
+  techFilter.append(new Option(t("All technologies","كل التقنيات"),""),...technologies.map(x=>new Option(x,x)));
+  techFilter.setAttribute("aria-label",t("Filter by documented technology","تصفية حسب التقنية الموثقة"));
+  const draw=()=>{
+    const q=search.value.trim().toLowerCase(),tech=techFilter.value;
+    const found=projects.filter(p=>(!tech||p.stack.split(" · ").includes(tech))&&(p.name+" "+p.kind+" "+p.stack+" "+p.focus).toLowerCase().includes(q));
+    grid.replaceChildren();detail.replaceChildren();
+    for(const project of found){
+      const card=el("article","systems-graph-node"),title=el("h4"),meta=el("p"),chips=el("p","systems-note"),open=button(t("INSPECT PROJECT","افحص المشروع"),()=>{
+        detail.replaceChildren();const h=el("h4"),body=el("p"),list=el("ul"),related=projects.filter(other=>other.name!==project.name&&other.stack.split(" · ").some(token=>project.stack.split(" · ").includes(token)));
+        h.textContent=project.name;body.textContent=project.focus+" · "+project.status;
+        for(const token of project.stack.split(" · ")){const li=el("li");li.textContent=token;list.append(li);}
+        const relation=el("p","systems-note");relation.textContent=related.length?t("Shared documented technologies with: ","تقنيات موثقة مشتركة مع: ")+related.map(x=>x.name).join(", "):t("No shared technology labels found in the current records.","لا توجد تقنيات مشتركة في السجلات الحالية.");
+        detail.append(h,body,list,relation);
+      });
+      title.textContent=project.name;meta.textContent=project.kind+" · "+project.status;chips.textContent=project.stack;card.append(title,meta,chips,open);grid.append(card);
+    }
+    summary.textContent=t(found.length+" of "+projects.length+" documented projects · "+technologies.length+" distinct technology labels","عرض "+found.length+" من "+projects.length+" مشاريع موثقة · "+technologies.length+" مسميات تقنية مختلفة");
+    if(!found.length){const empty=el("p");empty.textContent=t("No matching project or technology.","لا يوجد مشروع أو تقنية مطابقة.");grid.append(empty);}
+  };
+  search.addEventListener("input",draw);techFilter.addEventListener("change",draw);
+  host.append(intro,search,techFilter,summary,grid,detail);draw();
+}
+
+function renderDetail(){detail.replaceChildren();status.textContent="";const tag=el("span","systems-kicker"),h=el("h3"),p=el("p","systems-description");tag.textContent=active.group.toUpperCase();h.textContent=active.name;p.textContent=active.description;detail.append(tag,h,p);if(active.existing)detail.append(button("OPEN EXISTING IMPLEMENTATION ↗",()=>{dialog.close();document.querySelector(active.existing!)?.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});}));const work=el("div","systems-workspace");detail.append(work);if(active.mode==="reflect")renderReflect(work);else if(active.mode==="compare")renderCompare(work);else if(active.mode==="timeline")renderTimeline(work);else if(active.mode==="canvas")renderCanvas(work);else if(active.mode==="archive")renderArchive(work);else if(active.mode==="challenge")renderChallenge(work);else if(active.mode==="matrix")renderMatrix(work);else if(active.mode==="graph")renderKnowledgeGraph(work);else if(active.mode==="preset")renderPreset(work);else renderExplore(work);detail.append(button("SAVE THIS SYSTEM NOTE",()=>saveRecord(active.name,active.description)));}
 launch.addEventListener("click",()=>{dialog.showModal();search.focus();});document.addEventListener("keydown",e=>{const k=e as KeyboardEvent;if((k.ctrlKey||k.metaKey)&&k.shiftKey&&k.key.toLowerCase()==="o"){k.preventDefault();dialog.showModal();search.focus();}});close.addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});search.addEventListener("input",renderList);
 savedButton.addEventListener("click",()=>{active={name:"Local Archive",group:"Archive",description:"Search saved records stored in this browser.",mode:"archive"};renderList();renderDetail();});
 exportButton.addEventListener("click",()=>{const readLocalJson=(key:string)=>{try{return JSON.parse(localStorage.getItem(key)??"null");}catch{return null;}},readLocalText=(key:string,fallback:string)=>{try{return localStorage.getItem(key)??fallback;}catch{return fallback;}};const data={version:2,exportedAt:new Date().toISOString(),records:read(),systems:systems.map(s=>({name:s.name,group:s.group})),canvas:{nodes:readLocalJson("senju-void-canvas-v1")??[],connections:readLocalJson("senju-void-canvas-connections-v1")??[]},preferences:{theme:readLocalText("senju-theme","void"),experiencePreset:readLocalText("senju-preset-choice","void"),workspaceLayout:readLocalText("senju-workspace-layout","expanded")}};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=el("a");a.href=url;a.download="senju-void-systems.json";a.click();URL.revokeObjectURL(url);});
