@@ -1,4 +1,4 @@
-type Mode="reflect"|"compare"|"timeline"|"canvas"|"archive"|"challenge"|"matrix"|"preset"|"explore"|"graph"|"path"|"tour"|"command"|"decision"|"impact"|"context";
+type Mode="reflect"|"compare"|"timeline"|"canvas"|"archive"|"challenge"|"matrix"|"preset"|"explore"|"graph"|"path"|"tour"|"command"|"decision"|"impact"|"context"|"memory";
 type System={name:string;group:string;description:string;mode:Mode;existing?:string};
 const systems:System[]=[
 ["AI Identity Assistant","Identity","A transparent local reflection guide; no AI service or invented facts.","reflect"],
@@ -34,7 +34,7 @@ const systems:System[]=[
 ["Developer Signature Analyzer","Identity","Review a self-authored signature across logic, design and experimentation.","reflect"],
 ["Interactive Logic Challenges","Discovery","Solve reasoning puzzles with immediate local feedback.","challenge"],
 ["Hidden Intelligence Protocol","Discovery","Discover documented hidden interactions and activation hints.","challenge"],
-["Temporal Identity Archive","Archive","Keep dated identity snapshots and compare descriptions.","archive"],
+["Temporal Identity Archive","Archive","Keep dated identity snapshots and compare descriptions.","memory"],
 ["Project Impact Visualizer","Projects","Map documented audiences and outcomes without invented metrics.","impact"],
 ["Live Ecosystem Monitor","Live Data","Review public repository signals through the existing GitHub explorer.","explore","#github-intelligence"],
 ["Adaptive Interface Intelligence","Control","Apply user-controlled density and motion preferences.","context"],
@@ -48,7 +48,7 @@ const systems:System[]=[
 ["Holographic Project Display","Universe","Present project facts in layered views with text alternatives.","explore"],
 ["Living Code Constellation","Universe","Visualize relationships between projects and technology strands.","explore","#constellation"],
 ["Temporal Navigation System","Archive","Navigate snapshots and dated milestones chronologically.","timeline"],
-["Memory Reconstruction Engine","Archive","Rebuild a timeline from saved local notes and user-entered dates.","archive"],
+["Memory Reconstruction Engine","Archive","Rebuild a timeline from saved local notes and user-entered dates.","memory"],
 ["Interactive Signal Network","Knowledge","Create and inspect links between ideas, projects and signals.","canvas"],
 ["Dynamic Environment Composer","Atmosphere","Compose a reusable environment from theme and motion controls.","context"],
 ["Procedural Visual Worlds","Universe","Generate a decorative local visual field from a deterministic seed.","canvas"],
@@ -251,6 +251,16 @@ function renderTimeline(host:HTMLElement){
 
 
 
+
+function renderMemoryTimeline(host:HTMLElement){
+  const search=el("input"),order=el("select"),list=el("div","systems-memory-timeline"),count=el("p","systems-note"),note=el("p","systems-note");
+  search.type="search";search.placeholder=t("Search saved memories and records…","ابحث في الذكريات والسجلات المحفوظة…");search.setAttribute("aria-label",search.placeholder);
+  order.append(new Option(t("Newest first","الأحدث أولًا"),"newest"),new Option(t("Oldest first","الأقدم أولًا"),"oldest"));order.setAttribute("aria-label",t("Memory timeline order","ترتيب الخط الزمني للذاكرة"));
+  note.textContent=t("This timeline reconstructs only the timestamps and text you saved in this browser. It does not infer missing events or personal history.","يعيد هذا الخط الزمني ترتيب التواريخ والنصوص التي حفظتها في هذا المتصفح فقط، ولا يستنتج أحداثًا أو تاريخًا شخصيًا غير موجود.");
+  const draw=()=>{const q=search.value.trim().toLowerCase(),rows=read().map((record,index)=>({...record,index})).filter(x=>(x.title+" "+x.body).toLowerCase().includes(q));rows.sort((a,b)=>order.value==="oldest"?Date.parse(a.at)-Date.parse(b.at):Date.parse(b.at)-Date.parse(a.at));list.replaceChildren();count.textContent=t(rows.length+" saved records","عدد السجلات المحفوظة: "+rows.length);for(const record of rows){const card=el("article"),h=el("h4"),body=el("p"),time=el("small"),open=button(t("OPEN LOCAL ARCHIVE","افتح الأرشيف المحلي"),()=>{const archive=systems.find(x=>x.name==="The Infinite Archive");if(archive){active=archive;renderList();renderDetail();}});h.textContent=record.title;body.textContent=record.body;time.textContent=new Date(record.at).toLocaleString(ar()?"ar-JO":"en-GB");card.append(h,time,body,open);list.append(card);}if(!rows.length){const empty=el("p");empty.textContent=t("No saved records match this search.","لا توجد سجلات محفوظة تطابق هذا البحث.");list.append(empty);}};
+  search.addEventListener("input",draw);order.addEventListener("change",draw);host.append(search,order,count,note,list);draw();
+}
+
 function renderContextWorkspace(host:HTMLElement){
   const key="senju-context-mode",select=el("select"),description=el("p","systems-note"),sections=el("div","systems-context-sections");
   const modes=[
@@ -377,7 +387,7 @@ function renderKnowledgeGraph(host:HTMLElement){
   host.append(intro,search,techFilter,summary,grid,detail);draw();
 }
 
-function renderDetail(){detail.replaceChildren();status.textContent="";const tag=el("span","systems-kicker"),h=el("h3"),p=el("p","systems-description");tag.textContent=active.group.toUpperCase();h.textContent=active.name;p.textContent=active.description;detail.append(tag,h,p);if(active.existing)detail.append(button("OPEN EXISTING IMPLEMENTATION ↗",()=>{dialog.close();document.querySelector(active.existing!)?.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});}));const work=el("div","systems-workspace");detail.append(work);if(active.mode==="reflect")renderReflect(work);else if(active.mode==="compare")renderCompare(work);else if(active.mode==="timeline")renderTimeline(work);else if(active.mode==="canvas")renderCanvas(work);else if(active.mode==="archive")renderArchive(work);else if(active.mode==="challenge")renderChallenge(work);else if(active.mode==="matrix")renderMatrix(work);else if(active.mode==="graph")renderKnowledgeGraph(work);else if(active.mode==="path")renderNavigationPath(work);else if(active.mode==="tour")renderDiscoveryTour(work);else if(active.mode==="command")renderCommandDeck(work);else if(active.mode==="decision")renderDecisionJournal(work);else if(active.mode==="impact")renderImpactLog(work);else if(active.mode==="context")renderContextWorkspace(work);else if(active.mode==="preset")renderPreset(work);else renderExplore(work);detail.append(button("SAVE THIS SYSTEM NOTE",()=>saveRecord(active.name,active.description)));}
+function renderDetail(){detail.replaceChildren();status.textContent="";const tag=el("span","systems-kicker"),h=el("h3"),p=el("p","systems-description");tag.textContent=active.group.toUpperCase();h.textContent=active.name;p.textContent=active.description;detail.append(tag,h,p);if(active.existing)detail.append(button("OPEN EXISTING IMPLEMENTATION ↗",()=>{dialog.close();document.querySelector(active.existing!)?.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});}));const work=el("div","systems-workspace");detail.append(work);if(active.mode==="reflect")renderReflect(work);else if(active.mode==="compare")renderCompare(work);else if(active.mode==="timeline")renderTimeline(work);else if(active.mode==="canvas")renderCanvas(work);else if(active.mode==="archive")renderArchive(work);else if(active.mode==="challenge")renderChallenge(work);else if(active.mode==="matrix")renderMatrix(work);else if(active.mode==="graph")renderKnowledgeGraph(work);else if(active.mode==="path")renderNavigationPath(work);else if(active.mode==="tour")renderDiscoveryTour(work);else if(active.mode==="command")renderCommandDeck(work);else if(active.mode==="decision")renderDecisionJournal(work);else if(active.mode==="impact")renderImpactLog(work);else if(active.mode==="context")renderContextWorkspace(work);else if(active.mode==="memory")renderMemoryTimeline(work);else if(active.mode==="preset")renderPreset(work);else renderExplore(work);detail.append(button("SAVE THIS SYSTEM NOTE",()=>saveRecord(active.name,active.description)));}
 launch.addEventListener("click",()=>{dialog.showModal();search.focus();});document.addEventListener("keydown",e=>{const k=e as KeyboardEvent;if((k.ctrlKey||k.metaKey)&&k.shiftKey&&k.key.toLowerCase()==="o"){k.preventDefault();dialog.showModal();search.focus();}});close.addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});search.addEventListener("input",renderList);
 savedButton.addEventListener("click",()=>{active={name:"Local Archive",group:"Archive",description:"Search saved records stored in this browser.",mode:"archive"};renderList();renderDetail();});
 exportButton.addEventListener("click",()=>{const readLocalJson=(key:string)=>{try{return JSON.parse(localStorage.getItem(key)??"null");}catch{return null;}},readLocalText=(key:string,fallback:string)=>{try{return localStorage.getItem(key)??fallback;}catch{return fallback;}};const data={version:2,exportedAt:new Date().toISOString(),records:read(),systems:systems.map(s=>({name:s.name,group:s.group})),canvas:{nodes:readLocalJson("senju-void-canvas-v1")??[],connections:readLocalJson("senju-void-canvas-connections-v1")??[]},preferences:{theme:readLocalText("senju-theme","void"),experiencePreset:readLocalText("senju-preset-choice","void"),workspaceLayout:readLocalText("senju-workspace-layout","expanded")}};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=el("a");a.href=url;a.download="senju-void-systems.json";a.click();URL.revokeObjectURL(url);});
