@@ -136,7 +136,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 16 | Interactive Timeline Explorer | Not started or unaudited |
 | 17 | Digital Memory Gallery | Partial: saved entries; save, reload and delete tested |
 | 18 | Personal Archive Search | Partial: entries indexed by palette search, untested |
-| 19 | Dynamic Status Console | Not started or unaudited |
+| 19 | Dynamic Status Console | Partial: counts and filters the documented project states; explicitly not a live uptime monitor |
 | 20 | VOID Experience Presets | Partial |
 | 21 | Adaptive Identity Engine | Not started or unaudited |
 | 22 | Interactive Thought Map | Not started or unaudited |
@@ -378,3 +378,13 @@ Validation:
 - Updated the 60-system matrix: Custom Workspace Layouts is now Partial.
 - Exact-head CI passed on `22f3f206b97526688288259f32b978d2cedd1386` (Build run **50079096500**): type-check, production build, all **14 regression tests**, dependency advisory report and `npm audit --audit-level=moderate`.
 - Browser interaction and mobile-device QA remain outstanding.
+
+
+## Slice 16 — documented project status console (2026-12-17)
+
+- Extended the multi-dimensional project explorer with a dedicated documented-status filter alongside the existing project-type filter and search.
+- Added a compact status summary showing counts from the four recorded project entries.
+- The interface explicitly states that these are portfolio-record statuses, not live service-health or uptime checks.
+- Updated the 60-system matrix: Dynamic Status Console is now Partial.
+- Exact-head CI passed on `93a7ef171caa9b08d8e8318abeafde33bdd9f45f` (Build run **50079410421**): type-check, production build, all **15 regression tests**, dependency advisory report and `npm audit --audit-level=moderate`.
+- Browser interaction and responsive QA remain outstanding.
