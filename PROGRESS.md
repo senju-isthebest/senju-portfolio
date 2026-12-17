@@ -127,7 +127,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 7 | Interactive Skill Tree | Tested: keyboard open; evidence is project use |
 | 8 | Skill Progression Timeline | Partial: typed skill milestones with dates and optional evidence links; no inferred proficiency scores |
 | 9 | Personal Command Center | Partial: searchable command deck linked to existing palette, terminal, language toggle and verified page sections |
-| 10 | Context-Aware Interface | Not started or unaudited |
+| 10 | Context-Aware Interface | Partial: explicit user-selected overview/identity/projects/reading/quiet-focus contexts, persisted locally |
 | 11 | Dynamic Content Engine | Not started or unaudited |
 | 12 | Intelligent Search System | Tested |
 | 13 | Universal Quick Actions | Partial: searchable, keyboard/touch-operable quick actions for existing site capabilities |
@@ -146,7 +146,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 26 | Technology Evolution Tracker | Partial: typed technology evolution entries with optional validated evidence links |
 | 27 | Interactive Knowledge Constellation | Partial: project/technology graph with search and inspect actions |
 | 28 | Multi-Project Connection Engine | Partial: user-created local links between canvas nodes; project-specific schemas remain open |
-| 29 | Dynamic Experience Generator | Not started or unaudited |
+| 29 | Dynamic Experience Generator | Partial: user-selected context presentation modes with persistent settings and section shortcuts |
 | 30 | Personal Digital Twin | Not started or unaudited |
 | 31 | Developer Signature Analyzer | Not started or unaudited |
 | 32 | Interactive Logic Challenges | Not started or unaudited |
@@ -154,7 +154,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 34 | Temporal Identity Archive | Not started or unaudited |
 | 35 | Project Impact Visualizer | Partial: local evidence log for audience, need, observed outcome and optional HTTP/HTTPS proof; no invented reach or impact metrics |
 | 36 | Live Ecosystem Monitor | Not started or unaudited |
-| 37 | Adaptive Interface Intelligence | Not started or unaudited |
+| 37 | Adaptive Interface Intelligence | Partial: user-controlled reading and quiet-focus presentation; no hidden automatic profiling |
 | 38 | Contextual Discovery Engine | Partial: user-curated routes through known portfolio sections |
 | 39 | Multi-Dimensional Project Explorer | Not started or unaudited |
 | 40 | The VOID Core | Partial: shared command deck launch surface for documented site systems |
@@ -167,7 +167,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 47 | Temporal Navigation System | Partial: chronological user-entered milestones with type filtering and dated archive storage |
 | 48 | Memory Reconstruction Engine | Not started or unaudited |
 | 49 | Interactive Signal Network | Partial: explicit local node connections with duplicate/self-link validation |
-| 50 | Dynamic Environment Composer | Not started or unaudited |
+| 50 | Dynamic Environment Composer | Partial: selectable visual context modes that alter reading width and ambient emphasis |
 | 51 | Procedural Visual Worlds | Not started or unaudited |
 | 52 | Project Universe Generator | Partial: project universe view is derived from the four documented project records |
 | 53 | Cross-Project Intelligence | Partial: shared technology labels and related project inspection |
@@ -177,7 +177,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 57 | Neural Navigation Paths | Partial: persistent local route builder with keyboard-operable controls |
 | 58 | Autonomous Discovery Mode | Partial: seven-step user-initiated tour through known sections, with back/next/open/cancel controls; browser QA pending |
 | 59 | The Infinite Archive | Partial: local notes, capped at 80, exportable; validated JSON backup restore added, browser-tested pending |
-| 60 | Ω — Singularity Experience | Not started or unaudited |
+| 60 | Ω — Singularity Experience | Partial: shared context workspace connects identity, projects, reading and focus presentations |
 
 ## 20 quality checks
 | # | Check | Status |
@@ -545,3 +545,11 @@ Validation:
 
 - Re-inspected the existing SVG universe view and recorded its actual controls: drag-to-pan, arrow-key pan, plus/minus zoom, Ctrl+wheel zoom, reset view, technology/category views and a text alternative.
 - Updated Infinite Canvas from generic Partial to a source-verified capability description. This does not claim a true infinite coordinate space or physical-device QA.
+
+
+## Slice 35 — user-selected context workspace (2026-12-17)
+
+- Added explicit presentation contexts: overview, identity, projects, reading and quiet focus.
+- Contexts update the visual emphasis and expose shortcuts to verified portfolio sections; selection persists locally and can be changed at any time.
+- No behavior is inferred from browsing or personal data; the user chooses the active context.
+- Added regression coverage and updated five related system rows.
