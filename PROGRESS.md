@@ -139,13 +139,13 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 19 | Dynamic Status Console | Partial: counts and filters the documented project states; explicitly not a live uptime monitor |
 | 20 | VOID Experience Presets | Partial |
 | 21 | Adaptive Identity Engine | Not started or unaudited |
-| 22 | Interactive Thought Map | Not started or unaudited |
+| 22 | Interactive Thought Map | Partial: local nodes with explicit keyboard/select and pointer-based connections |
 | 23 | Project DNA Analyzer | Not started or unaudited |
 | 24 | Code Philosophy Showcase | Not started or unaudited |
 | 25 | System Architecture Simulator | Not started or unaudited |
 | 26 | Technology Evolution Tracker | Not started or unaudited |
 | 27 | Interactive Knowledge Constellation | Not started or unaudited |
-| 28 | Multi-Project Connection Engine | Not started or unaudited |
+| 28 | Multi-Project Connection Engine | Partial: user-created local links between canvas nodes; project-specific schemas remain open |
 | 29 | Dynamic Experience Generator | Not started or unaudited |
 | 30 | Personal Digital Twin | Not started or unaudited |
 | 31 | Developer Signature Analyzer | Not started or unaudited |
@@ -166,7 +166,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 46 | Living Code Constellation | Not started or unaudited |
 | 47 | Temporal Navigation System | Not started or unaudited |
 | 48 | Memory Reconstruction Engine | Not started or unaudited |
-| 49 | Interactive Signal Network | Not started or unaudited |
+| 49 | Interactive Signal Network | Partial: explicit local node connections with duplicate/self-link validation |
 | 50 | Dynamic Environment Composer | Not started or unaudited |
 | 51 | Procedural Visual Worlds | Not started or unaudited |
 | 52 | Project Universe Generator | Not started or unaudited |
@@ -397,3 +397,14 @@ Validation:
 - Existing search, delete, JSON import/export, migration and 80-record cap remain in place.
 - Updated Digital Memory Gallery to Partial with edit support; real-browser persistence and import/export interaction QA remains outstanding.
 - Exact-head CI passed on `fc5013ffbd268f452e3450494fff9ac69f527394` (Build run **50079681921**): type-check, production build, all **16 regression tests**, dependency advisory report and `npm audit --audit-level=moderate`.
+
+
+## Slice 18 — explicit idea-canvas connections (2026-12-17)
+
+- Expanded the local idea canvas beyond automatic sequential links: users can now create explicit connections between any two existing nodes.
+- Added both pointer/touch selection on the canvas and keyboard-accessible start/end node selectors with a Connect Selected Nodes action.
+- Connections are saved separately from nodes, restored on revisit, deduplicated, and cleaned up when a node is undone. Existing sequential links are preserved for older saved canvases.
+- Added validation for missing, identical, out-of-range and duplicate node selections.
+- Updated the 60-system matrix: Interactive Thought Map, Multi-Project Connection Engine and Interactive Signal Network are now Partial; project-specific relationship models remain future work.
+- Exact-head CI passed on `ef963c311f265a0f0bdaaf5e1f94826f83d9b8bf` (Build run **50080056470**): type-check, production build, all **17 regression tests**, dependency advisory report and `npm audit --audit-level=moderate`.
+- Real pointer, touch and keyboard interaction QA remains outstanding.
