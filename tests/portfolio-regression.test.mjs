@@ -301,3 +301,12 @@ test("command center actions connect only to existing site controls and sections
   assert.match(systems, /time-capsule/);
   assert.match(systems, /else if\(active\.mode==="command"\)renderCommandDeck\(work\)/);
 });
+
+
+test("architecture canvas starter is generic, explicitly illustrative and non-destructive", () => {
+  assert.match(systems, /ADD GENERIC ARCHITECTURE TEMPLATE/);
+  assert.match(systems, /Client \\(example\\)/);
+  assert.match(systems, /Application \\(example\\)/);
+  assert.match(systems, /Illustrative scaffold only/);
+  assert.match(systems, /if\\(points\\.length\\)\\{hint\\.textContent=t\\("Use an empty canvas/);
+});
