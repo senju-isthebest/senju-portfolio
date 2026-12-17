@@ -1,13 +1,13 @@
 # Progress ledger
 
-Verified in headless Chromium, plus `npm run check` (0 errors, was 30) and `npm run build`.
+Historical baseline: earlier iterations were exercised in headless Chromium. The current PR head is covered by CI type-check/build/regression tests; the latest UI additions still need a real browser pass.
 
 | Item | Status |
 |---|---|
 | 16 Local-first privacy controls | Done: clear path tested; Arabic text not browser-tested |
 | 22 Offline experience | Partial: offline reload styled; update flow and offline.html untested |
 | 9 SEO and OG | Partial: PNG preview, sitemap; structured data and live preview audit remain |
-| Other 19 original and all 60 new features | Not audited in detail or implemented |
+| Other 19 original and all 60 new features | Superseded by the detailed matrix and later implementation slices below |
 | Quality checks | JavaScript error check partial (load and clear flow only); rest not run |
 
 ## Slice 2 (tested in Chromium at 375px with a mocked GitHub API: success and 403)
@@ -26,7 +26,7 @@ The counts in the first table's "Other" row predate this slice.
 | Intelligent Search System | Done for page sections, entries and saved repositories; Arabic queries and repository results not browser-tested |
 | Universal Quick Actions / Command Center | Partial: existing palette plus privacy action; no other new actions |
 
-The full 74-item original list is not in the repository or the received briefs (22 unfinished items are named), so the other 52 are unaudited.
+The approved original 74-name source list is not present in the repository. The 74-row matrix below is a reconstructed source/code audit, not a substitute for that approved list. Earlier notes that 52 items were unaudited predate the later implementation slices and the source audit recorded below.
 
 ## Master matrix: 74 original features
 Supersedes earlier notes about the missing list. Based on a rendered-section and source-text audit; "Present" means code exists, not that it works.
@@ -36,7 +36,7 @@ Supersedes earlier notes about the missing list. Based on a rendered-section and
 | 1 | Living Identity | Present, untested |
 | 2 | Personal Manifesto | Present, untested |
 | 3 | Neural Profile | Present, untested |
-| 4 | Digital Identity Evolution | Needs inspection |
+| 4 | Digital Identity Evolution | Partial: local identity snapshots and comparison in the Ω hub; no automated profiling |
 | 5 | Digital Artifacts | Present, untested |
 | 6 | Daily Transmission | Present, untested |
 | 7 | Time Capsule | Present, untested |
@@ -45,7 +45,7 @@ Supersedes earlier notes about the missing list. Based on a rendered-section and
 | 10 | Engineering Decisions | Present, untested |
 | 11 | Deep Project Case Studies | Present, untested |
 | 12 | Project Playground | Present, untested |
-| 13 | Architecture Explorer | Needs inspection |
+| 13 | Architecture Explorer | Present, untested: high-level project map; explicitly not live infrastructure |
 | 14 | Project Status & Scope | Partial |
 | 15 | Project Shareable Links | Tested |
 | 16 | VOID Room | Present, untested |
@@ -62,51 +62,51 @@ Supersedes earlier notes about the missing list. Based on a rendered-section and
 | 27 | Verified Developer Metrics | Partial |
 | 28 | Public Changelog | Present, untested |
 | 29 | Live Project Status | Partial |
-| 30 | Interactive World Map | Needs inspection |
+| 30 | Interactive World Map | Present, untested: schematic map with eight selectable city clocks |
 | 31 | The Hidden Layer | Present, untested |
 | 32 | Secret Command System | Partial |
 | 33 | Discoverable Puzzles | Present, untested |
 | 34 | Achievement System | Present, untested |
 | 35 | Secret Files | Tested |
-| 36 | Easter Egg Expansion | Needs inspection |
-| 37 | The Observer | Needs inspection |
-| 38 | VOID Archive Expansion | Needs inspection |
+| 36 | Easter Egg Expansion | Present, untested: three riddles and a local reveal |
+| 37 | The Observer | Present, untested: IntersectionObserver-based local achievement unlock |
+| 38 | VOID Archive Expansion | Present, untested: archive panel and local archive workflows |
 | 39 | Downloadable CV | Partial |
 | 40 | Capability Radar | Tested: renders with text key; counts, not proficiency |
 | 41 | Secure Contact Portal | Partial |
-| 42 | Project Demo Gallery | Needs inspection |
+| 42 | Project Demo Gallery | Present, CI pending, untested: four local interactive project samples |
 | 43 | Lab / Archive Mode | Present, untested |
 | 44 | Professional Profile Export | Present, untested |
 | 45 | Advanced SEO & OG Preview | Partial |
 | 46 | Cinematic Boot Sequence | Present, untested |
 | 47 | Identity Scanner | Present, untested |
-| 48 | Reactive Particle Field | Needs inspection |
-| 49 | Magnetic UI | Needs inspection |
+| 48 | Reactive Particle Field | Present, untested: canvas particles with visibility and frame sampling |
+| 49 | Magnetic UI | Present, untested: pointer-only heading lean and magnetic response |
 | 50 | Advanced Cursor System | Partial |
-| 51 | Adaptive Motion & Frame Guard | Needs inspection |
-| 52 | Ambient Mode | Needs inspection |
-| 53 | VOID / INFERNO / ECLIPSE Themes Expansion | Needs inspection |
+| 51 | Adaptive Motion & Frame Guard | Present, untested: reduced-motion/visibility guards and frame sampling |
+| 52 | Ambient Mode | Present, untested: silent visualizer with user-controlled field and intensity |
+| 53 | VOID / INFERNO / ECLIPSE Themes Expansion | Present, untested: three local theme presets |
 | 54 | Advanced Page Transitions | Present, anchor navigation tested |
 | 55 | Interactive Typography | Partial (pointer-responsive headings, untested) |
-| 56 | Dynamic Visual Effects | Needs inspection |
+| 56 | Dynamic Visual Effects | Present, untested: particle, ambient and CSS visual layers |
 | 57 | Advanced Command Palette | Partial |
-| 58 | Keyboard Navigation Mode | Needs inspection |
+| 58 | Keyboard Navigation Mode | Partial: keyboard shortcuts and hints exist; no dedicated navigation mode |
 | 59 | Reading Mode | Present, untested |
-| 60 | Accessibility Controls | Needs inspection |
+| 60 | Accessibility Controls | Partial: focus, reading and reduced-effects controls; comprehensive browser QA remains |
 | 61 | Reduced Effects Toggle | Partial |
 | 62 | Adaptive Mobile Experience | Needs inspection |
-| 63 | Advanced Responsive Layouts | Needs inspection |
+| 63 | Advanced Responsive Layouts | Present, untested: responsive breakpoints across core and expansion styles |
 | 64 | PWA Expansion | Partial |
 | 65 | Offline Experience | Partial |
-| 66 | Digital Fingerprint | Needs inspection |
+| 66 | Digital Fingerprint | Present, untested: decorative SVG explicitly labelled non-biometric |
 | 67 | Session / Visit Lens | Present, untested |
-| 68 | Decision Log | Needs inspection |
+| 68 | Decision Log | Present, untested: project trade-offs and engineering decisions |
 | 69 | Build History Expansion | Present, untested |
 | 70 | Language Memory | Tested: Arabic and RTL survive reload |
 | 71 | Sound System | Partial |
 | 72 | Performance Intelligence | Present, untested |
 | 73 | Local-first Privacy Controls | Tested |
-| 74 | Transmission Portal | Needs inspection |
+| 74 | Transmission Portal | Present, untested: email handoff and copy-address action |
 
 60 additional systems: unaudited except 5 (comparison, partial), 12 (search, tested), 13 (quick actions, partial), and 3 (knowledge graph, partial).
 20 quality checks: check 7 (JavaScript errors) partial; the rest not completed.
@@ -308,3 +308,13 @@ Validation:
 - Built-in timeline phases no longer carry invented January 2026 timestamps; they are labeled as phases, while user-entered milestones retain their actual dates.
 - Dependency security: Astro is pinned to 7.5.1 and the transitive `css-what` parser is overridden to patched 8.1.0. Exact-head CI run 50058351574 at head `87481ebd0b46c2f939e3b152dca60bf9562dcd96` passed type-check, build and all seven regression tests; `npm audit` reported **0 vulnerabilities**.
 - Still open: real browser/device QA for keyboard, touch, Arabic/RTL, reduced motion and local-storage migration; complete source names for the remaining 92 new additions; manual Firefox/Safari verification and deployment checks. These are not marked complete by source-level tests.
+
+
+## Slice 12 — original-feature source audit and project demo gallery
+
+- Audited the previously "Needs inspection" entries against the current source files. Source presence is now recorded separately from browser-tested status; no item was upgraded to "Tested" solely because code exists.
+- Added a Project Demo Gallery to the VOID experience dock and command palette. It contains four local-only, clearly labelled conceptual samples: SŌRA flashcard reveal, LyrixBot command preview, Phantom Ignition theme preview, and an editable Senju Font specimen.
+- Demo interactions use local DOM state only; they do not call project APIs, modify project data, or imply that the underlying services are live.
+- The demo gallery has responsive layout, keyboard-visible focus, accessible labels/live regions, and reduced-motion styling. Its regression test is included in the current CI run.
+- Remaining source-list blocker: the approved 152 new-additions source list (especially the 92 names not yet recovered) is still unavailable in the repository or Library search results. No feature names have been invented to fill that gap.
+- Remaining verification blocker: no connected browser session was available for visual/touch/RTL checks. The last successful Cloudflare branch preview was for commit 33c33f3; the demo-gallery commit is awaiting its own CI and preview deployment.
