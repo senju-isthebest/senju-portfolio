@@ -141,7 +141,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 21 | Adaptive Identity Engine | Not started or unaudited |
 | 22 | Interactive Thought Map | Partial: local nodes with explicit keyboard/select and pointer-based connections |
 | 23 | Project DNA Analyzer | Partial: interactive documented purpose, status, category and technology explorer |
-| 24 | Code Philosophy Showcase | Not started or unaudited |
+| 24 | Code Philosophy Showcase | Partial: structured local engineering decision journal with context, trade-offs and outcome/follow-up fields |
 | 25 | System Architecture Simulator | Partial: generic illustrative client/application/data/external-service scaffold on the editable local canvas; not a model of any real project's architecture |
 | 26 | Technology Evolution Tracker | Not started or unaudited |
 | 27 | Interactive Knowledge Constellation | Partial: project/technology graph with search and inspect actions |
@@ -516,3 +516,11 @@ Validation:
 - The scaffold is offered only on an empty canvas; existing user work is never overwritten.
 - Labels and UI copy explicitly identify it as illustrative and require replacement with verified architecture details before being treated as a real system diagram.
 - Added regression coverage and updated the System Architecture Simulator status.
+
+
+## Slice 31 — structured engineering decision journal (2026-12-17)
+
+- Added a dedicated decision journal for user-authored engineering choices, linked to one of the four documented projects.
+- Each record captures a date, context/constraints, optional trade-offs and optional outcome/follow-up, and is stored in the local archive.
+- Records are labelled as user-authored; the interface does not score correctness or claim to measure project quality.
+- Added regression coverage and updated the Code Philosophy Showcase matrix row.
