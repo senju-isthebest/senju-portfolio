@@ -96,3 +96,15 @@ test("the project demo gallery provides four accessible local-only samples", () 
   assert.match(globalCss, /\.demo-gallery/);
   assert.match(globalCss, /prefers-reduced-motion:reduce/);
 });
+
+test("accessibility preferences are user-controlled and persistent", () => {
+  assert.match(voidExperience, /data-setting="keyboard"/);
+  assert.match(voidExperience, /data-setting="contrast"/);
+  assert.match(voidExperience, /data-setting="text"/);
+  assert.match(voidExperience, /senju-keyboard/);
+  assert.match(voidExperience, /senju-contrast/);
+  assert.match(voidExperience, /senju-text/);
+  assert.match(globalCss, /data-keyboard="on"/);
+  assert.match(globalCss, /data-contrast="on"/);
+  assert.match(globalCss, /data-text="large"/);
+});
