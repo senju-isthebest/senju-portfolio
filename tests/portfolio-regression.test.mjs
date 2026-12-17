@@ -339,6 +339,7 @@ test("project impact workspace requires user evidence and does not invent metric
 test("context workspace is user-selected, persistent and limited to verified sections", () => {
   assert.match(systems, /function renderContextWorkspace/);
   assert.match(systems, /senju-context-mode/);
+  assert.match(systems, /dataset\.contextMode=context/);
   assert.match(systems, /dataset\.contextMode=mode\.id/);
   assert.match(systems, /modes\.some\(x=>x\.id===saved\)/);
   assert.match(systems, /reading|projects|identity|focus/);
