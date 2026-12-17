@@ -24,8 +24,8 @@ An experimental, bilingual personal portfolio built around a custom digital iden
 
 - Personal identity, project case studies, capabilities, technology stack and contact sections.
 - Interactive project explorer, public GitHub repository intelligence, project constellation, developer DNA and skill tree.
-- Searchable Ω Systems Hub containing 60 named system concepts consolidated into shared workspaces: reflection, project comparison, timelines, local archive, idea canvas, logic challenges, project/technology graph, navigation paths, discovery tour, command deck and experience presets.
-- Local-first notes, identity snapshots, idea-canvas connections and versioned JSON backup/restore. These records remain in the current browser unless the user exports them.
+- Searchable Ω Systems Hub containing 60 named system concepts consolidated into shared workspaces: reflection, project comparison, timelines, local archive, idea canvas, logic challenges, project/technology graph, navigation paths, cancellable discovery tour, searchable command deck, illustrative architecture starter and experience presets.
+- Local-first notes, identity snapshots, idea-canvas connections, structured engineering decision and project-impact evidence logs, and versioned JSON backup/restore. These records remain in the current browser unless the user exports them.
 - English/Arabic interface, RTL-aware components, keyboard navigation, touch controls and reduced-motion support.
 - PWA manifest, install prompt where supported, cached shell and bilingual offline fallback.
 
