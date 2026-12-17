@@ -151,7 +151,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 31 | Developer Signature Analyzer | Not started or unaudited |
 | 32 | Interactive Logic Challenges | Not started or unaudited |
 | 33 | Hidden Intelligence Protocol | Not started or unaudited |
-| 34 | Temporal Identity Archive | Not started or unaudited |
+| 34 | Temporal Identity Archive | Partial: chronological view of dated identity snapshots and other user-saved local records |
 | 35 | Project Impact Visualizer | Partial: local evidence log for audience, need, observed outcome and optional HTTP/HTTPS proof; no invented reach or impact metrics |
 | 36 | Live Ecosystem Monitor | Not started or unaudited |
 | 37 | Adaptive Interface Intelligence | Partial: user-controlled reading and quiet-focus presentation; no hidden automatic profiling |
@@ -165,7 +165,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 45 | Holographic Project Display | Not started or unaudited |
 | 46 | Living Code Constellation | Partial: technology strands connect projects only where labels match |
 | 47 | Temporal Navigation System | Partial: chronological user-entered milestones with type filtering and dated archive storage |
-| 48 | Memory Reconstruction Engine | Not started or unaudited |
+| 48 | Memory Reconstruction Engine | Partial: searchable, sortable reconstruction from local saved records and their original timestamps; no inferred events |
 | 49 | Interactive Signal Network | Partial: explicit local node connections with duplicate/self-link validation |
 | 50 | Dynamic Environment Composer | Partial: selectable visual context modes that alter reading width and ambient emphasis |
 | 51 | Procedural Visual Worlds | Not started or unaudited |
@@ -553,3 +553,11 @@ Validation:
 - Contexts update the visual emphasis and expose shortcuts to verified portfolio sections; selection persists locally and can be changed at any time.
 - No behavior is inferred from browsing or personal data; the user chooses the active context.
 - Added regression coverage and updated five related system rows.
+
+
+## Slice 36 — local memory reconstruction timeline (2026-12-17)
+
+- Added a chronological view over existing browser-local archive records, with search and newest/oldest ordering.
+- The view preserves original timestamps and text, and links back to the existing archive editor for changes.
+- It explicitly does not infer missing events, dates or personal history.
+- Updated Temporal Identity Archive and Memory Reconstruction Engine rows and added regression coverage.
