@@ -10,7 +10,7 @@ import "../styles/atmosphere-expansion.css";
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#070709"/><meta name="color-scheme" content="dark"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/><link rel="manifest" href="/manifest.webmanifest"/>
 <meta name="description" content="SENJU — VOID / Ω. Independent software, interface experiments, digital systems and type design by Senju."/>
-<meta property="og:title" content="SENJU — VOID / Ω"/><meta property="og:description" content="Independent software, interface experiments, digital systems and type design."/><meta property="og:type" content="website"/><meta property="og:image" content="https://senju.runs-on.dev/og/cover.svg"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta name="twitter:image" content="https://senju.runs-on.dev/og/cover.svg"/><meta name="twitter:card" content="summary_large_image"/><link rel="canonical" href="https://senju.runs-on.dev/"/>
+<meta property="og:title" content="SENJU — VOID / Ω"/><meta property="og:description" content="Independent software, interface experiments, digital systems and type design."/><meta property="og:type" content="website"/><meta property="og:image" content="https://senju.runs-on.dev/og/cover.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta name="twitter:image" content="https://senju.runs-on.dev/og/cover.png"/><meta name="twitter:card" content="summary_large_image"/><link rel="canonical" href="https://senju.runs-on.dev/"/>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"/><title>SENJU — VOID / Ω</title>
 </head>
 <body>
@@ -106,14 +106,14 @@ import "../styles/atmosphere-expansion.css";
   <div class="section-heading"><span>03 — LIVE SYSTEM STATUS</span><span class="section-rule"></span><span class="section-aside">EIGHT POINTS / ONE PLANET</span></div>
   <div class="status-intro"><h2 class="display-title reveal">A world<br/><em>in motion.</em></h2><p class="status-note reveal">A live world-clock panel. Local times update in your browser; these are not network uptime checks.</p></div>
   <div class="world-grid" id="world-clocks">
-    <article class="world-node" data-zone="Asia/Amman"><span class="node-code">JO / 01</span><strong>Amman</strong><small>JORDAN</small><time>--:--:--</time><span class="node-state"><i></i> LOCAL TIME</span></article>
-    <article class="world-node" data-zone="Asia/Taipei"><span class="node-code">TW / 02</span><strong>Taipei</strong><small>TAIWAN</small><time>--:--:--</time><span class="node-state"><i></i> LOCAL TIME</span></article>
-    <article class="world-node" data-zone="America/Toronto"><span class="node-code">CA / 03</span><strong>Toronto</strong><small>CANADA</small><time>--:--:--</time><span class="node-state"><i></i> LOCAL TIME</span></article>
-    <article class="world-node" data-zone="America/New_York"><span class="node-code">US / 04</span><strong>New York</strong><small>UNITED STATES</small><time>--:--:--</time><span class="node-state"><i></i> LOCAL TIME</span></article>
-    <article class="world-node" data-zone="Europe/London"><span class="node-code">UK / 05</span><strong>London</strong><small>UNITED KINGDOM</small><time>--:--:--</time><span class="node-state"><i></i> LOCAL TIME</span></article>
-    <article class="world-node" data-zone="Europe/Berlin"><span class="node-code">DE / 06</span><strong>Berlin</strong><small>GERMANY</small><time>--:--:--</time><span class="node-state"><i></i> LOCAL TIME</span></article>
-    <article class="world-node" data-zone="Europe/Madrid"><span class="node-code">ES / 07</span><strong>Madrid</strong><small>SPAIN</small><time>--:--:--</time><span class="node-state"><i></i> LOCAL TIME</span></article>
-    <article class="world-node" data-zone="Europe/Paris"><span class="node-code">FR / 08</span><strong>Paris</strong><small>FRANCE</small><time>--:--:--</time><span class="node-state"><i></i> LOCAL TIME</span></article>
+    <div class="world-node" data-zone="Asia/Amman"><span class="node-code">JO / 01</span><strong>Amman</strong><small>JORDAN</small><time>--:--:--</time><span class="node-state"><i></i> LOCAL TIME</span></div>
+    <div class="world-node" data-zone="Asia/Taipei"><span class="node-code">TW / 02</span><strong>Taipei</strong><small>TAIWAN</small><time>--:--:--</time><span class="node-state"><i></i> LOCAL TIME</span></div>
+    <div class="world-node" data-zone="America/Toronto"><span class="node-code">CA / 03</span><strong>Toronto</strong><small>CANADA</small><time>--:--:--</time><span class="node-state"><i></i> LOCAL TIME</span></div>
+    <div class="world-node" data-zone="America/New_York"><span class="node-code">US / 04</span><strong>New York</strong><small>UNITED STATES</small><time>--:--:--</time><span class="node-state"><i></i> LOCAL TIME</span></div>
+    <div class="world-node" data-zone="Europe/London"><span class="node-code">UK / 05</span><strong>London</strong><small>UNITED KINGDOM</small><time>--:--:--</time><span class="node-state"><i></i> LOCAL TIME</span></div>
+    <div class="world-node" data-zone="Europe/Berlin"><span class="node-code">DE / 06</span><strong>Berlin</strong><small>GERMANY</small><time>--:--:--</time><span class="node-state"><i></i> LOCAL TIME</span></div>
+    <div class="world-node" data-zone="Europe/Madrid"><span class="node-code">ES / 07</span><strong>Madrid</strong><small>SPAIN</small><time>--:--:--</time><span class="node-state"><i></i> LOCAL TIME</span></div>
+    <div class="world-node" data-zone="Europe/Paris"><span class="node-code">FR / 08</span><strong>Paris</strong><small>FRANCE</small><time>--:--:--</time><span class="node-state"><i></i> LOCAL TIME</span></div>
   </div>
   <div class="status-foot"><span><i class="live-dot"></i> CLOCKS RUNNING LOCALLY</span><span id="status-updated">SYNCING TIME...</span></div>
 </section>
@@ -176,4 +176,5 @@ import "../styles/atmosphere-expansion.css";
 <div class="command-palette" id="command-palette" aria-hidden="true"><div class="palette-backdrop" data-palette-close></div><div class="palette-dialog" role="dialog" aria-modal="true" aria-label="Command palette"><div class="palette-search"><span>⌕</span><input id="palette-input" placeholder="Search sections and actions..." autocomplete="off"><kbd>ESC</kbd></div><div class="palette-results" id="palette-results"></div><div class="palette-foot"><span>↑ ↓ TO NAVIGATE</span><span>ENTER TO OPEN</span><span>CTRL K TO CLOSE</span></div></div></div>
 <footer class="site-footer"><a class="footer-mark" href="#home">SENJU <span>Ω</span></a><span>DESIGNED IN THE VOID / BUILT WITH INTENT · LOCAL-FIRST EXPERIENCE</span><span>© 2026 SENJU</span><a href="#home" class="back-top">BACK TO TOP ↑</a></footer>
 <script>import "../scripts/site"; import "../scripts/void-experience"; import "../scripts/expansion"; import "../scripts/archive-expansion"; import "../scripts/signal-expansion"; import "../scripts/atmosphere-expansion";</script>
+<script>import "../scripts/privacy";</script>
 </body></html>

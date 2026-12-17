@@ -1,5 +1,5 @@
 type Achievement = { id: string; title: string; detail: string };
-const $ = <T extends Element>(selector: string, root: ParentNode = document) => root.querySelector<T>(selector);
+const $ = <T extends Element = HTMLElement>(selector: string, root: ParentNode = document) => root.querySelector<T>(selector);
 const makeSection = (id: string, number: string, title: string, subtitle: string, body: string) => {
   const node = document.createElement("section");
   node.className = "signal-section section-shell content-section";
@@ -276,3 +276,4 @@ const applySignalLanguage=()=>{
 };
 applySignalLanguage();
 new MutationObserver(applySignalLanguage).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+export {};

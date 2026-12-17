@@ -83,3 +83,4 @@ firstStateButton?.addEventListener("click", () => {
   const selected = firstStateButton.getAttribute("aria-pressed") === "true";
   firstStateButton.setAttribute("aria-pressed",String(!selected));
 });
+export {};

@@ -75,7 +75,7 @@ resize();
 const dock=document.createElement("aside");
 dock.className="void-dock";
 dock.setAttribute("aria-label","VOID experience controls");
-dock.innerHTML='<button type="button" data-void-open="identity" aria-label="Identity scanner">ID</button><button type="button" data-void-open="world" aria-label="World map">◎</button><button type="button" data-void-open="museum" aria-label="Digital museum">▦</button><button type="button" data-void-open="settings" aria-label="Experience settings">⚙</button><button type="button" data-void-install aria-label="Install SENJU app" hidden>↓</button>';
+dock.innerHTML='<button type="button" data-void-open="identity" aria-label="ID: identity scanner">ID</button><button type="button" data-void-open="world" aria-label="World map">◎</button><button type="button" data-void-open="museum" aria-label="Digital museum">▦</button><button type="button" data-void-open="settings" aria-label="Experience settings">⚙</button><button type="button" data-void-install aria-label="Install SENJU app" hidden>↓</button>';
 document.body.append(dock);
 
 const overlay=document.createElement("div");
@@ -200,7 +200,7 @@ if(paletteResults){
  extra.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{const value=b.dataset.copy==="email"?"senjuspace@gmail.com":location.href.split("#")[0];try{await navigator.clipboard.writeText(value);b.textContent="COPIED ✓";}catch{b.textContent="COPY UNAVAILABLE";}}));
 }
 const addKeyboardHelp=()=>{
- const help=document.createElement("div");help.className="keyboard-hint";help.innerHTML='<span>SHORTCUTS</span><kbd>⌘ / CTRL K</kbd><small>COMMANDS</small><kbd>⌘ / CTRL J</kbd><small>SETTINGS</small><kbd>ESC</kbd><small>CLOSE</small>';
+ const help=document.createElement("div");help.className="keyboard-hint";help.setAttribute("role","complementary");help.setAttribute("aria-label","Shortcuts");help.innerHTML='<span>SHORTCUTS</span><kbd>⌘ / CTRL K</kbd><small>COMMANDS</small><kbd>⌘ / CTRL J</kbd><small>SETTINGS</small><kbd>ESC</kbd><small>CLOSE</small>';
  document.body.append(help);
 };
 addKeyboardHelp();

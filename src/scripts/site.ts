@@ -1,3 +1,4 @@
+import { buildIndex, search } from "./search";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -227,6 +228,7 @@ const paletteItems = [
   {label:"Copy portfolio link", detail:"Share SENJU — VOID / Ω", action:() => navigator.clipboard?.writeText("https://senju.runs-on.dev/")}
 ];
 let paletteIndex = 0;
+const commandCount = paletteItems.length;
 const closePalette = () => { palette?.classList.remove("is-open"); palette?.setAttribute("aria-hidden","true"); };
 const selectPaletteItem = (index: number) => {
   const item = paletteItems[index];
@@ -238,7 +240,7 @@ const selectPaletteItem = (index: number) => {
 const renderPalette = () => {
   if (!paletteResults) return;
   const query = paletteInput?.value.trim().toLowerCase() ?? "";
-  const filtered = paletteItems.filter((item) => (item.label + " " + item.detail).toLowerCase().includes(query));
+  const filtered = search(paletteItems, query, commandCount) as typeof paletteItems;
   paletteIndex = Math.min(paletteIndex, Math.max(0, filtered.length - 1));
   paletteResults.innerHTML = "";
   filtered.forEach((item, index) => {
@@ -253,12 +255,13 @@ const renderPalette = () => {
     paletteResults.append(button);
   });
   if (!filtered.length) {
-    const empty = document.createElement("p"); empty.className = "palette-result"; empty.textContent = "No matching commands."; paletteResults.append(empty);
+    const empty = document.createElement("p"); empty.className = "palette-result"; empty.textContent = "No results."; paletteResults.append(empty);
   }
   paletteResults.dataset.filtered = filtered.map((item) => paletteItems.indexOf(item)).join(",");
 };
 const openPalette = () => {
   palette?.classList.add("is-open"); palette?.setAttribute("aria-hidden","false");
+  paletteItems.splice(commandCount, Infinity, ...(buildIndex() as typeof paletteItems));
   if (paletteInput) paletteInput.value = "";
   paletteIndex = 0; renderPalette(); paletteInput?.focus();
 };
