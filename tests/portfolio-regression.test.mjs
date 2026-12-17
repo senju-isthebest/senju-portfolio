@@ -9,6 +9,8 @@ const voidExperience = read("src/scripts/void-experience.ts");
 const globalCss = read("src/styles/global.css");
 const systemsCss = read("src/styles/void-systems.css");
 const index = read("src/pages/index.astro");
+const pwa = read("src/scripts/pwa.ts");
+const pwaCss = read("src/styles/pwa.css");
 
 function catalogueRows() {
   const block = systems.match(/const systems:System\[\]=\[([\s\S]*?)\]\.map\(/);
@@ -189,4 +191,22 @@ test("accessibility preferences are user-controlled and persistent", () => {
   assert.match(globalCss, /data-keyboard="on"/);
   assert.match(globalCss, /data-contrast="on"/);
   assert.match(globalCss, /data-text="large"/);
+});
+
+
+test("PWA registration, offline feedback and install prompting are capability-gated", () => {
+  assert.match(index, /id="network-status"/);
+  assert.match(index, /id="install-app"/);
+  assert.match(index, /\.\.\/scripts\/pwa/);
+  assert.match(index, /\.\.\/styles\/pwa\.css/);
+  assert.match(pwa, /navigator\.serviceWorker\.register\("\/sw\.js", \{ scope: "\/" \}\)/);
+  assert.match(pwa, /window\.addEventListener\("offline"/);
+  assert.match(pwa, /window\.addEventListener\("online"/);
+  assert.match(pwa, /beforeinstallprompt/);
+  assert.match(pwa, /promptEvent\.preventDefault\(\)/);
+  assert.match(pwa, /installButton\.hidden = false/);
+  assert.match(pwa, /isArabic\(\)/);
+  assert.match(pwaCss, /env\(safe-area-inset-bottom/);
+  assert.match(pwaCss, /:focus-visible/);
+  assert.match(pwaCss, /prefers-reduced-motion:reduce/);
 });
