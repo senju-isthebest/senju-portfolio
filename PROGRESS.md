@@ -161,7 +161,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 41 | Multiverse Interface | Partial |
 | 42 | Parallel Project Universes | Partial |
 | 43 | Interactive Reality Layers | Partial: user-curated paths across identity, projects, capabilities and archive sections |
-| 44 | Infinite Canvas | Partial |
+| 44 | Infinite Canvas | Partial: pan/zoom SVG universe view with drag, arrow-key movement, plus/minus and Ctrl+wheel zoom; text list alternative and multiple documented views; browser/device QA pending |
 | 45 | Holographic Project Display | Not started or unaudited |
 | 46 | Living Code Constellation | Partial: technology strands connect projects only where labels match |
 | 47 | Temporal Navigation System | Partial: chronological user-entered milestones with type filtering and dated archive storage |
@@ -539,3 +539,9 @@ Validation:
 - Added a type filter while preserving the existing built-in portfolio phases, dated user entries, evidence notes and validated HTTP/HTTPS source links.
 - Existing timeline records remain readable as legacy entries; new records carry a category prefix in the local archive.
 - Updated five related system rows and added regression assertions for category selection and filtering.
+
+
+## Slice 34 — universe canvas capability audit (2026-12-17)
+
+- Re-inspected the existing SVG universe view and recorded its actual controls: drag-to-pan, arrow-key pan, plus/minus zoom, Ctrl+wheel zoom, reset view, technology/category views and a text alternative.
+- Updated Infinite Canvas from generic Partial to a source-verified capability description. This does not claim a true infinite coordinate space or physical-device QA.
