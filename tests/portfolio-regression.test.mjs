@@ -76,3 +76,9 @@ test("the roadmap keeps the 74 original additions separate from the 60 recovered
   assert.match(progress, /152 new additions/);
   assert.match(progress, /remaining 92/);
 });
+
+test("the dependency tree pins the audited Astro and patched CSS parser versions", () => {
+  const packageJson = JSON.parse(read("package.json"));
+  assert.equal(packageJson.dependencies.astro, "7.5.1");
+  assert.equal(packageJson.overrides["css-what"], "8.1.0");
+});
