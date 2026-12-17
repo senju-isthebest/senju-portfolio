@@ -191,8 +191,8 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | Q7 | JavaScript Error Audit | Partial: no page errors on load, EN and AR |
 | Q8 | Performance Optimization | Not run |
 | Q9 | Image & Font Optimization | Not run |
-| Q10 | SEO Enhancement | Not run |
-| Q11 | Open Graph Preview Audit | Not run |
+| Q10 | SEO Enhancement | Partial: author/canonical/robots and Schema.org ProfilePage/Person metadata source-tested; external crawler validation pending |
+| Q11 | Open Graph Preview Audit | Partial: Open Graph/Twitter card metadata and image dimensions declared; live social-card fetch/render not checked |
 | Q12 | Accessibility Audit | Partial: axe 0 violations at 375 EN, 375 AR, 1440 EN (was 48 at 375 EN); no screen reader test |
 | Q13 | RTL Consistency Audit | Partial: Arabic overflow check only |
 | Q14 | Navigation & Interaction Testing | Not run |
@@ -501,3 +501,10 @@ Validation:
 - Navigation actions close the hub before scrolling; command palette and terminal actions also close the hub before opening their existing controls.
 - No duplicate command palette, fake terminal or unsupported external action was introduced.
 - Added regression coverage and updated three matrix rows. Keyboard/touch interaction testing remains pending.
+
+
+## Slice 29 — QA ledger and documentation sync (2026-12-17)
+
+- Updated SEO and Open Graph quality-check rows to distinguish source-level metadata coverage from external crawler and social-card rendering checks.
+- Exact-head CI for README and all current implementation changes passed on 89a384d25afd09e3a141bae5d02f841e97e8acb5 (Build run 50087697654): Astro/TypeScript check, production build, 27/27 regression tests, dependency advisory report and npm audit with 0 vulnerabilities.
+- The 20-item QA matrix remains open where browser, device, browser-engine or deployment verification is required; CI is not treated as a substitute for those checks.
