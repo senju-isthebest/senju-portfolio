@@ -72,7 +72,7 @@ Supersedes earlier notes about the missing list. Based on a rendered-section and
 | 37 | The Observer | Needs inspection |
 | 38 | VOID Archive Expansion | Needs inspection |
 | 39 | Downloadable CV | Partial |
-| 40 | Capability Radar | Needs inspection |
+| 40 | Capability Radar | Tested: renders with text key; counts, not proficiency |
 | 41 | Secure Contact Portal | Partial |
 | 42 | Project Demo Gallery | Needs inspection |
 | 43 | Lab / Archive Mode | Present, untested |
@@ -102,7 +102,7 @@ Supersedes earlier notes about the missing list. Based on a rendered-section and
 | 67 | Session / Visit Lens | Present, untested |
 | 68 | Decision Log | Needs inspection |
 | 69 | Build History Expansion | Present, untested |
-| 70 | Language Memory | Present, untested |
+| 70 | Language Memory | Tested: Arabic and RTL survive reload |
 | 71 | Sound System | Partial |
 | 72 | Performance Intelligence | Present, untested |
 | 73 | Local-first Privacy Controls | Tested |
@@ -119,12 +119,12 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | # | System | Status |
 |---|---|---|
 | 1 | AI Identity Assistant | Not started or unaudited |
-| 2 | Interactive Developer DNA | Not started or unaudited |
+| 2 | Interactive Developer DNA | Partial: per-project technology strands, rendering tested |
 | 3 | Personal Knowledge Graph | Partial |
 | 4 | Dynamic Project Storytelling | Not started or unaudited |
 | 5 | Project Comparison Engine | Partial |
 | 6 | Technology Compatibility Matrix | Partial |
-| 7 | Interactive Skill Tree | Not started or unaudited |
+| 7 | Interactive Skill Tree | Tested: keyboard open; evidence is project use |
 | 8 | Skill Progression Timeline | Not started or unaudited |
 | 9 | Personal Command Center | Partial |
 | 10 | Context-Aware Interface | Not started or unaudited |
@@ -193,7 +193,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | Q9 | Image & Font Optimization | Not run |
 | Q10 | SEO Enhancement | Not run |
 | Q11 | Open Graph Preview Audit | Not run |
-| Q12 | Accessibility Audit | Partial: axe at 375px EN; contrast (39), aria role (8), label mismatch (1) open |
+| Q12 | Accessibility Audit | Partial: axe 0 violations at 375 EN, 375 AR, 1440 EN (was 48 at 375 EN); no screen reader test |
 | Q13 | RTL Consistency Audit | Partial: Arabic overflow check only |
 | Q14 | Navigation & Interaction Testing | Not run |
 | Q15 | Custom Domain Verification | Not run |
@@ -204,6 +204,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | Q20 | Final Cross-Device QA | Not run |
 
 ## Handoff
-Done last session: local archive, three axe fixes, QA baseline, named matrices.
-Test results: type check 0 errors, build passes, Chromium only.
-Next, in order: (1) fix colour contrast, ARIA roles and label mismatch; (2) verify the "Present, untested" originals; (3) Developer DNA, Project DNA, Skill Tree and Capability Radar from the projects data; (4) VOID Core, Command Center and Singularity; (5) remaining systems; (6) Firefox, Safari, deployment checks on a machine that has them.
+Done: accessibility violations cleared (including a skip link showing through the header), Developer DNA, Skill Tree, Capability Radar.
+Verified: type check, build, Chromium axe (3 configurations), skill tree by keyboard, language memory.
+Open: first Tab after reload reached the wordmark, not the skip link (investigate DOM order). Only language memory was behavior-tested from the older "Present, untested" rows.
+Next: (1) skip link; (2) behavior-test remaining "Present, untested" rows; (3) Skill Progression (needs dated evidence), Project DNA Analyzer, VOID Core, Command Center, Singularity; (4) Firefox, Safari, touch gestures, deployment.
