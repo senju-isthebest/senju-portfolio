@@ -97,7 +97,7 @@ Supersedes earlier notes about the missing list. Based on a rendered-section and
 | 62 | Adaptive Mobile Experience | Present, untested: responsive breakpoints from 420px to 900px, coarse-pointer overrides, touch handling and a single-column mobile Ω workspace; real-device QA remains pending |
 | 63 | Advanced Responsive Layouts | Present, untested: responsive breakpoints across core and expansion styles |
 | 64 | PWA Expansion | Partial: registered service worker, install-prompt handling when supported, and safe-area-aware mobile status UI; installability still depends on browser/platform requirements |
-| 65 | Offline Experience | Partial: service worker now registers on secure contexts, serves cached shell/offline fallback, and announces connection changes; real offline browser verification remains pending |
+| 65 | Offline Experience | Partial: cached shell plus bilingual RTL-aware offline fallback, safe-area layout and accessible retry; real offline browser verification remains pending |
 | 66 | Digital Fingerprint | Present, untested: decorative SVG explicitly labelled non-biometric |
 | 67 | Session / Visit Lens | Present, untested |
 | 68 | Decision Log | Present, untested: project trade-offs and engineering decisions |
@@ -465,3 +465,12 @@ Validation:
 - Added truthful Schema.org ProfilePage / Person JSON-LD with the public portfolio URL and known GitHub profile only; no unverified credentials, job title, location or external profiles were invented.
 - Added regression assertions for canonical social metadata and structured data.
 - Search engine indexing and live social-card rendering remain pending external crawler verification.
+
+
+## Slice 25 — bilingual offline fallback (2026-12-17)
+
+- Reworked the standalone offline fallback with an explicit Arabic/English switch, correct document language and RTL direction.
+- Added safe-area-aware viewport sizing, narrow-phone layout, visible keyboard focus, and reduced-motion handling.
+- Kept the retry action explicit and explained that external links and email still require connectivity.
+- Added regression checks for language direction, safe areas and accessibility affordances.
+- Service-worker cache and offline navigation still require real-browser verification; CI source tests do not simulate a disconnected browser.
