@@ -18,3 +18,9 @@
 .systems-item{min-height:48px}
 .systems-workspace button,.systems-action,.systems-foot button{min-height:42px}
 @media(prefers-reduced-motion:reduce){.systems-dialog *,.systems-launch{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* User-selectable layouts for the Ω systems workspace. */
+html[data-workspace-layout="compact"] .systems-body{grid-template-columns:minmax(160px,.25fr) 1fr}
+html[data-workspace-layout="focused"] .systems-body{grid-template-columns:minmax(200px,.3fr) 1fr}
+html[data-workspace-layout="expanded"] .systems-body{grid-template-columns:minmax(260px,.46fr) 1fr}
+@media(max-width:700px){html[data-workspace-layout] .systems-body{grid-template-columns:1fr;grid-template-rows:minmax(180px,.42fr) 1fr}}
