@@ -256,3 +256,11 @@ Validation:
 - Multi-dimensional project explorer now searches documented name, purpose, stack and status, filters by project type, and links to the exact case-file anchors and project destinations.
 - Project records remain intentionally small and evidence-based. A project's status is editorial portfolio data, not a live uptime assertion.
 - All of the above is implemented in the Ω Systems Hub; current CI and browser-level QA are tracked separately below.
+
+
+## Slice 6 — archive continuity
+
+- The Ω archive now migrates records from the earlier `senju-archive-v1` time-capsule store into the hub archive on first access, preserving title, note text and available timestamps.
+- Migration validates legacy record shapes, deduplicates against existing hub records, sorts newest-first, caps the combined archive at 80 entries, and writes a migration marker only after the destination write succeeds.
+- The older key is left intact as a safety copy; subsequent hub edits operate on the migrated hub archive.
+- Browser verification of migration with real pre-existing localStorage data is still pending.
