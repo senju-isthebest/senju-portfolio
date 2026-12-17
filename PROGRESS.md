@@ -290,3 +290,10 @@ Validation:
 - Logic challenge prompts and explanations now switch with the active page language.
 - Archive timestamps use an explicit locale matching the active language rather than the browser's unrelated default locale.
 - These are source-level changes; visual and interaction QA in a real Arabic/RTL browser session is still required.
+
+
+## Slice 10 — Arabic navigation and matrix labels
+
+- The five-stop discovery tour now localizes step names and descriptions.
+- Project matrix field labels now switch with the active page language.
+- Exact-SHA CI for this slice is pending; Arabic/RTL browser verification remains outstanding.
