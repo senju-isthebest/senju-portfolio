@@ -238,7 +238,7 @@ function renderCommandDeck(host:HTMLElement){
   const actions=[
     {label:t("Open command palette","افتح لوحة الأوامر"),detail:t("Search sections, projects and actions.","ابحث في الأقسام والمشاريع والإجراءات."),run:()=>{dialog.close();document.dispatchEvent(new KeyboardEvent("keydown",{key:"k",ctrlKey:true,bubbles:true}));}},
     {label:t("Open interactive terminal","افتح الطرفية التفاعلية"),detail:t("Launch the documented local command demo.","افتح تجربة الأوامر المحلية الموثقة."),run:()=>{dialog.close();document.querySelector<HTMLButtonElement>("#terminal-launch")?.click();}},
-    {label:t("Switch language","غيّر اللغة"),detail:t("Toggle the existing Arabic / English interface.","بدّل الواجهة بين العربية والإنجليزية."),run:()=>document.querySelector<HTMLButtonElement>("#lang-toggle")?.click()},
+    {label:t("Switch language","غيّر اللغة"),detail:t("Toggle the existing Arabic / English interface.","بدّل الواجهة بين العربية والإنجليزية."),run:()=>{dialog.close();document.querySelector<HTMLButtonElement>("#lang-toggle")?.click();}},
     {label:t("Open project constellation","افتح كوكبة المشاريع"),detail:t("Jump to the project relationship section.","انتقل إلى قسم روابط المشاريع."),run:()=>jump("constellation")},
     {label:t("Open GitHub intelligence","افتح ذكاء GitHub"),detail:t("Inspect the existing public repository explorer.","افحص مستكشف المستودعات العامة الموجود."),run:()=>jump("github-intelligence")},
     {label:t("Open local time capsule","افتح الكبسولة الزمنية"),detail:t("Go to locally stored future notes.","انتقل إلى الملاحظات المستقبلية المخزنة محليًا."),run:()=>jump("time-capsule")},
