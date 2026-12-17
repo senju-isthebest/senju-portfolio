@@ -131,7 +131,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 11 | Dynamic Content Engine | Not started or unaudited |
 | 12 | Intelligent Search System | Tested |
 | 13 | Universal Quick Actions | Partial |
-| 14 | Custom Workspace Layouts | Not started or unaudited |
+| 14 | Custom Workspace Layouts | Partial: persistent compact, focused and expanded Ω hub layouts with mobile override |
 | 15 | Multi-Layer Navigation | Not started or unaudited |
 | 16 | Interactive Timeline Explorer | Not started or unaudited |
 | 17 | Digital Memory Gallery | Partial: saved entries; save, reload and delete tested |
@@ -367,3 +367,14 @@ Validation:
 - Updated the 60-system matrix: Skill Progression Timeline is now Partial rather than Not started.
 - Exact-head CI passed on `20deb7d057722ab34c0df1b87e4c9b5f139cde4e` (Build run **50078530049**): type-check, production build, all **13 regression tests**, dependency advisory report and `npm audit --audit-level=moderate`.
 - Browser interaction testing of adding entries, following links and Arabic/RTL layout remains outstanding.
+
+
+## Slice 15 — persistent custom workspace layouts (2026-12-17)
+
+- Added three real Ω Systems Hub layouts: Compact, Focused and Expanded. They change the sidebar/content column proportions rather than only changing a label.
+- Layout selection is saved locally and restored when the hub is reopened after a page reload.
+- Reset preferences returns the hub to the Expanded layout.
+- Added a mobile breakpoint override so all three desktop layout choices retain the single-column mobile workspace.
+- Updated the 60-system matrix: Custom Workspace Layouts is now Partial.
+- Exact-head CI passed on `22f3f206b97526688288259f32b978d2cedd1386` (Build run **50079096500**): type-check, production build, all **14 regression tests**, dependency advisory report and `npm audit --audit-level=moderate`.
+- Browser interaction and mobile-device QA remain outstanding.
