@@ -23,3 +23,4 @@ jobs:
           npm audit --json > npm-audit.json || true
           npm ls astro
           node -e "const a=require('./npm-audit.json'); console.log(JSON.stringify(a.metadata?.vulnerabilities ?? {}, null, 2)); for (const [name, item] of Object.entries(a.vulnerabilities ?? {})) console.log(JSON.stringify({name,severity:item.severity,range:item.range,via:item.via,fixAvailable:item.fixAvailable,nodes:item.nodes}, null, 2));"
+      - run: npm audit --audit-level=moderate
