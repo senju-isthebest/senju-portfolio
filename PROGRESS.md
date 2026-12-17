@@ -171,7 +171,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 51 | Procedural Visual Worlds | Not started or unaudited |
 | 52 | Project Universe Generator | Not started or unaudited |
 | 53 | Cross-Project Intelligence | Partial |
-| 54 | Digital Legacy System | Partial |
+| 54 | Digital Legacy System | Partial: version 2 JSON export includes archive records, canvas nodes and links, plus theme / workspace preferences; full restore is not yet supported |
 | 55 | Personal Universe Map | Partial |
 | 56 | Interactive Data Sculpture | Not started or unaudited |
 | 57 | Neural Navigation Paths | Not started or unaudited |
@@ -408,3 +408,13 @@ Validation:
 - Updated the 60-system matrix: Interactive Thought Map, Multi-Project Connection Engine and Interactive Signal Network are now Partial; project-specific relationship models remain future work.
 - Exact-head CI passed on `ef963c311f265a0f0bdaaf5e1f94826f83d9b8bf` (Build run **50080056470**): type-check, production build, all **17 regression tests**, dependency advisory report and `npm audit --audit-level=moderate`.
 - Real pointer, touch and keyboard interaction QA remains outstanding.
+
+
+## Slice 19 — complete local workspace export (2026-12-17)
+
+- Upgraded the Ω Systems Hub export to version 2.
+- The portable JSON now includes saved archive records, the local idea-canvas nodes and explicit connections, plus theme, experience-preset and workspace-layout preferences.
+- Export reads optional local data defensively; unavailable or malformed optional values fall back to empty/default values.
+- The existing archive import still restores archive records only. Full round-trip restoration of canvas and preferences is intentionally not claimed yet.
+- Updated Digital Legacy System to Partial with a precise export scope.
+- Exact-head CI passed on `575bc782a4575bb26ae7a2aa034cd698d46765ea` (Build run **50080348248**): type-check, production build, all **18 regression tests**, dependency advisory report and `npm audit --audit-level=moderate`.
