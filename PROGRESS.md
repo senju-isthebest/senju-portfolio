@@ -152,7 +152,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 32 | Interactive Logic Challenges | Not started or unaudited |
 | 33 | Hidden Intelligence Protocol | Not started or unaudited |
 | 34 | Temporal Identity Archive | Not started or unaudited |
-| 35 | Project Impact Visualizer | Not started or unaudited |
+| 35 | Project Impact Visualizer | Partial: local evidence log for audience, need, observed outcome and optional HTTP/HTTPS proof; no invented reach or impact metrics |
 | 36 | Live Ecosystem Monitor | Not started or unaudited |
 | 37 | Adaptive Interface Intelligence | Not started or unaudited |
 | 38 | Contextual Discovery Engine | Partial: user-curated routes through known portfolio sections |
@@ -524,3 +524,10 @@ Validation:
 - Each record captures a date, context/constraints, optional trade-offs and optional outcome/follow-up, and is stored in the local archive.
 - Records are labelled as user-authored; the interface does not score correctness or claim to measure project quality.
 - Added regression coverage and updated the Code Philosophy Showcase matrix row.
+
+
+## Slice 32 — evidence-led project impact records (2026-12-17)
+
+- Added a project-linked impact evidence log with user-entered audience, need/problem, observed outcome, date and optional HTTP/HTTPS evidence URL.
+- Records are saved locally and displayed as evidence entries; no audience sizes, reach estimates, impact scores or unverified outcomes are generated.
+- Added input validation and regression coverage, and updated the Project Impact Visualizer row.
