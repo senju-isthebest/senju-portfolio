@@ -71,6 +71,15 @@ test("skip navigation is the first keyboard-accessible control before the site h
   assert.ok(index.indexOf('<a class="skip-link"') < index.indexOf('<header class="site-header">'));
 });
 
+test("custom workspace layouts persist and change the Ω hub column proportions", () => {
+  assert.match(systems, /senju-workspace-layout/);
+  assert.match(systems, /layoutNames=\["COMPACT","FOCUSED","EXPANDED"\]/);
+  assert.match(systemsCss, /data-workspace-layout="compact"/);
+  assert.match(systemsCss, /data-workspace-layout="focused"/);
+  assert.match(systemsCss, /data-workspace-layout="expanded"/);
+  assert.match(systemsCss, /@media\(max-width:700px\)\{html\[data-workspace-layout\]/);
+});
+
 test("the portfolio keeps its bilingual entry points and core identity sections", () => {
   for (const id of ["identity", "work", "capabilities", "stack", "contact", "constellation", "build-log"]) {
     assert.ok(index.includes(`id="${id}"`), `missing core section: ${id}`);
