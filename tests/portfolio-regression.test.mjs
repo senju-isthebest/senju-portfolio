@@ -71,6 +71,14 @@ test("skip navigation is the first keyboard-accessible control before the site h
   assert.ok(index.indexOf('<a class="skip-link"') < index.indexOf('<header class="site-header">'));
 });
 
+test("project explorer filters by documented status and labels it as non-live", () => {
+  assert.match(systems, /Filter by documented project status/);
+  assert.match(systems, /All project statuses/);
+  assert.match(systems, /statusFilter\.addEventListener\("change",draw\)/);
+  assert.match(systems, /not live service health/);
+  assert.match(systemsCss, /systems-status-summary/);
+});
+
 test("custom workspace layouts persist and change the Ω hub column proportions", () => {
   assert.match(systems, /senju-workspace-layout/);
   assert.match(systems, /layoutNames=\["COMPACT","FOCUSED","EXPANDED"\]/);
