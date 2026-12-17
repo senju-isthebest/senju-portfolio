@@ -244,3 +244,13 @@ html[data-preset="focus"] *{animation:none!important;transition:none!important}
 .demo-card :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:620px){.demo-gallery{grid-template-columns:1fr}.demo-card{padding:15px}.demo-card-head{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.demo-card,.demo-card button,.demo-theme-preview{transition:none!important;animation:none!important}}
+
+
+/* User-controlled accessibility preferences. */
+:root[data-keyboard="on"] .custom-cursor{display:none!important}
+:root[data-keyboard="on"] body{cursor:auto!important}
+:root[data-keyboard="on"] :focus-visible{outline:2px solid #fff!important;outline-offset:4px!important;box-shadow:0 0 0 2px #000!important}
+:root[data-keyboard="on"] .keyboard-hint{opacity:1}
+:root[data-contrast="on"]{--line:rgba(255,255,255,.48);--accent-soft:rgba(220,220,240,.22)}
+:root[data-contrast="on"] :is(.muted-copy,.section-aside,.demo-intro,.demo-card-head small,.demo-output,.demo-theme-preview span,.demo-theme-preview i){color:#dedee7!important}
+:root[data-text="large"] :is(.site-main p,.void-content p,.archive-intro p,.case-body p){font-size:1.12em!important;line-height:1.9}
