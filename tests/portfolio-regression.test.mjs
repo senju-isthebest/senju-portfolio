@@ -46,6 +46,7 @@ test("timeline milestones support user-entered evidence and safe external source
   assert.match(systems, /parsed\.protocol!=="https:"&&parsed\.protocol!=="http:"/);
   assert.match(systems, /rel="noopener noreferrer"/);
   assert.match(systems, /No skill level, score or achievement is inferred/);
+  assert.match(systems, /details\.join\("\\n"\)/);
 });
 
 test("local archive keeps a bounded record count and validates imported dates", () => {
