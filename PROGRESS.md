@@ -599,3 +599,26 @@ Validation:
 - Moved the skip-to-content link before the cinematic intro overlay and its Enter button, making it the first focusable control after body.
 - Preserved its existing visible-on-focus treatment and destination.
 - Added a regression assertion for DOM order and focus styling. Actual keyboard behavior still requires browser confirmation.
+
+
+## Current handoff — 17 Dec 2026
+
+### Source and implementation
+- PR #7: open Draft, base main, not merged.
+- PR #8: open Draft, base codex/phase1-foundation-integration, not merged.
+- Latest verified implementation head before this handoff: 6c032c220045d4390737082d6e2fc15bb35ff430.
+- All 60 named Ω Systems Hub entries have a documented Partial or Tested status. Several entries share reusable workspaces; they are not 60 independent engines.
+- The 74-row source audit contains 7 Tested, 46 Present but untested, and 19 Partial entries.
+- The exact approved 74-name source list is not available in the retrieved Library/context; the 74-row matrix is a code/source audit, not a recovered copy of that original list.
+- The user clarified 152 new additions in addition to the 74 original additions. The complete exact 152-name source list is still unavailable; 60 names are recorded in the hub and the remaining 92 are unenumerated. Do not invent them.
+
+### Verification
+- Exact-head CI run 50092370180 passed: Astro/TypeScript check, production build, 36/36 regression tests, dependency advisory report and npm audit (0 vulnerabilities).
+- CI is not browser QA. Keyboard/touch flows, real offline reload, PWA installation, Firefox/Safari, screen-reader behavior, cross-device layout and live social-card rendering remain pending.
+- Production deployment and merge have not started. main remains untouched.
+
+### Next release gate
+1. Recover the exact 152-item source list and original 74-item approved list from the user's source material.
+2. Complete feature-specific behavior for the 19 Partial original features and manually exercise the 46 present-but-untested original features.
+3. Complete the 20-item browser/device/deployment QA matrix.
+4. Only then prepare PR review and wait for explicit merge/deployment authorization.
