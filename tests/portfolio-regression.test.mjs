@@ -61,3 +61,16 @@ test("the portfolio keeps its bilingual entry points and core identity sections"
   assert.match(index, /data-ar/);
   assert.match(index, /lang="en"/);
 });
+
+test("the roadmap keeps the 74 original additions separate from the 60 recovered new systems and 20 QA checks", () => {
+  const progress = read("PROGRESS.md");
+  const original = progress.split("## Master matrix: 74 original features")[1]?.split("## 60 additional systems")[0] ?? "";
+  const additional = progress.split("## 60 additional systems")[1]?.split("## 20 quality checks")[0] ?? "";
+  const quality = progress.split("## 20 quality checks")[1]?.split("## Handoff")[0] ?? "";
+  const numbered = (section) => [...section.matchAll(/^\|\s*(\d+)\s*\|/gm)].map((match) => Number(match[1]));
+  assert.deepEqual(numbered(original), Array.from({ length: 74 }, (_, i) => i + 1));
+  assert.deepEqual(numbered(additional), Array.from({ length: 60 }, (_, i) => i + 1));
+  assert.deepEqual(numbered(quality), Array.from({ length: 20 }, (_, i) => i + 1));
+  assert.match(progress, /152 separate new additions/);
+  assert.match(progress, /remaining 92/);
+});
