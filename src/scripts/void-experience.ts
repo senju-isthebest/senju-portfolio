@@ -75,7 +75,7 @@ resize();
 const dock=document.createElement("aside");
 dock.className="void-dock";
 dock.setAttribute("aria-label","VOID experience controls");
-dock.innerHTML='<button type="button" data-void-open="identity" aria-label="ID: identity scanner">ID</button><button type="button" data-void-open="world" aria-label="World map">◎</button><button type="button" data-void-open="museum" aria-label="Digital museum">▦</button><button type="button" data-void-open="settings" aria-label="Experience settings">⚙</button><button type="button" data-void-install aria-label="Install SENJU app" hidden>↓</button>';
+dock.innerHTML='<button type="button" data-void-open="identity" aria-label="ID: identity scanner">ID</button><button type="button" data-void-open="world" aria-label="World map">◎</button><button type="button" data-void-open="museum" aria-label="Digital museum">▦</button><button type="button" data-void-open="demos" aria-label="Project demo gallery">◇</button><button type="button" data-void-open="settings" aria-label="Experience settings">⚙</button><button type="button" data-void-install aria-label="Install SENJU app" hidden>↓</button>';
 document.body.append(dock);
 
 const overlay=document.createElement("div");
@@ -105,11 +105,52 @@ const archiveMarkup=()=>'<div class="archive-intro"><span class="micro-label">VO
 const transmissionMarkup=()=>'<div class="transmission"><span class="micro-label">OUTBOUND CHANNEL / EMAIL</span><div class="transmission-wave">SENJU <i>Ω</i></div><p>Have a thoughtful idea, a useful question, or a project worth exploring?</p><a class="transmission-link" href="mailto:senjuspace@gmail.com?subject=Transmission%20to%20SENJU">OPEN TRANSMISSION ↗</a><button type="button" id="copy-transmission">COPY EMAIL ADDRESS</button><p class="void-disclaimer">EMAIL OPENS IN YOUR DEFAULT MAIL APPLICATION.</p></div>';
 const architectureMarkup=()=>'<div class="architecture"><div class="arch-node">SENJU / PROJECT LAYER</div><div class="arch-branches"><article><b>SŌRA</b><span>Web + Android</span><small>AI learning workspace</small></article><article><b>LYRIXBOT</b><span>Node.js + SQLite</span><small>Community ecosystem</small></article><article><b>PHANTOM</b><span>CSS</span><small>Interface theme</small></article><article><b>SENJU FONT</b><span>Python + FontTools</span><small>Type engineering</small></article></div><p class="void-disclaimer">HIGH-LEVEL PROJECT MAP · NOT A DEPLOYMENT OR LIVE INFRASTRUCTURE DIAGRAM.</p></div>';
 const metricsMarkup=()=>'<div class="metric-grid"><article><strong>04</strong><span>DOCUMENTED PROJECTS</span></article><article><strong>08</strong><span>WORLD CLOCKS</span></article><article><strong>03</strong><span>PUBLIC PROJECT LINKS</span></article><article><strong>01</strong><span>PAUSED PUBLIC SERVICE</span></article></div><p class="void-disclaimer">COUNTS ARE DERIVED FROM THE PROJECTS LISTED ON THIS PAGE, NOT LIVE ANALYTICS.</p>';
+const demosMarkup=()=>`<div class="demo-gallery">
+ <p class="demo-intro">FOUR LOCAL INTERACTION SAMPLES · CONCEPTUAL PREVIEWS, NOT LIVE PROJECT CONNECTIONS.</p>
+ <article class="demo-card"><div class="demo-card-head"><span>01 / SŌRA</span><small>STUDY FLOW</small></div><div class="demo-flashcard" aria-live="polite"><strong id="demo-flash-title">What is a feedback loop?</strong><p id="demo-flash-answer" hidden>A feedback loop uses the result of a process to adjust what happens next.</p></div><button type="button" id="demo-flip" aria-pressed="false">REVEAL ANSWER</button></article>
+ <article class="demo-card"><div class="demo-card-head"><span>02 / LYRIXBOT</span><small>COMMAND PREVIEW</small></div><div class="demo-command-list"><button type="button" data-demo-command="help" aria-pressed="true">/help</button><button type="button" data-demo-command="profile" aria-pressed="false">/profile</button><button type="button" data-demo-command="server" aria-pressed="false">/server</button></div><p class="demo-output" id="demo-command-output" aria-live="polite">A local preview of the help command layout. No Discord request is sent.</p></article>
+ <article class="demo-card"><div class="demo-card-head"><span>03 / PHANTOM IGNITION</span><small>THEME STUDY</small></div><div class="demo-theme-preview" id="demo-theme-preview" data-demo-theme="void"><b>PHANTOM / Ω</b><span>Interface atmosphere preview</span><i>LIGHT · DEPTH · CONTRAST</i></div><div class="demo-command-list"><button type="button" data-demo-theme-choice="void" aria-pressed="true">VOID</button><button type="button" data-demo-theme-choice="inferno" aria-pressed="false">INFERNO</button><button type="button" data-demo-theme-choice="eclipse" aria-pressed="false">ECLIPSE</button></div></article>
+ <article class="demo-card"><div class="demo-card-head"><span>04 / SENJU FONT</span><small>TYPE SPECIMEN</small></div><label class="demo-specimen-label" for="demo-specimen-input">EDIT THE SPECIMEN</label><input id="demo-specimen-input" type="text" maxlength="80" value="SENJU Ω — Logic / Imagination / Creation"/><div class="demo-font-preview" id="demo-font-preview" aria-live="polite">SENJU Ω — Logic / Imagination / Creation</div></article>
+ </div><p class="void-disclaimer">ALL FOUR SAMPLES RUN LOCALLY IN THIS PANEL. THEY DO NOT CHANGE PROJECT DATA OR CONTACT EXTERNAL SERVICES.</p>`;
+const bindDemos=()=>{
+ const flip=contentNode?.querySelector<HTMLButtonElement>("#demo-flip");
+ const answer=contentNode?.querySelector<HTMLElement>("#demo-flash-answer");
+ const question=contentNode?.querySelector<HTMLElement>("#demo-flash-title");
+ flip?.addEventListener("click",()=>{
+  const shown=flip.getAttribute("aria-pressed")==="true";
+  flip.setAttribute("aria-pressed",String(!shown));
+  if(answer)answer.hidden=shown;
+  if(question)question.textContent=shown?"What is a feedback loop?":"ANSWER / FEEDBACK LOOP";
+  flip.textContent=shown?"REVEAL ANSWER":"HIDE ANSWER";
+ });
+ const commandCopy:Record<string,string>={
+  help:"A local preview of the help command layout. No Discord request is sent.",
+  profile:"A profile card could summarize public member details. This is a static concept, not a live account lookup.",
+  server:"A server overview could show configuration and health. This is a static concept, not a live server query."
+ };
+ const commandButtons=Array.from(contentNode?.querySelectorAll<HTMLButtonElement>("[data-demo-command]")??[]);
+ commandButtons.forEach(button=>button.addEventListener("click",()=>{
+  commandButtons.forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+  const output=contentNode?.querySelector<HTMLElement>("#demo-command-output");
+  if(output)output.textContent=commandCopy[button.dataset.demoCommand??"help"]??commandCopy.help;
+ }));
+ const themeButtons=Array.from(contentNode?.querySelectorAll<HTMLButtonElement>("[data-demo-theme-choice]")??[]);
+ themeButtons.forEach(button=>button.addEventListener("click",()=>{
+  const theme=button.dataset.demoThemeChoice??"void";
+  const preview=contentNode?.querySelector<HTMLElement>("#demo-theme-preview");
+  if(preview)preview.dataset.demoTheme=theme;
+  themeButtons.forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+ }));
+ const specimen=contentNode?.querySelector<HTMLInputElement>("#demo-specimen-input");
+ const specimenPreview=contentNode?.querySelector<HTMLElement>("#demo-font-preview");
+ specimen?.addEventListener("input",()=>{if(specimenPreview)specimenPreview.textContent=specimen.value||"SENJU Ω";});
+};
 const settingsMarkup=()=>'<div class="settings-list"><div><span><b>Visual theme</b><small>Switch the site atmosphere.</small></span><div class="theme-options"><button data-theme-choice="void">VOID</button><button data-theme-choice="inferno">INFERNO</button><button data-theme-choice="eclipse">ECLIPSE</button></div></div><div><span><b>Ambient field</b><small>Optional background particles.</small></span><button data-setting="ambient">TOGGLE</button></div><div><span><b>Reduced effects</b><small>Lower glow and background motion.</small></span><button data-setting="effects">TOGGLE</button></div><div><span><b>Reading mode</b><small>Hide decorative layers and improve focus.</small></span><button data-setting="reading">TOGGLE</button></div><div><span><b>Interface sounds</b><small>Short sounds only after direct interaction.</small></span><button data-setting="sound">OFF BY DEFAULT</button></div><div><span><b>Install this experience</b><small>Add SENJU to your device when supported.</small></span><button data-install>INSTALL</button></div></div><p class="void-disclaimer">PREFERENCES ARE STORED LOCALLY IN THIS BROWSER.</p>';
 const panels:Record<string,{title:string;html:()=>string}>={
  identity:{title:"Identity scanner",html:identityMarkup},
  world:{title:"World map",html:mapMarkup},
  museum:{title:"Digital museum",html:museumMarkup},
+ demos:{title:"Project demo gallery",html:demosMarkup},
  archive:{title:"VOID archive",html:archiveMarkup},
  transmission:{title:"Transmission portal",html:transmissionMarkup},
  architecture:{title:"Architecture explorer",html:architectureMarkup},
@@ -128,6 +169,7 @@ const openPanel=(key:string)=>{
    if(output&&city){const now=new Intl.DateTimeFormat("en-GB",{timeZone:city[2],hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date());output.textContent=city[0]+" / "+city[1]+" — "+now;}
  }));
  if(key==="settings") bindSettings();
+ if(key==="demos") bindDemos();
  if(key==="transmission") contentNode?.querySelector("#copy-transmission")?.addEventListener("click",async()=>{
    try{await navigator.clipboard.writeText("senjuspace@gmail.com");const b=contentNode?.querySelector<HTMLButtonElement>("#copy-transmission");if(b)b.textContent="EMAIL COPIED ✓";}catch{const b=contentNode?.querySelector<HTMLButtonElement>("#copy-transmission");if(b)b.textContent="COPY UNAVAILABLE";}
  });
@@ -194,7 +236,7 @@ const jumpItems=[
 const paletteResults=document.querySelector<HTMLElement>("#palette-results");
 if(paletteResults){
  const extra=document.createElement("div");extra.className="palette-extra";
- extra.innerHTML='<button type="button" data-jump="architecture">Architecture explorer</button><button type="button" data-jump="metrics">Developer metrics</button><button type="button" data-jump="museum">Digital museum</button><button type="button" data-jump="archive">VOID archive</button><button type="button" data-jump="transmission">Transmission portal</button><button type="button" data-copy="email">Copy email</button><button type="button" data-copy="url">Copy portfolio link</button>';
+ extra.innerHTML='<button type="button" data-jump="architecture">Architecture explorer</button><button type="button" data-jump="metrics">Developer metrics</button><button type="button" data-jump="museum">Digital museum</button><button type="button" data-jump="demos">Project demos</button><button type="button" data-jump="archive">VOID archive</button><button type="button" data-jump="transmission">Transmission portal</button><button type="button" data-copy="email">Copy email</button><button type="button" data-copy="url">Copy portfolio link</button>';
  paletteResults.after(extra);
  extra.querySelectorAll<HTMLButtonElement>("[data-jump]").forEach(b=>b.addEventListener("click",()=>openPanel(b.dataset.jump||"museum")));
  extra.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{const value=b.dataset.copy==="email"?"senjuspace@gmail.com":location.href.split("#")[0];try{await navigator.clipboard.writeText(value);b.textContent="COPIED ✓";}catch{b.textContent="COPY UNAVAILABLE";}}));
