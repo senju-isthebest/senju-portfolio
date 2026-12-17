@@ -108,3 +108,5 @@ savedButton.addEventListener("click",()=>{active={name:"Local Archive",group:"Ar
 exportButton.addEventListener("click",()=>{const data={version:1,exportedAt:new Date().toISOString(),records:read(),systems:systems.map(s=>({name:s.name,group:s.group}))};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=el("a");a.href=url;a.download="senju-void-systems.json";a.click();URL.revokeObjectURL(url);});
 renderFilters();renderList();renderDetail();
 new MutationObserver(()=>{subtitle.textContent=ar()?"مساحة موحدة للهوية والمشاريع والمعرفة والأرشيف وتجربة VOID.":"A unified control room for identity, projects, knowledge, archive and the VOID environment.";}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+
+export {};
