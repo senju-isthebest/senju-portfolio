@@ -263,3 +263,16 @@ test("offline fallback is bilingual, safe-area aware and keyboard accessible", (
   assert.match(offline, /:focus-visible/);
   assert.match(offline, /RETRY THE VOID/);
 });
+
+
+test("personal navigation routes validate, reorder and persist only known page anchors", () => {
+  assert.match(systems, /function renderNavigationPath/);
+  assert.match(systems, /senju-void-navigation-path-v1/);
+  assert.match(systems, /destinations\.some\(d=>d\[0\]===x\.id\)/);
+  assert.match(systems, /START ROUTE/);
+  assert.match(systems, /route\[index-1\],route\[index\]/);
+  assert.match(systems, /else if\(active\.mode==="path"\)renderNavigationPath\(work\)/);
+  for (const name of ["Multi-Layer Navigation","Contextual Discovery Engine","Neural Navigation Paths","Interactive Reality Layers"]) {
+    assert.ok(systems.includes('["' + name + '"'));
+  }
+});
