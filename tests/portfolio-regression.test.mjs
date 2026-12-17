@@ -250,3 +250,16 @@ test("SEO metadata includes canonical social URL and truthful structured profile
   assert.match(index, /"@type":"Person"/);
   assert.match(index, /https:\/\/github\.com\/senju-isthebest/);
 });
+
+
+test("offline fallback is bilingual, safe-area aware and keyboard accessible", () => {
+  const offline = read("public/offline.html");
+  assert.match(offline, /viewport-fit=cover/);
+  assert.match(offline, /safe-area-inset-bottom/);
+  assert.match(offline, /id="language"/);
+  assert.match(offline, /aria-pressed/);
+  assert.match(offline, /document\.documentElement\.dir=arabic\?"rtl":"ltr"/);
+  assert.match(offline, /prefers-reduced-motion:reduce/);
+  assert.match(offline, /:focus-visible/);
+  assert.match(offline, /RETRY THE VOID/);
+});
