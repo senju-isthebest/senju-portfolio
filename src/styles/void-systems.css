@@ -79,3 +79,13 @@ html[data-workspace-layout="expanded"] .systems-body{grid-template-columns:minma
 
 /* Evidence-led impact records. */
 .systems-workspace input[type=url],.systems-workspace input[type=date]{width:100%;min-height:42px;background:#101015;color:#eee;border:1px solid #7777;padding:10px;font:10px var(--mono)}
+
+
+/* User-selected presentation contexts. */
+html[data-context-mode="reading"] .content-section{max-width:980px;margin-inline:auto}
+html[data-context-mode="reading"] .grain{opacity:.18}
+html[data-context-mode="focus"] .grain{opacity:.12}
+html[data-context-mode="projects"] #work,html[data-context-mode="projects"] #case-studies,html[data-context-mode="projects"] #constellation{border-color:#aaa8}
+html[data-context-mode="identity"] #identity,html[data-context-mode="identity"] #personal-manifesto,html[data-context-mode="identity"] #identity-card{border-color:#aaa8}
+.systems-context-sections{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.systems-context-sections .systems-action{min-height:42px}
