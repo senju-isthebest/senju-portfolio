@@ -81,6 +81,7 @@ test("version 2 backup import restores validated canvas links and workspace pref
   assert.match(systems, /localStorage\.setItem\("senju-void-canvas-connections-v1"/);
   assert.match(systems, /localStorage\.setItem\("senju-workspace-layout"/);
   assert.match(systems, /extrasRestored/);
+  assert.match(systems, /filter\(\(pair:\[number,number\]\)=>\{const key=\[pair\[0\],pair\[1\]\]/);
 });
 
 test("local archive keeps a bounded record count and validates imported dates", () => {
