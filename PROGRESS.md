@@ -433,10 +433,10 @@ Validation:
 
 ## Slice 21 — active PWA and offline feedback (2026-12-17)
 
-- Added production service-worker registration on secure contexts; the existing cached shell and offline fallback are now actually activated by the site rather than merely shipping an unregistered worker file.
-- Added online/offline status feedback with Arabic/English copy and an install action only when the browser emits the supported `beforeinstallprompt` event.
+- Confirmed the existing production service-worker registration and cached-shell/offline fallback, and kept the single existing install-prompt flow in the VOID dock rather than introducing a competing install button.
+- Improved the existing offline notice with accessible live status announcements, Arabic/English connection-loss and restoration messages, and mobile safe-area spacing.
 - Added responsive status-panel styling with mobile safe-area spacing, keyboard focus visibility and reduced-motion handling.
-- The install prompt is capability-gated; unsupported browsers do not see a nonfunctional install button.
+- The existing install prompt remains capability-gated and retains its iOS Share → Add to Home Screen fallback.
 - Source-level regression coverage checks registration, connection feedback, install-event gating, safe-area styling and page integration.
 - Browser verification is still required for first-visit caching, offline reload, install prompts on supported Android/desktop browsers, iOS manual install guidance, and service-worker update lifecycle. These remain Partial until exercised on real browsers/devices.
 
