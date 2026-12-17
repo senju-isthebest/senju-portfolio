@@ -49,6 +49,13 @@ test("timeline milestones support user-entered evidence and safe external source
   assert.match(systems, /details\.join\("\\n"\)/);
 });
 
+test("local archive supports editing saved titles and bodies without changing their timestamps", () => {
+  assert.match(systems, /EDIT/);
+  assert.match(systems, /Edit note title/);
+  assert.match(systems, /Edit note text/);
+  assert.match(systems, /next\[item\.i\]=\{title:title\.trim\(\)\.slice\(0,120\),body:body\.slice\(0,5000\),at:next\[item\.i\]\.at\}/);
+});
+
 test("local archive keeps a bounded record count and validates imported dates", () => {
   assert.match(systems, /\.slice\(0,80\)/);
   assert.match(systems, /!Number\.isNaN\(Date\.parse\(r\.at\)\)/);
