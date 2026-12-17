@@ -108,8 +108,8 @@ Supersedes earlier notes about the missing list. Based on a rendered-section and
 | 73 | Local-first Privacy Controls | Tested |
 | 74 | Transmission Portal | Present, untested: email handoff and copy-address action |
 
-60 additional systems: unaudited except 5 (comparison, partial), 12 (search, tested), 13 (quick actions, partial), and 3 (knowledge graph, partial).
-20 quality checks: check 7 (JavaScript errors) partial; the rest not completed.
+60 additional systems: all 60 named rows now have a documented Partial or Tested status and map to shared workspaces or existing sections. These are not 60 independent engines; remaining depth and browser verification are tracked per row.
+20 quality checks: detailed status is recorded in the QA matrix below. CI checks source types, build, regression assertions and dependency advisories; browser/device, external crawler and deployment checks remain distinct.
 
 ## Acceptance criteria (all items)
 Meaningful function (no empty cards), integrated into existing navigation, keyboard and touch usable, text alternative for visuals, Arabic/RTL and reduced motion respected, data from real sources or labelled, no fake AI, security, metrics or status. Tested means the behaviour was exercised in a browser.
@@ -585,3 +585,10 @@ Validation:
 - Added a deterministic procedural SVG field generated locally from a user-controlled seed and density. The same inputs reproduce the same visual field.
 - Added a text alternative for generated nodes and explicit copy that distinguishes decorative visuals from real infrastructure or project dependency data.
 - Updated two system rows and added regression coverage.
+
+
+## Slice 40 — roadmap ledger consistency (2026-12-17)
+
+- Removed stale summary text that still described most of the 60-system matrix as unaudited after the later implementation slices.
+- Clarified that all 60 named rows now have a documented Partial or Tested status while shared implementations are not counted as independent engines.
+- Clarified that CI regression assertions do not replace browser/device, crawler or deployment verification.
