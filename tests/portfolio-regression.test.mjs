@@ -278,3 +278,13 @@ test("personal navigation routes validate, reorder and persist only known page a
     assert.ok(systems.includes('["' + name + '"'));
   }
 });
+
+
+test("discovery tour is user-initiated, cancellable and bounded to known sections", () => {
+  assert.match(systems, /function renderDiscoveryTour/);
+  assert.match(systems, /DISCOVERY /);
+  assert.match(systems, /CANCEL TOUR/);
+  assert.match(systems, /stops\.length-1/);
+  assert.match(systems, /getElementById\(stops\[index\]\.id\)/);
+  assert.match(systems, /else if\(active\.mode==="tour"\)renderDiscoveryTour\(work\)/);
+});
