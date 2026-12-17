@@ -128,7 +128,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 8 | Skill Progression Timeline | Partial: typed skill milestones with dates and optional evidence links; no inferred proficiency scores |
 | 9 | Personal Command Center | Partial: searchable command deck linked to existing palette, terminal, language toggle and verified page sections |
 | 10 | Context-Aware Interface | Partial: explicit user-selected overview/identity/projects/reading/quiet-focus contexts, persisted locally |
-| 11 | Dynamic Content Engine | Not started or unaudited |
+| 11 | Dynamic Content Engine | Partial: filterable documented project content; no AI-generated copy or invented project data |
 | 12 | Intelligent Search System | Tested |
 | 13 | Universal Quick Actions | Partial: searchable, keyboard/touch-operable quick actions for existing site capabilities |
 | 14 | Custom Workspace Layouts | Partial: persistent compact, focused and expanded Ω hub layouts with mobile override |
@@ -149,14 +149,14 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 29 | Dynamic Experience Generator | Partial: user-selected context presentation modes with persistent settings and section shortcuts |
 | 30 | Personal Digital Twin | Partial: user-authored identity snapshots and comparisons; not an autonomous replica |
 | 31 | Developer Signature Analyzer | Partial: self-selected reflection facets and project evidence; no automated personality or skill inference |
-| 32 | Interactive Logic Challenges | Not started or unaudited |
-| 33 | Hidden Intelligence Protocol | Not started or unaudited |
+| 32 | Interactive Logic Challenges | Partial: bounded local puzzles with answer checking and feedback; browser QA pending |
+| 33 | Hidden Intelligence Protocol | Partial: documented keyboard shortcuts, demo-terminal disclosure and reduced-motion hints |
 | 34 | Temporal Identity Archive | Partial: chronological view of dated identity snapshots and other user-saved local records |
 | 35 | Project Impact Visualizer | Partial: local evidence log for audience, need, observed outcome and optional HTTP/HTTPS proof; no invented reach or impact metrics |
-| 36 | Live Ecosystem Monitor | Not started or unaudited |
+| 36 | Live Ecosystem Monitor | Partial: public GitHub repository explorer with cached/rate-limit states; not a general uptime monitor |
 | 37 | Adaptive Interface Intelligence | Partial: user-controlled reading and quiet-focus presentation; no hidden automatic profiling |
 | 38 | Contextual Discovery Engine | Partial: user-curated routes through known portfolio sections |
-| 39 | Multi-Dimensional Project Explorer | Not started or unaudited |
+| 39 | Multi-Dimensional Project Explorer | Partial: searchable project records filtered by category/status plus technology-graph filtering |
 | 40 | The VOID Core | Partial: shared command deck launch surface for documented site systems |
 | 41 | Multiverse Interface | Partial |
 | 42 | Parallel Project Universes | Partial |
@@ -173,7 +173,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 53 | Cross-Project Intelligence | Partial: shared technology labels and related project inspection |
 | 54 | Digital Legacy System | Partial: version 2 JSON export/import restores archive records, canvas nodes/links and theme / preset / layout preferences; browser round-trip QA pending |
 | 55 | Personal Universe Map | Partial: searchable project/technology relationship view |
-| 56 | Interactive Data Sculpture | Not started or unaudited |
+| 56 | Interactive Data Sculpture | Partial: editable local canvas nodes and explicit links with a text-accessible connection workflow |
 | 57 | Neural Navigation Paths | Partial: persistent local route builder with keyboard-operable controls |
 | 58 | Autonomous Discovery Mode | Partial: seven-step user-initiated tour through known sections, with back/next/open/cancel controls; browser QA pending |
 | 59 | The Infinite Archive | Partial: local notes, capped at 80, exportable; validated JSON backup restore added, browser-tested pending |
@@ -569,3 +569,11 @@ Validation:
 - Prompts are inserted into the user's own editable reflection; existing snapshots and comparison remain local.
 - Kept the explicit transparency notice: this is not a remote AI assistant, psychological assessment or inferred identity model.
 - Updated four related catalogue rows and added regression coverage.
+
+
+## Slice 38 — challenge and intelligence audit (2026-12-17)
+
+- Removed an obsolete five-stop discovery-tour branch from the generic challenge renderer; the dedicated seven-stop cancellable tour is now the single tour implementation.
+- Re-audited the remaining challenge renderer: it provides bounded local answer checks and feedback, while Hidden Intelligence Protocol lists real shortcuts and clearly labels the terminal as a non-shell demo.
+- Updated six shared-workspace rows for project filtering, logic challenges, documented hidden interactions, public GitHub explorer scope and local canvas interactions.
+- Added regression assertions for the challenge and hidden-protocol content.
