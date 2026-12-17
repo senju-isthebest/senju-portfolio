@@ -97,6 +97,15 @@ test("the project demo gallery provides four accessible local-only samples", () 
   assert.match(globalCss, /prefers-reduced-motion:reduce/);
 });
 
+test("VOID dialog moves focus into the dialog, traps Tab, and restores the opener", () => {
+  assert.match(voidExperience, /let returnFocus:HTMLElement\|null=null/);
+  assert.match(voidExperience, /button\\[data-void-close\\]/);
+  assert.match(voidExperience, /overlay\.addEventListener\("keydown"/);
+  assert.match(voidExperience, /event\.shiftKey&&document\.activeElement===first/);
+  assert.match(voidExperience, /document\.activeElement===last/);
+  assert.match(voidExperience, /if\(target\?\.isConnected\)target\.focus\(\)/);
+});
+
 test("accessibility preferences are user-controlled and persistent", () => {
   assert.match(voidExperience, /data-setting="keyboard"/);
   assert.match(voidExperience, /data-setting="contrast"/);
