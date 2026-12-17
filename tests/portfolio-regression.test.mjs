@@ -43,6 +43,8 @@ test("local archive keeps a bounded record count and validates imported dates", 
   assert.match(systems, /!Number\.isNaN\(Date\.parse\(r\.at\)\)/);
   assert.match(systems, /senju-archive-v1/);
   assert.match(systems, /senju-void-archive-migrated-v1/);
+  assert.match(systems, /Number\.isFinite\(new Date\(parsed\)\.getTime\(\)\)/);
+  assert.doesNotMatch(systems, /Date\.UTC\(2026,0,i\+1\)/);
 });
 
 test("the systems workspace preserves keyboard, touch and reduced-motion safeguards", () => {
