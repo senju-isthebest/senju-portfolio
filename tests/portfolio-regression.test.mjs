@@ -92,7 +92,7 @@ test("the project demo gallery provides four accessible local-only samples", () 
   assert.match(voidExperience, /data-demo-theme-choice/);
   assert.match(voidExperience, /demo-specimen-input/);
   assert.match(voidExperience, /No Discord request is sent/);
-  assert.match(voidExperience, /do not change project data or contact external services/);
+  assert.match(voidExperience, /DO NOT CHANGE PROJECT DATA OR CONTACT EXTERNAL SERVICES/i);
   assert.match(globalCss, /\.demo-gallery/);
   assert.match(globalCss, /prefers-reduced-motion:reduce/);
 });
