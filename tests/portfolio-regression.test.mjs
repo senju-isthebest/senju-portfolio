@@ -355,3 +355,12 @@ test("memory reconstruction uses only dated local archive records and supports s
   assert.match(systems, /does not infer missing events or personal history/);
   assert.match(systems, /else if\(active\.mode==="memory"\)renderMemoryTimeline\(work\)/);
 });
+
+
+test("identity reflection guide offers prompts without claiming remote AI or inferred profiling", () => {
+  assert.match(systems, /const questions=\[/);
+  assert.match(systems, /What do I want to be known for/);
+  assert.match(systems, /Which problems do I naturally return to/);
+  assert.match(systems, /not an AI model, psychological assessment or inferred profile/);
+  assert.match(systems, /host\.append\(label,input,choices,prompts,save,note/);
+});
