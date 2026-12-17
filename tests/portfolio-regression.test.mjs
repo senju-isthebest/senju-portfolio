@@ -70,7 +70,7 @@ test("the roadmap keeps the 74 original additions separate from the 60 recovered
   const numbered = (section) => [...section.matchAll(/^\|\s*(\d+)\s*\|/gm)].map((match) => Number(match[1]));
   assert.deepEqual(numbered(original), Array.from({ length: 74 }, (_, i) => i + 1));
   assert.deepEqual(numbered(additional), Array.from({ length: 60 }, (_, i) => i + 1));
-  assert.deepEqual([...quality.matchAll(/^\\|\\s*Q(\\d+)\\s*\\|/gm)].map((match) => Number(match[1])), Array.from({ length: 20 }, (_, i) => i + 1));
+  assert.deepEqual([...quality.matchAll(/^\|\s*Q(\d+)\s*\|/gm)].map((match) => Number(match[1])), Array.from({ length: 20 }, (_, i) => i + 1));
   assert.match(progress, /152 separate new additions/);
   assert.match(progress, /remaining 92/);
 });
