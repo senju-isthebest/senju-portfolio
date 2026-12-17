@@ -629,4 +629,4 @@ Validation:
 - When the OS preference switches to reduced motion, the animation loop is stopped. When it switches back, the frame sampler is reset and the loop resumes only if the user's saved ambient/effects settings allow it.
 - The animation start guard now also checks the saved Reduced Effects setting, preventing a stopped loop from being restarted while reduced effects remain enabled.
 - Added a regression assertion for the media-query listener, stop/resume path, saved preference guard and CSS fallback.
-- Exact-head CI is pending for this change; browser-level OS preference switching remains part of manual QA.
+- Exact-head Build run **50094813163** passed on commit `ca2e4ad0abc11189c19a0a18a06339aacc8508f4`: `npm run check`, production build, regression tests, dependency advisory reporting and `npm audit --audit-level=moderate` all passed. Browser-level OS preference switching remains part of manual QA.
