@@ -297,3 +297,14 @@ Validation:
 - The five-stop discovery tour now localizes step names and descriptions.
 - Project matrix field labels now switch with the active page language.
 - Exact-SHA CI for this slice is pending; Arabic/RTL browser verification remains outstanding.
+
+
+## Slice 11 — regression automation, data integrity and dependency security
+
+- Added a Node built-in regression suite covering the 60 unique Ω catalogue entries and valid workspace modes, all four project records, archive bounds and migration safeguards, keyboard/touch/reduced-motion protections, bilingual entry points, and the 74 / 60 / 20 roadmap accounting.
+- The regression suite explicitly preserves the distinction between the 74 original features, the 60 recovered new-system names, the 20 QA checks, and the 152-item new scope. The remaining 92 names remain unenumerated until their approved source list is recovered.
+- CI now runs `node --test tests/*.test.mjs` after type-check and build, and records dependency audit details.
+- Legacy archive migration now handles invalid, missing and out-of-range timestamps without aborting the entire migration; invalid timestamps fall back safely.
+- Built-in timeline phases no longer carry invented January 2026 timestamps; they are labeled as phases, while user-entered milestones retain their actual dates.
+- Dependency security: Astro is pinned to 7.5.1 and the transitive `css-what` parser is overridden to patched 8.1.0. Exact-head CI run 50058192691 passed type-check, build and regression tests; `npm audit` reported **0 vulnerabilities**.
+- Still open: real browser/device QA for keyboard, touch, Arabic/RTL, reduced motion and local-storage migration; complete source names for the remaining 92 new additions; manual Firefox/Safari verification and deployment checks. These are not marked complete by source-level tests.
