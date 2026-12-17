@@ -1,4 +1,4 @@
-type Mode="reflect"|"compare"|"timeline"|"canvas"|"archive"|"challenge"|"matrix"|"preset"|"explore"|"graph"|"path"|"tour"|"command"|"decision"|"impact";
+type Mode="reflect"|"compare"|"timeline"|"canvas"|"archive"|"challenge"|"matrix"|"preset"|"explore"|"graph"|"path"|"tour"|"command"|"decision"|"impact"|"context";
 type System={name:string;group:string;description:string;mode:Mode;existing?:string};
 const systems:System[]=[
 ["AI Identity Assistant","Identity","A transparent local reflection guide; no AI service or invented facts.","reflect"],
@@ -10,7 +10,7 @@ const systems:System[]=[
 ["Interactive Skill Tree","Identity","Browse evidence-backed skills without invented proficiency scores.","explore","#dependency-graph"],
 ["Skill Progression Timeline","Identity","Build a dated, evidence-backed learning record.","timeline"],
 ["Personal Command Center","Control","One control surface for navigation, saved work and local tools.","command"],
-["Context-Aware Interface","Control","Switch presentation based on an explicit user-selected focus.","preset"],
+["Context-Aware Interface","Control","Switch presentation based on an explicit user-selected focus.","context"],
 ["Dynamic Content Engine","Control","Recompose the workspace from selected project and focus.","explore"],
 ["Intelligent Search System","Control","Search this catalogue and jump to existing page features.","explore","#command-palette"],
 ["Universal Quick Actions","Control","Launch common actions from one keyboard- and touch-friendly surface.","command","#command-palette"],
@@ -29,7 +29,7 @@ const systems:System[]=[
 ["Technology Evolution Tracker","Projects","Record technology changes with dates and evidence.","timeline"],
 ["Interactive Knowledge Constellation","Knowledge","Explore existing project constellation and connections.","explore","#constellation"],
 ["Multi-Project Connection Engine","Knowledge","Create explicit links between projects, tools and concepts.","canvas"],
-["Dynamic Experience Generator","Atmosphere","Generate a local composition from visual and interaction presets.","preset"],
+["Dynamic Experience Generator","Atmosphere","Generate a local composition from visual and interaction presets.","context"],
 ["Personal Digital Twin","Identity","A user-editable profile model, not an autonomous replica.","reflect"],
 ["Developer Signature Analyzer","Identity","Review a self-authored signature across logic, design and experimentation.","reflect"],
 ["Interactive Logic Challenges","Discovery","Solve reasoning puzzles with immediate local feedback.","challenge"],
@@ -37,7 +37,7 @@ const systems:System[]=[
 ["Temporal Identity Archive","Archive","Keep dated identity snapshots and compare descriptions.","archive"],
 ["Project Impact Visualizer","Projects","Map documented audiences and outcomes without invented metrics.","impact"],
 ["Live Ecosystem Monitor","Live Data","Review public repository signals through the existing GitHub explorer.","explore","#github-intelligence"],
-["Adaptive Interface Intelligence","Control","Apply user-controlled density and motion preferences.","preset"],
+["Adaptive Interface Intelligence","Control","Apply user-controlled density and motion preferences.","context"],
 ["Contextual Discovery Engine","Discovery","Reveal related systems through shared categories and explicit links.","explore"],
 ["Multi-Dimensional Project Explorer","Projects","Browse projects by purpose, stack, status and relationships.","matrix"],
 ["The VOID Core","Atmosphere","Unified launch point for experience layers and settings.","command"],
@@ -50,7 +50,7 @@ const systems:System[]=[
 ["Temporal Navigation System","Archive","Navigate snapshots and dated milestones chronologically.","timeline"],
 ["Memory Reconstruction Engine","Archive","Rebuild a timeline from saved local notes and user-entered dates.","archive"],
 ["Interactive Signal Network","Knowledge","Create and inspect links between ideas, projects and signals.","canvas"],
-["Dynamic Environment Composer","Atmosphere","Compose a reusable environment from theme and motion controls.","preset"],
+["Dynamic Environment Composer","Atmosphere","Compose a reusable environment from theme and motion controls.","context"],
 ["Procedural Visual Worlds","Universe","Generate a decorative local visual field from a deterministic seed.","canvas"],
 ["Project Universe Generator","Universe","Create a project map from documented project records.","explore"],
 ["Cross-Project Intelligence","Knowledge","Surface shared technologies and relationships across projects.","matrix"],
@@ -60,7 +60,7 @@ const systems:System[]=[
 ["Neural Navigation Paths","Control","Build a personal route through selected portfolio sections.","explore"],
 ["Autonomous Discovery Mode","Discovery","Offer a cancellable guided tour through existing features.","tour"],
 ["The Infinite Archive","Archive","Search, edit and export local notes with a visible storage limit.","archive","#time-capsule"],
-["Ω — Singularity Experience","Atmosphere","Synthesize identity, projects, knowledge, archive and visual layers.","preset"]
+["Ω — Singularity Experience","Atmosphere","Synthesize identity, projects, knowledge, archive and visual layers.","context"]
 ].map(([name,group,description,mode,existing])=>({name:String(name),group:String(group),description:String(description),mode:mode as Mode,existing:existing?String(existing):undefined}));
 const projects=[
 {name:"SŌRA",caseId:"sora",kind:"Learning platform",stack:"Web · Android · Firebase · Gemini",status:"In development",focus:"AI-assisted learning",url:"https://sorahub.pages.dev/"},
@@ -249,6 +249,23 @@ function renderTimeline(host:HTMLElement){
 
 
 
+
+function renderContextWorkspace(host:HTMLElement){
+  const key="senju-context-mode",select=el("select"),description=el("p","systems-note"),sections=el("div","systems-context-sections");
+  const modes=[
+    {id:"overview",label:t("Overview","نظرة عامة"),copy:t("Keep the full portfolio presentation unchanged.","اعرض البورتفوليو كاملًا دون تغيير."),targets:["home","identity","work","capabilities","stack","constellation","build-log","contact"]},
+    {id:"identity",label:t("Identity focus","تركيز الهوية"),copy:t("Emphasize identity, manifesto and profile sections.","أبرز أقسام الهوية والبيان والملف الشخصي."),targets:["identity","personal-manifesto","identity-card"]},
+    {id:"projects",label:t("Project focus","تركيز المشاريع"),copy:t("Emphasize selected work, case files and project connections.","أبرز الأعمال وملفات المشاريع وروابطها."),targets:["work","case-studies","constellation","build-log"]},
+    {id:"reading",label:t("Reading focus","تركيز القراءة"),copy:t("Use a calmer, narrower reading presentation with less ambient decoration.","استخدم عرضًا أهدأ وأضيق للقراءة مع تقليل الزخرفة المحيطة."),targets:["identity","capabilities","build-log"]},
+    {id:"focus",label:t("Quiet focus","تركيز هادئ"),copy:t("Reduce decorative atmosphere while keeping the same content and navigation.","قلّل الزخارف البصرية مع إبقاء المحتوى والتنقل كما هما."),targets:["home","work","contact"]}
+  ];
+  for(const mode of modes)select.append(new Option(mode.label,mode.id));
+  select.setAttribute("aria-label",t("Choose a user-controlled context","اختر سياق العرض"));
+  const draw=()=>{const mode=modes.find(x=>x.id===select.value)??modes[0];document.documentElement.dataset.contextMode=mode.id;description.textContent=mode.copy;sections.replaceChildren();for(const id of mode.targets){const target=document.getElementById(id);if(!target)continue;const item=el("button","systems-action");item.type="button";item.textContent=target.querySelector("h1,h2,h3")?.textContent?.trim()||id;item.addEventListener("click",()=>{dialog.close();target.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});});sections.append(item);}try{localStorage.setItem(key,mode.id);}catch{status.textContent=t("Context applies for this session; local storage is unavailable.","تم تطبيق السياق لهذه الجلسة؛ التخزين المحلي غير متاح.");}};
+  let saved="overview";try{saved=localStorage.getItem(key)??"overview";}catch{}select.value=modes.some(x=>x.id===saved)?saved:"overview";
+  select.addEventListener("change",draw);host.append(select,description,sections);draw();
+}
+
 function renderImpactLog(host:HTMLElement){
   const project=el("select"),audience=el("input"),need=el("textarea"),outcome=el("textarea"),evidence=el("input"),date=el("input"),list=el("div","systems-decision-list");
   for(const p of projects)project.append(new Option(p.name,p.name));project.setAttribute("aria-label",t("Project","المشروع"));
@@ -359,7 +376,7 @@ function renderKnowledgeGraph(host:HTMLElement){
   host.append(intro,search,techFilter,summary,grid,detail);draw();
 }
 
-function renderDetail(){detail.replaceChildren();status.textContent="";const tag=el("span","systems-kicker"),h=el("h3"),p=el("p","systems-description");tag.textContent=active.group.toUpperCase();h.textContent=active.name;p.textContent=active.description;detail.append(tag,h,p);if(active.existing)detail.append(button("OPEN EXISTING IMPLEMENTATION ↗",()=>{dialog.close();document.querySelector(active.existing!)?.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});}));const work=el("div","systems-workspace");detail.append(work);if(active.mode==="reflect")renderReflect(work);else if(active.mode==="compare")renderCompare(work);else if(active.mode==="timeline")renderTimeline(work);else if(active.mode==="canvas")renderCanvas(work);else if(active.mode==="archive")renderArchive(work);else if(active.mode==="challenge")renderChallenge(work);else if(active.mode==="matrix")renderMatrix(work);else if(active.mode==="graph")renderKnowledgeGraph(work);else if(active.mode==="path")renderNavigationPath(work);else if(active.mode==="tour")renderDiscoveryTour(work);else if(active.mode==="command")renderCommandDeck(work);else if(active.mode==="decision")renderDecisionJournal(work);else if(active.mode==="impact")renderImpactLog(work);else if(active.mode==="preset")renderPreset(work);else renderExplore(work);detail.append(button("SAVE THIS SYSTEM NOTE",()=>saveRecord(active.name,active.description)));}
+function renderDetail(){detail.replaceChildren();status.textContent="";const tag=el("span","systems-kicker"),h=el("h3"),p=el("p","systems-description");tag.textContent=active.group.toUpperCase();h.textContent=active.name;p.textContent=active.description;detail.append(tag,h,p);if(active.existing)detail.append(button("OPEN EXISTING IMPLEMENTATION ↗",()=>{dialog.close();document.querySelector(active.existing!)?.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});}));const work=el("div","systems-workspace");detail.append(work);if(active.mode==="reflect")renderReflect(work);else if(active.mode==="compare")renderCompare(work);else if(active.mode==="timeline")renderTimeline(work);else if(active.mode==="canvas")renderCanvas(work);else if(active.mode==="archive")renderArchive(work);else if(active.mode==="challenge")renderChallenge(work);else if(active.mode==="matrix")renderMatrix(work);else if(active.mode==="graph")renderKnowledgeGraph(work);else if(active.mode==="path")renderNavigationPath(work);else if(active.mode==="tour")renderDiscoveryTour(work);else if(active.mode==="command")renderCommandDeck(work);else if(active.mode==="decision")renderDecisionJournal(work);else if(active.mode==="impact")renderImpactLog(work);else if(active.mode==="context")renderContextWorkspace(work);else if(active.mode==="preset")renderPreset(work);else renderExplore(work);detail.append(button("SAVE THIS SYSTEM NOTE",()=>saveRecord(active.name,active.description)));}
 launch.addEventListener("click",()=>{dialog.showModal();search.focus();});document.addEventListener("keydown",e=>{const k=e as KeyboardEvent;if((k.ctrlKey||k.metaKey)&&k.shiftKey&&k.key.toLowerCase()==="o"){k.preventDefault();dialog.showModal();search.focus();}});close.addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});search.addEventListener("input",renderList);
 savedButton.addEventListener("click",()=>{active={name:"Local Archive",group:"Archive",description:"Search saved records stored in this browser.",mode:"archive"};renderList();renderDetail();});
 exportButton.addEventListener("click",()=>{const readLocalJson=(key:string)=>{try{return JSON.parse(localStorage.getItem(key)??"null");}catch{return null;}},readLocalText=(key:string,fallback:string)=>{try{return localStorage.getItem(key)??fallback;}catch{return fallback;}};const data={version:2,exportedAt:new Date().toISOString(),records:read(),systems:systems.map(s=>({name:s.name,group:s.group})),canvas:{nodes:readLocalJson("senju-void-canvas-v1")??[],connections:readLocalJson("senju-void-canvas-connections-v1")??[]},preferences:{theme:readLocalText("senju-theme","void"),experiencePreset:readLocalText("senju-preset-choice","void"),workspaceLayout:readLocalText("senju-workspace-layout","expanded")}};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=el("a");a.href=url;a.download="senju-void-systems.json";a.click();URL.revokeObjectURL(url);});
