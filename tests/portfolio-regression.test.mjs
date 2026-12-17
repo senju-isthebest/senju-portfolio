@@ -48,7 +48,8 @@ test("catalogue project records remain complete and uniquely addressable", () =>
 test("timeline milestones support user-entered evidence and safe external source links", () => {
   assert.match(systems, /Evidence: what changed or what did you build/);
   assert.match(systems, /Technology evolution/);
-  assert.match(systems, /Filter timeline by type/);\n  assert.match(systems, /Timeline · \"\+kind.value\+\" · /);
+  assert.match(systems, /Filter timeline by type/);
+  assert.match(systems, /"Timeline · "\+kind\.value\+" · "/);
   assert.match(systems, /new URL\(source\.value\.trim\(\)\)/);
   assert.match(systems, /parsed\.protocol!=="https:"&&parsed\.protocol!=="http:"/);
   assert.match(systems, /rel="noopener noreferrer"/);
