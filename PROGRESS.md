@@ -206,7 +206,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 ## Handoff
 Done: accessibility violations cleared (including a skip link showing through the header), Developer DNA, Skill Tree, Capability Radar.
 Verified: type check, build, Chromium axe (3 configurations), skill tree by keyboard, language memory.
-Open: first Tab after reload reached the wordmark, not the skip link (investigate DOM order). Only language memory was behavior-tested from the older "Present, untested" rows.
+Resolved in Slice 41: moved the skip link ahead of the intro overlay so it is the first focusable control after body. Only language memory was behavior-tested from the older "Present, untested" rows.
 Next: (1) skip link; (2) behavior-test remaining "Present, untested" rows; (3) Skill Progression (needs dated evidence), Project DNA Analyzer, VOID Core, Command Center, Singularity; (4) Firefox, Safari, touch gestures, deployment.
 
 
@@ -592,3 +592,10 @@ Validation:
 - Removed stale summary text that still described most of the 60-system matrix as unaudited after the later implementation slices.
 - Clarified that all 60 named rows now have a documented Partial or Tested status while shared implementations are not counted as independent engines.
 - Clarified that CI regression assertions do not replace browser/device, crawler or deployment verification.
+
+
+## Slice 41 — skip-navigation focus order (2026-12-17)
+
+- Moved the skip-to-content link before the cinematic intro overlay and its Enter button, making it the first focusable control after body.
+- Preserved its existing visible-on-focus treatment and destination.
+- Added a regression assertion for DOM order and focus styling. Actual keyboard behavior still requires browser confirmation.
