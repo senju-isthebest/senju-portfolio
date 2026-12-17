@@ -176,7 +176,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 56 | Interactive Data Sculpture | Not started or unaudited |
 | 57 | Neural Navigation Paths | Not started or unaudited |
 | 58 | Autonomous Discovery Mode | Not started or unaudited |
-| 59 | The Infinite Archive | Partial: local notes, capped at 100, exportable |
+| 59 | The Infinite Archive | Partial: local notes, capped at 80, exportable; validated JSON backup restore added, browser-tested pending |
 | 60 | Ω — Singularity Experience | Not started or unaudited |
 
 ## 20 quality checks
@@ -219,3 +219,13 @@ Next: (1) skip link; (2) behavior-test remaining "Present, untested" rows; (3) S
 - **Status is integration, not final feature-completion:** 60/60 systems are represented and connected to functional shared workspaces, but several still need deeper feature-specific behavior and browser verification. The original 74-feature matrix and 20 QA checks remain open exactly as listed above.
 - PR: https://github.com/senju-isthebest/senju-portfolio/pull/8
 - Base: `codex/phase1-foundation-integration`; `main` is untouched.
+
+
+## Scope correction — user clarification (2026-12-17)
+
+- The user clarified that the portfolio roadmap contains **152 new additions**, in addition to the **74 original additions**. These are separate scopes: 226 planned entries before genuine duplicate consolidation.
+- The 60 systems currently named in the Ω Systems Hub are only the first recorded subset of the new additions. They must **not** be represented as the full 152.
+- The 74-item original matrix remains its own checklist. Do not merge the 60-system subset into the 74 or count the QA checks as features.
+- The complete 152-item source list is not present in this repository's current roadmap file. Until the exact approved names are recovered, mark the remaining 92 as unenumerated/unverified rather than inventing names or claiming completion.
+- Deduplication rule: merge only truly equivalent user-facing capabilities; preserve distinct workflows even if they share a component or data source. Keep an explicit mapping from every original name to its implementation or its canonical merged feature.
+- New archive work in this branch: local JSON backup import now validates the records, caps imported data at 80 entries, requires confirmation before replacing the current archive, and reports storage/parse failures. Browser interaction QA is still pending.
