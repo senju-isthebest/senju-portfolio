@@ -85,7 +85,23 @@ overlay.innerHTML='<div class="void-backdrop" data-void-close></div><section cla
 document.body.append(overlay);
 const contentNode=overlay.querySelector<HTMLElement>("#void-content");
 const titleNode=overlay.querySelector<HTMLElement>("#void-title");
-const closeOverlay=()=>{overlay.classList.remove("is-open");overlay.setAttribute("aria-hidden","true");};
+let returnFocus:HTMLElement|null=null;
+const closeOverlay=()=>{
+ if(!overlay.classList.contains("is-open"))return;
+ overlay.classList.remove("is-open");
+ overlay.setAttribute("aria-hidden","true");
+ const target=returnFocus;
+ returnFocus=null;
+ if(target?.isConnected)target.focus();
+};
+overlay.addEventListener("keydown",event=>{
+ if(event.key!=="Tab"||!overlay.classList.contains("is-open"))return;
+ const focusable=Array.from(overlay.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(el=>!el.hasAttribute("hidden")&&el.getAttribute("aria-hidden")!=="true");
+ if(!focusable.length){event.preventDefault();return;}
+ const first=focusable[0],last=focusable[focusable.length-1];
+ if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+ else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+});
 const cities=[
   ["Amman","Jordan","Asia/Amman","JO"],["Taipei","Taiwan","Asia/Taipei","TW"],
   ["Toronto","Canada","America/Toronto","CA"],["New York","United States","America/New_York","US"],
@@ -158,11 +174,12 @@ const panels:Record<string,{title:string;html:()=>string}>={
  settings:{title:"Experience settings",html:settingsMarkup}
 };
 const openPanel=(key:string)=>{
+ if(!overlay.classList.contains("is-open"))returnFocus=document.activeElement instanceof HTMLElement?document.activeElement:null;
  const panel=panels[key]??panels.identity;
  if(titleNode)titleNode.textContent=panel.title;
  if(contentNode)contentNode.innerHTML=panel.html();
  overlay.classList.add("is-open");overlay.setAttribute("aria-hidden","false");
- overlay.querySelector<HTMLButtonElement>("[data-void-close]")?.focus();
+ overlay.querySelector<HTMLButtonElement>("button[data-void-close]")?.focus();
  if(key==="world") overlay.querySelectorAll<HTMLButtonElement>("[data-city]").forEach(button=>button.addEventListener("click",()=>{
    const city=cities[Number(button.dataset.city)];
    const output=overlay.querySelector<HTMLElement>("#map-time");
