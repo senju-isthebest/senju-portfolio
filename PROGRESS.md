@@ -132,7 +132,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 12 | Intelligent Search System | Tested |
 | 13 | Universal Quick Actions | Partial |
 | 14 | Custom Workspace Layouts | Partial: persistent compact, focused and expanded Ω hub layouts with mobile override |
-| 15 | Multi-Layer Navigation | Not started or unaudited |
+| 15 | Multi-Layer Navigation | Partial: user-authored local navigation route builder with reorder, remove and launch |
 | 16 | Interactive Timeline Explorer | Not started or unaudited |
 | 17 | Digital Memory Gallery | Partial: local save, search, edit, delete, JSON import and export; browser interaction QA pending |
 | 18 | Personal Archive Search | Partial: entries indexed by palette search, untested |
@@ -155,12 +155,12 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 35 | Project Impact Visualizer | Not started or unaudited |
 | 36 | Live Ecosystem Monitor | Not started or unaudited |
 | 37 | Adaptive Interface Intelligence | Not started or unaudited |
-| 38 | Contextual Discovery Engine | Not started or unaudited |
+| 38 | Contextual Discovery Engine | Partial: user-curated routes through known portfolio sections |
 | 39 | Multi-Dimensional Project Explorer | Not started or unaudited |
 | 40 | The VOID Core | Not started or unaudited |
 | 41 | Multiverse Interface | Partial |
 | 42 | Parallel Project Universes | Partial |
-| 43 | Interactive Reality Layers | Not started or unaudited |
+| 43 | Interactive Reality Layers | Partial: user-curated paths across identity, projects, capabilities and archive sections |
 | 44 | Infinite Canvas | Partial |
 | 45 | Holographic Project Display | Not started or unaudited |
 | 46 | Living Code Constellation | Partial: technology strands connect projects only where labels match |
@@ -174,7 +174,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 54 | Digital Legacy System | Partial: version 2 JSON export/import restores archive records, canvas nodes/links and theme / preset / layout preferences; browser round-trip QA pending |
 | 55 | Personal Universe Map | Partial: searchable project/technology relationship view |
 | 56 | Interactive Data Sculpture | Not started or unaudited |
-| 57 | Neural Navigation Paths | Not started or unaudited |
+| 57 | Neural Navigation Paths | Partial: persistent local route builder with keyboard-operable controls |
 | 58 | Autonomous Discovery Mode | Not started or unaudited |
 | 59 | The Infinite Archive | Partial: local notes, capped at 80, exportable; validated JSON backup restore added, browser-tested pending |
 | 60 | Ω — Singularity Experience | Not started or unaudited |
@@ -474,3 +474,12 @@ Validation:
 - Kept the retry action explicit and explained that external links and email still require connectivity.
 - Added regression checks for language direction, safe areas and accessibility affordances.
 - Service-worker cache and offline navigation still require real-browser verification; CI source tests do not simulate a disconnected browser.
+
+
+## Slice 26 — personal navigation path builder (2026-12-17)
+
+- Added a user-authored route builder to the Ω Systems Hub, backed by a local-only list of known portfolio section anchors.
+- Users can add stops, reorder them, remove them, open individual destinations or launch the route from its first stop.
+- Imported local route data is restricted to known section IDs and capped at nine stops; arbitrary selectors and external URLs are never accepted.
+- Added responsive controls and regression coverage for route validation, ordering and persistence.
+- Four catalogue entries share this route-builder implementation; they are not counted as four independent engines. Real browser keyboard/touch testing remains pending.
