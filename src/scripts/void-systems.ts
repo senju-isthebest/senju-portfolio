@@ -69,6 +69,7 @@ const projects=[
 {name:"Senju Font",caseId:"font",kind:"Type design",stack:"Python · FontTools · OpenType",status:"Project / source available",focus:"Arabic and Latin typography",url:"https://github.com/senju-isthebest/senju-font"}
 ];
 const key="senju-void-systems-v1",migrationKey="senju-void-archive-migrated-v1",reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+try{const layout=localStorage.getItem("senju-workspace-layout");if(layout==="compact"||layout==="focused"||layout==="expanded")document.documentElement.dataset.workspaceLayout=layout;}catch{}
 const ar=()=>document.documentElement.lang==="ar",t=(en:string,aa:string)=>ar()?aa:en;
 const el=<K extends keyof HTMLElementTagNameMap>(tag:K,cls?:string)=>{const n=document.createElement(tag);if(cls)n.className=cls;return n;};
 type RecordItem={title:string;body:string;at:string};
@@ -163,9 +164,14 @@ function renderTimeline(host:HTMLElement){
     const names=["VOID","INFERNO","ECLIPSE","FOCUS"];
     const apply=(name:string)=>{document.documentElement.dataset.theme=name==="FOCUS"?"void":name.toLowerCase();document.documentElement.dataset.preset=name==="FOCUS"?"focus":"default";try{localStorage.setItem(key,name.toLowerCase());}catch{}current.textContent=t("Active preset: ","النمط الحالي: ")+name;for(const b of Array.from(choices.querySelectorAll("button")))b.setAttribute("aria-pressed",String(b.textContent===name));};
     for(const name of names)choices.append(button(name,()=>apply(name)));
-    const reset=button(t("RESET PREFERENCES","إعادة ضبط التفضيلات"),()=>{document.documentElement.dataset.theme="void";document.documentElement.dataset.preset="default";try{localStorage.removeItem(key);}catch{}current.textContent=t("Default presentation restored.","تمت استعادة العرض الافتراضي.");});
-    host.append(intro,choices,reset,current);
+    const layoutHeading=el("h4"),layoutChoices=el("div","systems-choice-row"),layoutNote=el("p","systems-note"),layoutNames=["COMPACT","FOCUSED","EXPANDED"],layoutKey="senju-workspace-layout";
+    layoutHeading.textContent=t("Workspace layout","تخطيط مساحة العمل");
+    const applyLayout=(name:string)=>{document.documentElement.dataset.workspaceLayout=name.toLowerCase();try{localStorage.setItem(layoutKey,name.toLowerCase());}catch{}layoutNote.textContent=t("Active layout: ","التخطيط الحالي: ")+name;for(const b of Array.from(layoutChoices.querySelectorAll("button")))b.setAttribute("aria-pressed",String(b.textContent===name));};
+    for(const name of layoutNames)layoutChoices.append(button(name,()=>applyLayout(name)));
+    const reset=button(t("RESET PREFERENCES","إعادة ضبط التفضيلات"),()=>{document.documentElement.dataset.theme="void";document.documentElement.dataset.preset="default";document.documentElement.dataset.workspaceLayout="expanded";try{localStorage.removeItem(key);localStorage.removeItem(layoutKey);}catch{}current.textContent=t("Default presentation restored.","تمت استعادة العرض الافتراضي.");applyLayout("EXPANDED");});
+    host.append(intro,choices,layoutHeading,layoutChoices,reset,current,layoutNote);
     let saved="";try{saved=localStorage.getItem(key)??"";}catch{}apply(names.includes(saved.toUpperCase())?saved.toUpperCase():"VOID");
+    let savedLayout="expanded";try{savedLayout=localStorage.getItem(layoutKey)??"expanded";}catch{}applyLayout(layoutNames.includes(savedLayout.toUpperCase())?savedLayout.toUpperCase():"EXPANDED");
   }
   function renderExplore(host:HTMLElement){
     const intro=el("p"),grid=el("div","systems-project-grid"),search=el("input"),filter=el("select"),count=el("p","systems-note");
