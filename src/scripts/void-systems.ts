@@ -70,6 +70,7 @@ const projects=[
 ];
 const key="senju-void-systems-v1",migrationKey="senju-void-archive-migrated-v1",reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 try{const layout=localStorage.getItem("senju-workspace-layout");if(layout==="compact"||layout==="focused"||layout==="expanded")document.documentElement.dataset.workspaceLayout=layout;}catch{}
+try{const context=localStorage.getItem("senju-context-mode");if(context&&["overview","identity","projects","reading","focus"].includes(context))document.documentElement.dataset.contextMode=context;}catch{}
 const ar=()=>document.documentElement.lang==="ar",t=(en:string,aa:string)=>ar()?aa:en;
 const el=<K extends keyof HTMLElementTagNameMap>(tag:K,cls?:string)=>{const n=document.createElement(tag);if(cls)n.className=cls;return n;};
 type RecordItem={title:string;body:string;at:string};
