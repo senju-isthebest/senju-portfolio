@@ -73,6 +73,16 @@ test("local archive supports editing saved titles and bodies without changing th
   assert.match(systems, /next\[item\.i\]=\{title:title\.trim\(\)\.slice\(0,120\),body:body\.slice\(0,5000\),at:next\[item\.i\]\.at\}/);
 });
 
+test("version 2 backup import restores validated canvas links and workspace preferences", () => {
+  assert.match(systems, /isFullBackup=!!parsed&&!Array\.isArray\(parsed\)&&parsed\.version===2/);
+  assert.match(systems, /parsed\.canvas\?\.nodes/);
+  assert.match(systems, /parsed\.canvas\?\.connections/);
+  assert.match(systems, /parsed\.preferences\?\?\{\}/);
+  assert.match(systems, /localStorage\.setItem\("senju-void-canvas-connections-v1"/);
+  assert.match(systems, /localStorage\.setItem\("senju-workspace-layout"/);
+  assert.match(systems, /extrasRestored/);
+});
+
 test("local archive keeps a bounded record count and validates imported dates", () => {
   assert.match(systems, /\.slice\(0,80\)/);
   assert.match(systems, /!Number\.isNaN\(Date\.parse\(r\.at\)\)/);
