@@ -18,3 +18,7 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: node --test tests/*.test.mjs
+      - name: Audit dependency advisories
+        run: |
+          npm audit --json > npm-audit.json || true
+          node -e "const a=require('./npm-audit.json'); console.log(JSON.stringify(a.metadata?.vulnerabilities ?? {}, null, 2)); for (const [name, item] of Object.entries(a.vulnerabilities ?? {})) console.log(name, item.severity, JSON.stringify(item.fixAvailable));"
