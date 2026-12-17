@@ -118,7 +118,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 ## 60 additional systems
 | # | System | Status |
 |---|---|---|
-| 1 | AI Identity Assistant | Not started or unaudited |
+| 1 | AI Identity Assistant | Partial: transparent local reflection guide with user-selected prompts; explicitly not an AI service or automated profiler |
 | 2 | Interactive Developer DNA | Partial: interactive project/technology graph derived from documented stacks; browser QA pending |
 | 3 | Personal Knowledge Graph | Partial: interactive project/technology relationship explorer; no inferred dependencies |
 | 4 | Dynamic Project Storytelling | Partial: categorized user-entered project milestones with dates and optional evidence |
@@ -138,7 +138,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 18 | Personal Archive Search | Partial: entries indexed by palette search, untested |
 | 19 | Dynamic Status Console | Partial: counts and filters the documented project states; explicitly not a live uptime monitor |
 | 20 | VOID Experience Presets | Partial |
-| 21 | Adaptive Identity Engine | Not started or unaudited |
+| 21 | Adaptive Identity Engine | Partial: user-selected identity facets and dated reflection snapshots |
 | 22 | Interactive Thought Map | Partial: local nodes with explicit keyboard/select and pointer-based connections |
 | 23 | Project DNA Analyzer | Partial: interactive documented purpose, status, category and technology explorer |
 | 24 | Code Philosophy Showcase | Partial: structured local engineering decision journal with context, trade-offs and outcome/follow-up fields |
@@ -147,8 +147,8 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 27 | Interactive Knowledge Constellation | Partial: project/technology graph with search and inspect actions |
 | 28 | Multi-Project Connection Engine | Partial: user-created local links between canvas nodes; project-specific schemas remain open |
 | 29 | Dynamic Experience Generator | Partial: user-selected context presentation modes with persistent settings and section shortcuts |
-| 30 | Personal Digital Twin | Not started or unaudited |
-| 31 | Developer Signature Analyzer | Not started or unaudited |
+| 30 | Personal Digital Twin | Partial: user-authored identity snapshots and comparisons; not an autonomous replica |
+| 31 | Developer Signature Analyzer | Partial: self-selected reflection facets and project evidence; no automated personality or skill inference |
 | 32 | Interactive Logic Challenges | Not started or unaudited |
 | 33 | Hidden Intelligence Protocol | Not started or unaudited |
 | 34 | Temporal Identity Archive | Partial: chronological view of dated identity snapshots and other user-saved local records |
@@ -561,3 +561,11 @@ Validation:
 - The view preserves original timestamps and text, and links back to the existing archive editor for changes.
 - It explicitly does not infer missing events, dates or personal history.
 - Updated Temporal Identity Archive and Memory Reconstruction Engine rows and added regression coverage.
+
+
+## Slice 37 — guided identity reflection prompts (2026-12-17)
+
+- Added six optional reflection prompts covering values, recurring problems, learning, decisions, documented work and future exploration.
+- Prompts are inserted into the user's own editable reflection; existing snapshots and comparison remain local.
+- Kept the explicit transparency notice: this is not a remote AI assistant, psychological assessment or inferred identity model.
+- Updated four related catalogue rows and added regression coverage.
