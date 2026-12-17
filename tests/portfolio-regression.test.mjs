@@ -30,7 +30,7 @@ test("the Ω catalogue retains all 60 distinct, named systems", () => {
     assert.ok(row.name.trim(), "system name must not be empty");
     assert.ok(row.group.trim(), `${row.name}: group must not be empty`);
     assert.ok(row.description.trim(), `${row.name}: description must not be empty`);
-    assert.match(row.mode, /^(reflect|compare|timeline|canvas|archive|challenge|matrix|preset|explore)$/);
+    assert.match(row.mode, /^(reflect|compare|timeline|canvas|archive|challenge|matrix|preset|explore|graph|path|tour|command)$/);
   }
 });
 
