@@ -310,3 +310,13 @@ test("architecture canvas starter is generic, explicitly illustrative and non-de
   assert.match(systems, /Illustrative scaffold only/);
   assert.match(systems, /if\(points\.length\)\{hint\.textContent=t\("Use an empty canvas/);
 });
+
+
+test("engineering decision journal records structured user-authored context locally", () => {
+  assert.match(systems, /function renderDecisionJournal/);
+  assert.match(systems, /Decision · /);
+  assert.match(systems, /Trade-off:/);
+  assert.match(systems, /Outcome or follow-up/);
+  assert.match(systems, /user-authored engineering journal/i);
+  assert.match(systems, /else if\(active\.mode==="decision"\)renderDecisionJournal\(work\)/);
+});
