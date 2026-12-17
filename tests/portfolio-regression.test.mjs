@@ -99,7 +99,7 @@ test("the project demo gallery provides four accessible local-only samples", () 
 
 test("VOID dialog moves focus into the dialog, traps Tab, and restores the opener", () => {
   assert.match(voidExperience, /let returnFocus:HTMLElement\|null=null/);
-  assert.match(voidExperience, /button\\[data-void-close\\]/);
+  assert.match(voidExperience, /button\[data-void-close\]/);
   assert.match(voidExperience, /overlay\.addEventListener\("keydown"/);
   assert.match(voidExperience, /event\.shiftKey&&document\.activeElement===first/);
   assert.match(voidExperience, /document\.activeElement===last/);
