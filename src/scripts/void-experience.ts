@@ -174,11 +174,25 @@ const openPanel=(key:string)=>{
    try{await navigator.clipboard.writeText("senjuspace@gmail.com");const b=contentNode?.querySelector<HTMLButtonElement>("#copy-transmission");if(b)b.textContent="EMAIL COPIED ✓";}catch{const b=contentNode?.querySelector<HTMLButtonElement>("#copy-transmission");if(b)b.textContent="COPY UNAVAILABLE";}
  });
 };
+const settingActive=(k:string)=>{
+ if(k==="ambient")return root.dataset.ambient==="on";
+ if(k==="effects")return root.dataset.effects==="reduced";
+ if(k==="reading")return root.dataset.reading==="on";
+ if(k==="keyboard")return root.dataset.keyboard==="on";
+ if(k==="contrast")return root.dataset.contrast==="on";
+ if(k==="text")return root.dataset.text==="large";
+ if(k==="sound")return root.dataset.sound==="on";
+ return false;
+};
 const bindSettings=()=>{
  contentNode?.querySelector<HTMLButtonElement>("[data-install]")?.addEventListener("click",()=>{if(deferredInstallPrompt){deferredInstallPrompt.prompt().then(()=>deferredInstallPrompt?.userChoice).then(()=>{deferredInstallPrompt=null;});}else{const b=contentNode?.querySelector<HTMLButtonElement>("[data-install]");if(b)b.textContent="USE BROWSER MENU";}});
  contentNode?.querySelectorAll<HTMLButtonElement>("[data-theme-choice]").forEach(b=>b.addEventListener("click",()=>setTheme(b.dataset.themeChoice as Theme)));
- contentNode?.querySelectorAll<HTMLButtonElement>("[data-setting]").forEach(b=>b.addEventListener("click",()=>{
-   const k=b.dataset.setting;
+ contentNode?.querySelectorAll<HTMLButtonElement>("[data-setting]").forEach(b=>{
+  const k=b.dataset.setting??"";
+  const active=settingActive(k);
+  b.textContent=active?"ON":"OFF";
+  b.setAttribute("aria-pressed",String(active));
+  b.addEventListener("click",()=>{
    if(k==="ambient"){root.dataset.ambient=root.dataset.ambient==="on"?"off":"on";storage.set("senju-ambient",root.dataset.ambient);if(root.dataset.ambient==="on")startParticles();else stopParticles();}
    if(k==="effects"){root.dataset.effects=root.dataset.effects==="reduced"?"full":"reduced";storage.set("senju-effects",root.dataset.effects);if(root.dataset.effects==="full")startParticles();else stopParticles();}
    if(k==="reading"){root.dataset.reading=root.dataset.reading==="on"?"off":"on";storage.set("senju-reading",root.dataset.reading);}
@@ -186,9 +200,11 @@ const bindSettings=()=>{
    if(k==="contrast"){root.dataset.contrast=root.dataset.contrast==="on"?"off":"on";storage.set("senju-contrast",root.dataset.contrast);}
    if(k==="text"){root.dataset.text=root.dataset.text==="large"?"normal":"large";storage.set("senju-text",root.dataset.text);}
    if(k==="sound"){root.dataset.sound=root.dataset.sound==="on"?"off":"on";storage.set("senju-sound",root.dataset.sound);}
-   const active=k==="ambient"?root.dataset.ambient==="on":k==="effects"?root.dataset.effects==="reduced":k==="reading"?root.dataset.reading==="on":k==="keyboard"?root.dataset.keyboard==="on":k==="contrast"?root.dataset.contrast==="on":k==="text"?root.dataset.text==="large":false;
-   b.textContent=k==="sound"?(root.dataset.sound==="on"?"ON":"OFF"):active?"ON":"OFF";
- }));
+   const active=settingActive(k);
+   b.textContent=active?"ON":"OFF";
+   b.setAttribute("aria-pressed",String(active));
+  });
+ });
 };
 const setTheme=(theme:Theme)=>{root.dataset.theme=theme;storage.set("senju-theme",theme);};
 setTheme((storage.get("senju-theme") as Theme)||"void");
