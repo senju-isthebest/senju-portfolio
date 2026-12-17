@@ -238,3 +238,15 @@ test("knowledge graph derives project relationships from documented technology o
     assert.ok(systems.includes('["' + name + '"'), name + " should use the evidence-derived graph catalogue");
   }
 });
+
+
+test("SEO metadata includes canonical social URL and truthful structured profile data", () => {
+  assert.match(index, /name="author" content="Senju"/);
+  assert.match(index, /name="robots" content="index,follow,max-image-preview:large"/);
+  assert.match(index, /property="og:url" content="https:\/\/senju\.runs-on\.dev\//);
+  assert.match(index, /name="twitter:title"/);
+  assert.match(index, /application\/ld\+json/);
+  assert.match(index, /"@type":"ProfilePage"/);
+  assert.match(index, /"@type":"Person"/);
+  assert.match(index, /https:\/\/github\.com\/senju-isthebest/);
+});
