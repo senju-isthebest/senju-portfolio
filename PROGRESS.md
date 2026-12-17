@@ -208,3 +208,14 @@ Done: accessibility violations cleared (including a skip link showing through th
 Verified: type check, build, Chromium axe (3 configurations), skill tree by keyboard, language memory.
 Open: first Tab after reload reached the wordmark, not the skip link (investigate DOM order). Only language memory was behavior-tested from the older "Present, untested" rows.
 Next: (1) skip link; (2) behavior-test remaining "Present, untested" rows; (3) Skill Progression (needs dated evidence), Project DNA Analyzer, VOID Core, Command Center, Singularity; (4) Firefox, Safari, touch gestures, deployment.
+
+
+## Ω Systems Hub integration — 2026-12-17 (PR #8, stacked on PR #7)
+
+- Added a single searchable hub containing all **60 named additional systems** from the accepted roadmap.
+- Consolidated overlapping ideas into shared interaction surfaces instead of cloning sections: identity reflection, project comparison, evidence timelines, local archive search, idea canvas, logic challenges, project matrices, experience presets and project exploration.
+- Existing systems are linked where their implementation already exists (Developer DNA / knowledge graph, skill tree, repository intelligence, command palette, build history, constellation and time capsule).
+- Local notes are stored in this browser only. The reflection assistant and digital-twin concepts are explicitly local/user-authored; no remote AI, hidden profiling or invented personal facts are claimed.
+- **Status is integration, not final feature-completion:** 60/60 systems are represented and connected to functional shared workspaces, but several still need deeper feature-specific behavior and browser verification. The original 74-feature matrix and 20 QA checks remain open exactly as listed above.
+- PR: https://github.com/senju-isthebest/senju-portfolio/pull/8
+- Base: `codex/phase1-foundation-integration`; `main` is untouched.
