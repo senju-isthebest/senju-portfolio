@@ -1,4 +1,4 @@
-type Mode="reflect"|"compare"|"timeline"|"canvas"|"archive"|"challenge"|"matrix"|"preset"|"explore"|"graph"|"path"|"tour"|"command"|"decision"|"impact"|"context"|"memory";
+type Mode="reflect"|"compare"|"timeline"|"canvas"|"archive"|"challenge"|"matrix"|"preset"|"explore"|"graph"|"path"|"tour"|"command"|"decision"|"impact"|"context"|"memory"|"display"|"world";
 type System={name:string;group:string;description:string;mode:Mode;existing?:string};
 const systems:System[]=[
 ["AI Identity Assistant","Identity","A transparent local reflection guide; no AI service or invented facts.","reflect"],
@@ -45,13 +45,13 @@ const systems:System[]=[
 ["Parallel Project Universes","Universe","Compare project-specific universes without duplicated source data.","compare"],
 ["Interactive Reality Layers","Universe","Toggle identity, project, technology and archive layers.","preset"],
 ["Infinite Canvas","Universe","A pannable, zoomable local canvas for ideas and connections.","canvas","#dependency-graph"],
-["Holographic Project Display","Universe","Present project facts in layered views with text alternatives.","explore"],
+["Holographic Project Display","Universe","Present project facts in layered views with text alternatives.","display"],
 ["Living Code Constellation","Universe","Visualize relationships between projects and technology strands.","explore","#constellation"],
 ["Temporal Navigation System","Archive","Navigate snapshots and dated milestones chronologically.","timeline"],
 ["Memory Reconstruction Engine","Archive","Rebuild a timeline from saved local notes and user-entered dates.","memory"],
 ["Interactive Signal Network","Knowledge","Create and inspect links between ideas, projects and signals.","canvas"],
 ["Dynamic Environment Composer","Atmosphere","Compose a reusable environment from theme and motion controls.","context"],
-["Procedural Visual Worlds","Universe","Generate a decorative local visual field from a deterministic seed.","canvas"],
+["Procedural Visual Worlds","Universe","Generate a decorative local visual field from a deterministic seed.","world"],
 ["Project Universe Generator","Universe","Create a project map from documented project records.","explore"],
 ["Cross-Project Intelligence","Knowledge","Surface shared technologies and relationships across projects.","matrix"],
 ["Digital Legacy System","Archive","Export a portable snapshot of saved notes and identity records.","archive"],
@@ -250,6 +250,37 @@ function renderTimeline(host:HTMLElement){
 
 
 
+
+function renderHolographicDisplay(host:HTMLElement){
+  const projectSelect=el("select"),layerSelect=el("select"),card=el("article","systems-holo-card"),heading=el("h4"),eyebrow=el("small"),body=el("p"),facts=el("ul"),actions=el("div","systems-choice-row");
+  for(const project of projects)projectSelect.append(new Option(project.name,project.name));
+  for(const [value,label] of [["overview",t("Overview","نظرة عامة")],["technology",t("Technology layer","طبقة التقنيات")],["status",t("Status layer","طبقة الحالة")],["case",t("Case-file layer","طبقة ملف المشروع")]])layerSelect.append(new Option(label,value));
+  projectSelect.setAttribute("aria-label",t("Choose a project","اختر مشروعًا"));layerSelect.setAttribute("aria-label",t("Choose a display layer","اختر طبقة العرض"));
+  const draw=()=>{const project=projects.find(x=>x.name===projectSelect.value)??projects[0];card.dataset.layer=layerSelect.value;heading.textContent=project.name;eyebrow.textContent=project.kind.toUpperCase();facts.replaceChildren();actions.replaceChildren();if(layerSelect.value==="technology"){body.textContent=t("Documented technology stack","مجموعة التقنيات الموثقة");for(const item of project.stack.split(" · ")){const li=el("li");li.textContent=item;facts.append(li);}}else if(layerSelect.value==="status"){body.textContent=project.status;const li=el("li");li.textContent=t("Portfolio-recorded status; not a live uptime probe.","حالة مسجلة في البورتفوليو وليست فحص تشغيل مباشر.");facts.append(li);}else if(layerSelect.value==="case"){body.textContent=t("Open the documented case file or the project's public destination.","افتح ملف المشروع الموثق أو الوجهة العامة للمشروع.");const local=el("a"),external=el("a");local.href="#case-"+project.caseId;local.textContent=t("OPEN CASE FILE","افتح ملف المشروع");external.href=project.url;external.target="_blank";external.rel="noopener noreferrer";external.textContent=t("OPEN PROJECT ↗","افتح المشروع ↗");actions.append(local,external);}else{body.textContent=project.focus;for(const value of [project.kind,project.status,project.stack]){const li=el("li");li.textContent=value;facts.append(li);}}card.replaceChildren(eyebrow,heading,body,facts,actions);};
+  projectSelect.addEventListener("change",draw);layerSelect.addEventListener("change",draw);host.append(projectSelect,layerSelect,card);draw();
+}
+function renderProceduralWorld(host:HTMLElement){
+  const NS="http://www.w3.org/2000/svg",seed=el("input"),density=el("input"),generate=button(t("GENERATE WORLD","أنشئ العالم"),()=>draw()),summary=el("p","systems-note"),svg=document.createElementNS(NS,"svg") as SVGSVGElement,alternative=el("ol","systems-world-alt");
+  seed.value="SENJU-VOID";seed.maxLength=48;seed.setAttribute("aria-label",t("Deterministic world seed","بذرة العالم الثابتة"));
+  density.type="range";density.min="12";density.max="72";density.step="4";density.value="32";density.setAttribute("aria-label",t("World node density","كثافة عقد العالم"));
+  svg.setAttribute("viewBox","0 0 800 480");svg.setAttribute("role","img");svg.setAttribute("class","systems-procedural-world");
+  const draw=()=>{
+    let state=2166136261;for(const char of seed.value||"VOID")state=Math.imul(state^char.charCodeAt(0),16777619)>>>0;
+    const random=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296;};
+    const nodes=Array.from({length:Number(density.value)},()=>({x:24+random()*752,y:24+random()*432,r:1.5+random()*3}));
+    svg.replaceChildren();const bg=document.createElementNS(NS,"rect");bg.setAttribute("width","800");bg.setAttribute("height","480");bg.setAttribute("class","world-background");svg.append(bg);
+    const links:Array<[number,number]>=[];for(let i=1;i<nodes.length;i++){let nearest=0,distance=Infinity;for(let j=0;j<i;j++){const d=Math.hypot(nodes[i].x-nodes[j].x,nodes[i].y-nodes[j].y);if(d<distance){distance=d;nearest=j;}}links.push([i,nearest]);}
+    for(const [a,b] of links){const line=document.createElementNS(NS,"line");line.setAttribute("x1",String(nodes[a].x));line.setAttribute("y1",String(nodes[a].y));line.setAttribute("x2",String(nodes[b].x));line.setAttribute("y2",String(nodes[b].y));line.setAttribute("class","world-connection");svg.append(line);}
+    nodes.forEach((node,index)=>{const circle=document.createElementNS(NS,"circle");circle.setAttribute("cx",String(node.x));circle.setAttribute("cy",String(node.y));circle.setAttribute("r",String(node.r));circle.setAttribute("class","world-node-dot");svg.append(circle);});
+    alternative.replaceChildren();nodes.slice(0,18).forEach((node,index)=>{const li=el("li");li.textContent=t("Node "+(index+1)+" at "+Math.round(node.x)+", "+Math.round(node.y),"العقدة "+(index+1)+" عند "+Math.round(node.x)+"، "+Math.round(node.y));alternative.append(li);});
+    summary.textContent=t("Seed: "+(seed.value||"VOID")+" · "+nodes.length+" nodes · "+links.length+" nearest-neighbour links. Regenerating with the same seed and density reproduces the same field.","البذرة: "+(seed.value||"VOID")+" · "+nodes.length+" عقد · "+links.length+" رابطًا لأقرب جار. إعادة التوليد بالبذرة والكثافة نفسيهما تنتج الشكل نفسه.");
+    svg.setAttribute("aria-label",summary.textContent);
+  };
+  generate.addEventListener("click",draw);density.addEventListener("change",draw);seed.addEventListener("keydown",event=>{if(event.key==="Enter")draw();});
+  const note=el("p","systems-note");note.textContent=t("A deterministic decorative field generated locally from your seed. It is not a map of real infrastructure or project dependencies.","حقل بصري زخرفي ثابت يُنشأ محليًا من البذرة التي تختارها. ليس خريطة لبنية حقيقية أو لاعتماديات المشاريع.");
+  host.append(seed,density,generate,summary,svg,note,alternative);draw();
+}
+
 function renderMemoryTimeline(host:HTMLElement){
   const search=el("input"),order=el("select"),list=el("div","systems-memory-timeline"),count=el("p","systems-note"),note=el("p","systems-note");
   search.type="search";search.placeholder=t("Search saved memories and records…","ابحث في الذكريات والسجلات المحفوظة…");search.setAttribute("aria-label",search.placeholder);
@@ -385,7 +416,7 @@ function renderKnowledgeGraph(host:HTMLElement){
   host.append(intro,search,techFilter,summary,grid,detail);draw();
 }
 
-function renderDetail(){detail.replaceChildren();status.textContent="";const tag=el("span","systems-kicker"),h=el("h3"),p=el("p","systems-description");tag.textContent=active.group.toUpperCase();h.textContent=active.name;p.textContent=active.description;detail.append(tag,h,p);if(active.existing)detail.append(button("OPEN EXISTING IMPLEMENTATION ↗",()=>{dialog.close();document.querySelector(active.existing!)?.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});}));const work=el("div","systems-workspace");detail.append(work);if(active.mode==="reflect")renderReflect(work);else if(active.mode==="compare")renderCompare(work);else if(active.mode==="timeline")renderTimeline(work);else if(active.mode==="canvas")renderCanvas(work);else if(active.mode==="archive")renderArchive(work);else if(active.mode==="challenge")renderChallenge(work);else if(active.mode==="matrix")renderMatrix(work);else if(active.mode==="graph")renderKnowledgeGraph(work);else if(active.mode==="path")renderNavigationPath(work);else if(active.mode==="tour")renderDiscoveryTour(work);else if(active.mode==="command")renderCommandDeck(work);else if(active.mode==="decision")renderDecisionJournal(work);else if(active.mode==="impact")renderImpactLog(work);else if(active.mode==="context")renderContextWorkspace(work);else if(active.mode==="memory")renderMemoryTimeline(work);else if(active.mode==="preset")renderPreset(work);else renderExplore(work);detail.append(button("SAVE THIS SYSTEM NOTE",()=>saveRecord(active.name,active.description)));}
+function renderDetail(){detail.replaceChildren();status.textContent="";const tag=el("span","systems-kicker"),h=el("h3"),p=el("p","systems-description");tag.textContent=active.group.toUpperCase();h.textContent=active.name;p.textContent=active.description;detail.append(tag,h,p);if(active.existing)detail.append(button("OPEN EXISTING IMPLEMENTATION ↗",()=>{dialog.close();document.querySelector(active.existing!)?.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});}));const work=el("div","systems-workspace");detail.append(work);if(active.mode==="reflect")renderReflect(work);else if(active.mode==="compare")renderCompare(work);else if(active.mode==="timeline")renderTimeline(work);else if(active.mode==="canvas")renderCanvas(work);else if(active.mode==="archive")renderArchive(work);else if(active.mode==="challenge")renderChallenge(work);else if(active.mode==="matrix")renderMatrix(work);else if(active.mode==="graph")renderKnowledgeGraph(work);else if(active.mode==="path")renderNavigationPath(work);else if(active.mode==="tour")renderDiscoveryTour(work);else if(active.mode==="command")renderCommandDeck(work);else if(active.mode==="decision")renderDecisionJournal(work);else if(active.mode==="impact")renderImpactLog(work);else if(active.mode==="context")renderContextWorkspace(work);else if(active.mode==="memory")renderMemoryTimeline(work);else if(active.mode==="display")renderHolographicDisplay(work);else if(active.mode==="world")renderProceduralWorld(work);else if(active.mode==="preset")renderPreset(work);else renderExplore(work);detail.append(button("SAVE THIS SYSTEM NOTE",()=>saveRecord(active.name,active.description)));}
 launch.addEventListener("click",()=>{dialog.showModal();search.focus();});document.addEventListener("keydown",e=>{const k=e as KeyboardEvent;if((k.ctrlKey||k.metaKey)&&k.shiftKey&&k.key.toLowerCase()==="o"){k.preventDefault();dialog.showModal();search.focus();}});close.addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});search.addEventListener("input",renderList);
 savedButton.addEventListener("click",()=>{active={name:"Local Archive",group:"Archive",description:"Search saved records stored in this browser.",mode:"archive"};renderList();renderDetail();});
 exportButton.addEventListener("click",()=>{const readLocalJson=(key:string)=>{try{return JSON.parse(localStorage.getItem(key)??"null");}catch{return null;}},readLocalText=(key:string,fallback:string)=>{try{return localStorage.getItem(key)??fallback;}catch{return fallback;}};const data={version:2,exportedAt:new Date().toISOString(),records:read(),systems:systems.map(s=>({name:s.name,group:s.group})),canvas:{nodes:readLocalJson("senju-void-canvas-v1")??[],connections:readLocalJson("senju-void-canvas-connections-v1")??[]},preferences:{theme:readLocalText("senju-theme","void"),experiencePreset:readLocalText("senju-preset-choice","void"),workspaceLayout:readLocalText("senju-workspace-layout","expanded")}};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=el("a");a.href=url;a.download="senju-void-systems.json";a.click();URL.revokeObjectURL(url);});
