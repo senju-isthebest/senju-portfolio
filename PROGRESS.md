@@ -337,3 +337,13 @@ Validation:
 - Added regression assertions for the focus target, focus loop, and focus restoration.
 - Exact-head CI passed on `e7d23fa7779742c79c4a88aae4eb1a4a97e1bff7` (Build run **50077266454**): type-check, production build, all nine regression tests, dependency advisory report, and `npm audit --audit-level=moderate`.
 - Cloudflare Pages preview check was still running at the time of this entry; this slice has not received manual browser/device QA.
+
+
+## Slice 12 — live world-clock lifecycle (2026-12-17)
+
+- The eight-city World Map now updates the selected city's local time every second instead of leaving a stale timestamp after the initial click.
+- Selecting a different city clears the previous interval before starting the new one; closing the panel also clears the active interval.
+- Time formatting follows the current document locale (`ar-JO` for Arabic, `en-GB` otherwise).
+- Added regression coverage for the update interval, locale selection, and timer cleanup on city changes and panel close.
+- Exact-head CI passed on `53b1ec5d139481a52ddc7ce9ba130cb42ab9a4a7` (Build run **50077731789**): type-check, production build, all ten regression tests, dependency advisory report, and `npm audit --audit-level=moderate`.
+- Cloudflare Pages preview was still deploying at the time of this entry; live browser/device interaction checks remain outstanding.
