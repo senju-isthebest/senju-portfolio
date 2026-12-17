@@ -306,5 +306,5 @@ Validation:
 - CI now runs `node --test tests/*.test.mjs` after type-check and build, and records dependency audit details.
 - Legacy archive migration now handles invalid, missing and out-of-range timestamps without aborting the entire migration; invalid timestamps fall back safely.
 - Built-in timeline phases no longer carry invented January 2026 timestamps; they are labeled as phases, while user-entered milestones retain their actual dates.
-- Dependency security: Astro is pinned to 7.5.1 and the transitive `css-what` parser is overridden to patched 8.1.0. Exact-head CI run 50058192691 passed type-check, build and regression tests; `npm audit` reported **0 vulnerabilities**.
+- Dependency security: Astro is pinned to 7.5.1 and the transitive `css-what` parser is overridden to patched 8.1.0. Exact-head CI run 50058351574 at head `87481ebd0b46c2f939e3b152dca60bf9562dcd96` passed type-check, build and all seven regression tests; `npm audit` reported **0 vulnerabilities**.
 - Still open: real browser/device QA for keyboard, touch, Arabic/RTL, reduced motion and local-storage migration; complete source names for the remaining 92 new additions; manual Firefox/Safari verification and deployment checks. These are not marked complete by source-level tests.
