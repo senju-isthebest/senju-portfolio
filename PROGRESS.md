@@ -90,9 +90,9 @@ Supersedes earlier notes about the missing list. Based on a rendered-section and
 | 55 | Interactive Typography | Partial (pointer-responsive headings, untested) |
 | 56 | Dynamic Visual Effects | Present, untested: particle, ambient and CSS visual layers |
 | 57 | Advanced Command Palette | Partial |
-| 58 | Keyboard Navigation Mode | Partial: keyboard shortcuts and hints exist; no dedicated navigation mode |
+| 58 | Keyboard Navigation Mode | Partial: user-controlled keyboard focus mode with stronger focus paths and shortcut hints; no arrow-key navigation mode |
 | 59 | Reading Mode | Present, untested |
-| 60 | Accessibility Controls | Partial: focus, reading and reduced-effects controls; comprehensive browser QA remains |
+| 60 | Accessibility Controls | Partial: reading, reduced effects, keyboard focus, high contrast and larger-text controls; comprehensive browser QA remains |
 | 61 | Reduced Effects Toggle | Partial |
 | 62 | Adaptive Mobile Experience | Needs inspection |
 | 63 | Advanced Responsive Layouts | Present, untested: responsive breakpoints across core and expansion styles |
@@ -318,3 +318,12 @@ Validation:
 - The demo gallery has responsive layout, keyboard-visible focus, accessible labels/live regions, and reduced-motion styling. Its regression test is included in the current CI run.
 - Remaining source-list blocker: the approved 152 new-additions source list (especially the 92 names not yet recovered) is still unavailable in the repository or Library search results. No feature names have been invented to fill that gap.
 - Remaining verification blocker: no connected browser session was available for visual/touch/RTL checks. The last successful Cloudflare branch preview was for commit 33c33f3; the demo-gallery commit is awaiting its own CI and preview deployment.
+
+
+## Slice 13 — keyboard focus and reading accessibility controls
+
+- Added persistent, user-controlled settings for keyboard focus mode, high contrast and larger text, alongside existing reading mode and reduced-effects controls.
+- Keyboard focus mode strengthens focus indicators, hides the custom cursor and makes shortcut hints more visible. It does not claim to provide a separate arrow-key navigation system.
+- High-contrast and larger-text preferences are local to the browser and can be toggled back off.
+- Exact-head CI run 50059807830 passed `npm run check`, `npm run build`, all **9 regression tests**, and both dependency-audit steps; the audit reported **0 vulnerabilities**.
+- Cloudflare Pages preview for commit 3e81612 was still building when this entry was written. Visual, touch, screen-reader and RTL checks remain outstanding because no connected browser session is available.
