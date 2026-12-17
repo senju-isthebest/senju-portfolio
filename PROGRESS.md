@@ -622,3 +622,11 @@ Validation:
 2. Complete feature-specific behavior for the 19 Partial original features and manually exercise the 46 present-but-untested original features.
 3. Complete the 20-item browser/device/deployment QA matrix.
 4. Only then prepare PR review and wait for explicit merge/deployment authorization.
+
+
+## Reduced-motion lifecycle hardening — 17 Dec 2026
+- The particle renderer now listens for live operating-system reduced-motion preference changes, not only the preference present at page load.
+- When the OS preference switches to reduced motion, the animation loop is stopped. When it switches back, the frame sampler is reset and the loop resumes only if the user's saved ambient/effects settings allow it.
+- The animation start guard now also checks the saved Reduced Effects setting, preventing a stopped loop from being restarted while reduced effects remain enabled.
+- Added a regression assertion for the media-query listener, stop/resume path, saved preference guard and CSS fallback.
+- Exact-head CI is pending for this change; browser-level OS preference switching remains part of manual QA.
