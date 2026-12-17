@@ -145,7 +145,7 @@ const bindDemos=()=>{
  const specimenPreview=contentNode?.querySelector<HTMLElement>("#demo-font-preview");
  specimen?.addEventListener("input",()=>{if(specimenPreview)specimenPreview.textContent=specimen.value||"SENJU Ω";});
 };
-const settingsMarkup=()=>'<div class="settings-list"><div><span><b>Visual theme</b><small>Switch the site atmosphere.</small></span><div class="theme-options"><button data-theme-choice="void">VOID</button><button data-theme-choice="inferno">INFERNO</button><button data-theme-choice="eclipse">ECLIPSE</button></div></div><div><span><b>Ambient field</b><small>Optional background particles.</small></span><button data-setting="ambient">TOGGLE</button></div><div><span><b>Reduced effects</b><small>Lower glow and background motion.</small></span><button data-setting="effects">TOGGLE</button></div><div><span><b>Reading mode</b><small>Hide decorative layers and improve focus.</small></span><button data-setting="reading">TOGGLE</button></div><div><span><b>Interface sounds</b><small>Short sounds only after direct interaction.</small></span><button data-setting="sound">OFF BY DEFAULT</button></div><div><span><b>Install this experience</b><small>Add SENJU to your device when supported.</small></span><button data-install>INSTALL</button></div></div><p class="void-disclaimer">PREFERENCES ARE STORED LOCALLY IN THIS BROWSER.</p>';
+const settingsMarkup=()=>'<div class="settings-list"><div><span><b>Visual theme</b><small>Switch the site atmosphere.</small></span><div class="theme-options"><button data-theme-choice="void">VOID</button><button data-theme-choice="inferno">INFERNO</button><button data-theme-choice="eclipse">ECLIPSE</button></div></div><div><span><b>Ambient field</b><small>Optional background particles.</small></span><button data-setting="ambient">TOGGLE</button></div><div><span><b>Reduced effects</b><small>Lower glow and background motion.</small></span><button data-setting="effects">TOGGLE</button></div><div><span><b>Reading mode</b><small>Hide decorative layers and improve focus.</small></span><button data-setting="reading">TOGGLE</button></div><div><span><b>Keyboard focus mode</b><small>Show stronger focus paths and shortcut hints.</small></span><button data-setting="keyboard">OFF</button></div><div><span><b>High contrast</b><small>Increase text and control contrast.</small></span><button data-setting="contrast">OFF</button></div><div><span><b>Larger text</b><small>Increase reading text size.</small></span><button data-setting="text">OFF</button></div><div><span><b>Interface sounds</b><small>Short sounds only after direct interaction.</small></span><button data-setting="sound">OFF BY DEFAULT</button></div><div><span><b>Install this experience</b><small>Add SENJU to your device when supported.</small></span><button data-install>INSTALL</button></div></div><p class="void-disclaimer">PREFERENCES ARE STORED LOCALLY IN THIS BROWSER.</p>';
 const panels:Record<string,{title:string;html:()=>string}>={
  identity:{title:"Identity scanner",html:identityMarkup},
  world:{title:"World map",html:mapMarkup},
@@ -182,8 +182,12 @@ const bindSettings=()=>{
    if(k==="ambient"){root.dataset.ambient=root.dataset.ambient==="on"?"off":"on";storage.set("senju-ambient",root.dataset.ambient);if(root.dataset.ambient==="on")startParticles();else stopParticles();}
    if(k==="effects"){root.dataset.effects=root.dataset.effects==="reduced"?"full":"reduced";storage.set("senju-effects",root.dataset.effects);if(root.dataset.effects==="full")startParticles();else stopParticles();}
    if(k==="reading"){root.dataset.reading=root.dataset.reading==="on"?"off":"on";storage.set("senju-reading",root.dataset.reading);}
+   if(k==="keyboard"){root.dataset.keyboard=root.dataset.keyboard==="on"?"off":"on";storage.set("senju-keyboard",root.dataset.keyboard);}
+   if(k==="contrast"){root.dataset.contrast=root.dataset.contrast==="on"?"off":"on";storage.set("senju-contrast",root.dataset.contrast);}
+   if(k==="text"){root.dataset.text=root.dataset.text==="large"?"normal":"large";storage.set("senju-text",root.dataset.text);}
    if(k==="sound"){root.dataset.sound=root.dataset.sound==="on"?"off":"on";storage.set("senju-sound",root.dataset.sound);}
-   b.textContent=k==="sound"?(root.dataset.sound==="on"?"ON":"OFF"):(root.dataset[k==="ambient"?"ambient":k==="effects"?"effects":"reading"]==="on"||root.dataset.effects==="reduced"?"ON":"OFF");
+   const active=k==="ambient"?root.dataset.ambient==="on":k==="effects"?root.dataset.effects==="reduced":k==="reading"?root.dataset.reading==="on":k==="keyboard"?root.dataset.keyboard==="on":k==="contrast"?root.dataset.contrast==="on":k==="text"?root.dataset.text==="large":false;
+   b.textContent=k==="sound"?(root.dataset.sound==="on"?"ON":"OFF"):active?"ON":"OFF";
  }));
 };
 const setTheme=(theme:Theme)=>{root.dataset.theme=theme;storage.set("senju-theme",theme);};
@@ -192,6 +196,9 @@ root.dataset.ambient=storage.get("senju-ambient")||"on";
 root.dataset.effects=storage.get("senju-effects")||"full";
 root.dataset.reading=storage.get("senju-reading")||"off";
 root.dataset.sound=storage.get("senju-sound")||"off";
+root.dataset.keyboard=storage.get("senju-keyboard")||"off";
+root.dataset.contrast=storage.get("senju-contrast")||"off";
+root.dataset.text=storage.get("senju-text")||"normal";
 if(root.dataset.ambient==="on")startParticles();
 dock.querySelectorAll<HTMLButtonElement>("[data-void-open]").forEach(b=>b.addEventListener("click",()=>openPanel(b.dataset.voidOpen||"settings")));
 overlay.querySelectorAll("[data-void-close]").forEach(el=>el.addEventListener("click",closeOverlay));
