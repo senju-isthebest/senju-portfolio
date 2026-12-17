@@ -320,3 +320,13 @@ test("engineering decision journal records structured user-authored context loca
   assert.match(systems, /user-authored engineering journal/i);
   assert.match(systems, /else if\(active\.mode==="decision"\)renderDecisionJournal\(work\)/);
 });
+
+
+test("project impact workspace requires user evidence and does not invent metrics", () => {
+  assert.match(systems, /function renderImpactLog/);
+  assert.match(systems, /Who benefits/);
+  assert.match(systems, /Observed outcome/);
+  assert.match(systems, /valid HTTP or HTTPS URL/);
+  assert.match(systems, /does not invent audience sizes/);
+  assert.match(systems, /else if\(active\.mode==="impact"\)renderImpactLog\(work\)/);
+});
