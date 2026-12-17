@@ -290,3 +290,14 @@ test("discovery tour is user-initiated, cancellable and bounded to known section
   assert.match(systems, /getElementById\(stops\[index\]\.id\)/);
   assert.match(systems, /else if\(active\.mode==="tour"\)renderDiscoveryTour\(work\)/);
 });
+
+
+test("command center actions connect only to existing site controls and sections", () => {
+  assert.match(systems, /function renderCommandDeck/);
+  assert.match(systems, /#command-palette/);
+  assert.match(systems, /#terminal-launch/);
+  assert.match(systems, /#lang-toggle/);
+  assert.match(systems, /github-intelligence/);
+  assert.match(systems, /time-capsule/);
+  assert.match(systems, /else if\(active\.mode==="command"\)renderCommandDeck\(work\)/);
+});
