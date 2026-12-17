@@ -50,6 +50,7 @@ test("timeline milestones support user-entered evidence and safe external source
   assert.match(systems, /Technology evolution/);
   assert.match(systems, /Filter timeline by type/);
   assert.match(systems, /"Timeline · "\+kind\.value\+" · "/);
+  assert.match(systems, /r\.title\.slice\(11\)/);
   assert.match(systems, /new URL\(source\.value\.trim\(\)\)/);
   assert.match(systems, /parsed\.protocol!=="https:"&&parsed\.protocol!=="http:"/);
   assert.match(systems, /rel="noopener noreferrer"/);
