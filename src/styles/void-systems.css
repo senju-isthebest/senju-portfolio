@@ -89,3 +89,12 @@ html[data-context-mode="projects"] #work,html[data-context-mode="projects"] #cas
 html[data-context-mode="identity"] #identity,html[data-context-mode="identity"] #personal-manifesto,html[data-context-mode="identity"] #identity-card{border-color:#aaa8}
 .systems-context-sections{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .systems-context-sections .systems-action{min-height:42px}
+
+
+/* Chronological reconstruction of user-saved local records. */
+.systems-memory-timeline{display:grid;gap:10px;margin-top:14px}
+.systems-memory-timeline article{border:1px solid #7775;background:#101015;padding:13px}
+.systems-memory-timeline h4{margin:0 0 7px;color:#eee}
+.systems-memory-timeline p{white-space:pre-wrap;overflow-wrap:anywhere;color:#b9b9c2;font:10px/1.7 var(--mono)}
+.systems-memory-timeline small{display:block;color:#888;font:9px var(--mono);margin-bottom:8px}
+.systems-memory-timeline .systems-action{min-height:38px}
