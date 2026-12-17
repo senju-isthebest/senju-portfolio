@@ -126,11 +126,11 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 6 | Technology Compatibility Matrix | Partial: shared documented technology labels are shown; compatibility is explicitly not inferred |
 | 7 | Interactive Skill Tree | Tested: keyboard open; evidence is project use |
 | 8 | Skill Progression Timeline | Partial: dated user-entered milestones with optional evidence notes and validated HTTP/HTTPS source links; no inferred proficiency scores |
-| 9 | Personal Command Center | Partial |
+| 9 | Personal Command Center | Partial: searchable command deck linked to existing palette, terminal, language toggle and verified page sections |
 | 10 | Context-Aware Interface | Not started or unaudited |
 | 11 | Dynamic Content Engine | Not started or unaudited |
 | 12 | Intelligent Search System | Tested |
-| 13 | Universal Quick Actions | Partial |
+| 13 | Universal Quick Actions | Partial: searchable, keyboard/touch-operable quick actions for existing site capabilities |
 | 14 | Custom Workspace Layouts | Partial: persistent compact, focused and expanded Ω hub layouts with mobile override |
 | 15 | Multi-Layer Navigation | Partial: user-authored local navigation route builder with reorder, remove and launch |
 | 16 | Interactive Timeline Explorer | Not started or unaudited |
@@ -157,7 +157,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 37 | Adaptive Interface Intelligence | Not started or unaudited |
 | 38 | Contextual Discovery Engine | Partial: user-curated routes through known portfolio sections |
 | 39 | Multi-Dimensional Project Explorer | Not started or unaudited |
-| 40 | The VOID Core | Not started or unaudited |
+| 40 | The VOID Core | Partial: shared command deck launch surface for documented site systems |
 | 41 | Multiverse Interface | Partial |
 | 42 | Parallel Project Universes | Partial |
 | 43 | Interactive Reality Layers | Partial: user-curated paths across identity, projects, capabilities and archive sections |
@@ -492,3 +492,12 @@ Validation:
 - Reduced-motion preference is respected when opening a section. No autonomous navigation or background actions occur.
 - Added regression coverage and updated the Autonomous Discovery Mode row.
 - Keyboard and touch interaction still require browser QA.
+
+
+## Slice 28 — searchable command deck (2026-12-17)
+
+- Added a searchable command deck for the Personal Command Center, Universal Quick Actions and VOID Core catalogue entries.
+- Actions invoke existing site controls: command palette, terminal demo, language switch, project constellation, public GitHub explorer, local time capsule and contact section.
+- Navigation actions close the hub before scrolling; command palette and terminal actions also close the hub before opening their existing controls.
+- No duplicate command palette, fake terminal or unsupported external action was introduced.
+- Added regression coverage and updated three matrix rows. Keyboard/touch interaction testing remains pending.
