@@ -162,13 +162,13 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 42 | Parallel Project Universes | Partial |
 | 43 | Interactive Reality Layers | Partial: user-curated paths across identity, projects, capabilities and archive sections |
 | 44 | Infinite Canvas | Partial: pan/zoom SVG universe view with drag, arrow-key movement, plus/minus and Ctrl+wheel zoom; text list alternative and multiple documented views; browser/device QA pending |
-| 45 | Holographic Project Display | Not started or unaudited |
+| 45 | Holographic Project Display | Partial: layered project view with overview, technology, documented status and case-file layers; visual styling is decorative, not actual holography |
 | 46 | Living Code Constellation | Partial: technology strands connect projects only where labels match |
 | 47 | Temporal Navigation System | Partial: chronological user-entered milestones with type filtering and dated archive storage |
 | 48 | Memory Reconstruction Engine | Partial: searchable, sortable reconstruction from local saved records and their original timestamps; no inferred events |
 | 49 | Interactive Signal Network | Partial: explicit local node connections with duplicate/self-link validation |
 | 50 | Dynamic Environment Composer | Partial: selectable visual context modes that alter reading width and ambient emphasis |
-| 51 | Procedural Visual Worlds | Not started or unaudited |
+| 51 | Procedural Visual Worlds | Partial: deterministic local SVG field generated from a user seed and density, with a text alternative; decorative, not real infrastructure data |
 | 52 | Project Universe Generator | Partial: project universe view is derived from the four documented project records |
 | 53 | Cross-Project Intelligence | Partial: shared technology labels and related project inspection |
 | 54 | Digital Legacy System | Partial: version 2 JSON export/import restores archive records, canvas nodes/links and theme / preset / layout preferences; browser round-trip QA pending |
@@ -577,3 +577,11 @@ Validation:
 - Re-audited the remaining challenge renderer: it provides bounded local answer checks and feedback, while Hidden Intelligence Protocol lists real shortcuts and clearly labels the terminal as a non-shell demo.
 - Updated six shared-workspace rows for project filtering, logic challenges, documented hidden interactions, public GitHub explorer scope and local canvas interactions.
 - Added regression assertions for the challenge and hidden-protocol content.
+
+
+## Slice 39 — layered project display and procedural worlds (2026-12-17)
+
+- Added a layered project display with overview, technology, recorded status and case-file layers for the four documented projects.
+- Added a deterministic procedural SVG field generated locally from a user-controlled seed and density. The same inputs reproduce the same visual field.
+- Added a text alternative for generated nodes and explicit copy that distinguishes decorative visuals from real infrastructure or project dependency data.
+- Updated two system rows and added regression coverage.
