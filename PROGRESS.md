@@ -121,11 +121,11 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 1 | AI Identity Assistant | Not started or unaudited |
 | 2 | Interactive Developer DNA | Partial: interactive project/technology graph derived from documented stacks; browser QA pending |
 | 3 | Personal Knowledge Graph | Partial: interactive project/technology relationship explorer; no inferred dependencies |
-| 4 | Dynamic Project Storytelling | Not started or unaudited |
+| 4 | Dynamic Project Storytelling | Partial: categorized user-entered project milestones with dates and optional evidence |
 | 5 | Project Comparison Engine | Partial |
 | 6 | Technology Compatibility Matrix | Partial: shared documented technology labels are shown; compatibility is explicitly not inferred |
 | 7 | Interactive Skill Tree | Tested: keyboard open; evidence is project use |
-| 8 | Skill Progression Timeline | Partial: dated user-entered milestones with optional evidence notes and validated HTTP/HTTPS source links; no inferred proficiency scores |
+| 8 | Skill Progression Timeline | Partial: typed skill milestones with dates and optional evidence links; no inferred proficiency scores |
 | 9 | Personal Command Center | Partial: searchable command deck linked to existing palette, terminal, language toggle and verified page sections |
 | 10 | Context-Aware Interface | Not started or unaudited |
 | 11 | Dynamic Content Engine | Not started or unaudited |
@@ -133,7 +133,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 13 | Universal Quick Actions | Partial: searchable, keyboard/touch-operable quick actions for existing site capabilities |
 | 14 | Custom Workspace Layouts | Partial: persistent compact, focused and expanded Ω hub layouts with mobile override |
 | 15 | Multi-Layer Navigation | Partial: user-authored local navigation route builder with reorder, remove and launch |
-| 16 | Interactive Timeline Explorer | Not started or unaudited |
+| 16 | Interactive Timeline Explorer | Partial: filterable portfolio/skill/technology/project/decision timeline with user-entered dated entries |
 | 17 | Digital Memory Gallery | Partial: local save, search, edit, delete, JSON import and export; browser interaction QA pending |
 | 18 | Personal Archive Search | Partial: entries indexed by palette search, untested |
 | 19 | Dynamic Status Console | Partial: counts and filters the documented project states; explicitly not a live uptime monitor |
@@ -143,7 +143,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 23 | Project DNA Analyzer | Partial: interactive documented purpose, status, category and technology explorer |
 | 24 | Code Philosophy Showcase | Partial: structured local engineering decision journal with context, trade-offs and outcome/follow-up fields |
 | 25 | System Architecture Simulator | Partial: generic illustrative client/application/data/external-service scaffold on the editable local canvas; not a model of any real project's architecture |
-| 26 | Technology Evolution Tracker | Not started or unaudited |
+| 26 | Technology Evolution Tracker | Partial: typed technology evolution entries with optional validated evidence links |
 | 27 | Interactive Knowledge Constellation | Partial: project/technology graph with search and inspect actions |
 | 28 | Multi-Project Connection Engine | Partial: user-created local links between canvas nodes; project-specific schemas remain open |
 | 29 | Dynamic Experience Generator | Not started or unaudited |
@@ -164,7 +164,7 @@ Specific: comparison uses real attributes; unknown compatibility is marked; skil
 | 44 | Infinite Canvas | Partial |
 | 45 | Holographic Project Display | Not started or unaudited |
 | 46 | Living Code Constellation | Partial: technology strands connect projects only where labels match |
-| 47 | Temporal Navigation System | Not started or unaudited |
+| 47 | Temporal Navigation System | Partial: chronological user-entered milestones with type filtering and dated archive storage |
 | 48 | Memory Reconstruction Engine | Not started or unaudited |
 | 49 | Interactive Signal Network | Partial: explicit local node connections with duplicate/self-link validation |
 | 50 | Dynamic Environment Composer | Not started or unaudited |
@@ -531,3 +531,11 @@ Validation:
 - Added a project-linked impact evidence log with user-entered audience, need/problem, observed outcome, date and optional HTTP/HTTPS evidence URL.
 - Records are saved locally and displayed as evidence entries; no audience sizes, reach estimates, impact scores or unverified outcomes are generated.
 - Added input validation and regression coverage, and updated the Project Impact Visualizer row.
+
+
+## Slice 33 — categorized timeline and evidence filters (2026-12-17)
+
+- Extended the shared timeline with explicit milestone categories: portfolio, skill progression, technology evolution, project milestone and decision.
+- Added a type filter while preserving the existing built-in portfolio phases, dated user entries, evidence notes and validated HTTP/HTTPS source links.
+- Existing timeline records remain readable as legacy entries; new records carry a category prefix in the local archive.
+- Updated five related system rows and added regression assertions for category selection and filtering.
