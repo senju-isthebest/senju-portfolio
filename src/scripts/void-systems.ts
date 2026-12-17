@@ -1,4 +1,4 @@
-type Mode="reflect"|"compare"|"timeline"|"canvas"|"archive"|"challenge"|"matrix"|"preset"|"explore"|"graph"|"path"|"tour";
+type Mode="reflect"|"compare"|"timeline"|"canvas"|"archive"|"challenge"|"matrix"|"preset"|"explore"|"graph"|"path"|"tour"|"command";
 type System={name:string;group:string;description:string;mode:Mode;existing?:string};
 const systems:System[]=[
 ["AI Identity Assistant","Identity","A transparent local reflection guide; no AI service or invented facts.","reflect"],
@@ -9,11 +9,11 @@ const systems:System[]=[
 ["Technology Compatibility Matrix","Projects","Inspect technology overlap and separate observed use from unknown compatibility.","matrix"],
 ["Interactive Skill Tree","Identity","Browse evidence-backed skills without invented proficiency scores.","explore","#dependency-graph"],
 ["Skill Progression Timeline","Identity","Build a dated, evidence-backed learning record.","timeline"],
-["Personal Command Center","Control","One control surface for navigation, saved work and local tools.","preset"],
+["Personal Command Center","Control","One control surface for navigation, saved work and local tools.","command"],
 ["Context-Aware Interface","Control","Switch presentation based on an explicit user-selected focus.","preset"],
 ["Dynamic Content Engine","Control","Recompose the workspace from selected project and focus.","explore"],
 ["Intelligent Search System","Control","Search this catalogue and jump to existing page features.","explore","#command-palette"],
-["Universal Quick Actions","Control","Launch common actions from one keyboard- and touch-friendly surface.","preset","#command-palette"],
+["Universal Quick Actions","Control","Launch common actions from one keyboard- and touch-friendly surface.","command","#command-palette"],
 ["Custom Workspace Layouts","Control","Save and restore compact, focused and exploratory layouts.","preset"],
 ["Multi-Layer Navigation","Control","Move between identity, project, archive and experimental layers.","explore"],
 ["Interactive Timeline Explorer","Projects","Explore build history and add dated milestones.","timeline","#build-log"],
@@ -40,7 +40,7 @@ const systems:System[]=[
 ["Adaptive Interface Intelligence","Control","Apply user-controlled density and motion preferences.","preset"],
 ["Contextual Discovery Engine","Discovery","Reveal related systems through shared categories and explicit links.","explore"],
 ["Multi-Dimensional Project Explorer","Projects","Browse projects by purpose, stack, status and relationships.","matrix"],
-["The VOID Core","Atmosphere","Unified launch point for experience layers and settings.","preset"],
+["The VOID Core","Atmosphere","Unified launch point for experience layers and settings.","command"],
 ["Multiverse Interface","Universe","Switch between alternate views of the same documented universe.","preset"],
 ["Parallel Project Universes","Universe","Compare project-specific universes without duplicated source data.","compare"],
 ["Interactive Reality Layers","Universe","Toggle identity, project, technology and archive layers.","preset"],
@@ -233,6 +233,24 @@ function renderTimeline(host:HTMLElement){
   
 
 
+
+function renderCommandDeck(host:HTMLElement){
+  const actions=[
+    {label:t("Open command palette","افتح لوحة الأوامر"),detail:t("Search sections, projects and actions.","ابحث في الأقسام والمشاريع والإجراءات."),run:()=>{dialog.close();document.dispatchEvent(new KeyboardEvent("keydown",{key:"k",ctrlKey:true,bubbles:true}));}},
+    {label:t("Open interactive terminal","افتح الطرفية التفاعلية"),detail:t("Launch the documented local command demo.","افتح تجربة الأوامر المحلية الموثقة."),run:()=>{dialog.close();document.querySelector<HTMLButtonElement>("#terminal-launch")?.click();}},
+    {label:t("Switch language","غيّر اللغة"),detail:t("Toggle the existing Arabic / English interface.","بدّل الواجهة بين العربية والإنجليزية."),run:()=>document.querySelector<HTMLButtonElement>("#lang-toggle")?.click()},
+    {label:t("Open project constellation","افتح كوكبة المشاريع"),detail:t("Jump to the project relationship section.","انتقل إلى قسم روابط المشاريع."),run:()=>jump("constellation")},
+    {label:t("Open GitHub intelligence","افتح ذكاء GitHub"),detail:t("Inspect the existing public repository explorer.","افحص مستكشف المستودعات العامة الموجود."),run:()=>jump("github-intelligence")},
+    {label:t("Open local time capsule","افتح الكبسولة الزمنية"),detail:t("Go to locally stored future notes.","انتقل إلى الملاحظات المستقبلية المخزنة محليًا."),run:()=>jump("time-capsule")},
+    {label:t("Open contact section","افتح قسم التواصل"),detail:t("Navigate to the existing contact options.","انتقل إلى خيارات التواصل الموجودة."),run:()=>jump("contact")}
+  ];
+  const search=el("input"),list=el("div","systems-command-list"),count=el("p","systems-note");
+  search.type="search";search.placeholder=t("Filter quick actions…","تصفية الإجراءات السريعة…");search.setAttribute("aria-label",search.placeholder);
+  const jump=(id:string)=>{dialog.close();document.getElementById(id)?.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});};
+  const draw=()=>{const q=search.value.trim().toLowerCase(),found=actions.filter(a=>(a.label+" "+a.detail).toLowerCase().includes(q));list.replaceChildren();for(const action of found){const card=el("article","systems-command-item"),h=el("h4"),p=el("p"),run=button(t("EXECUTE ↗","تنفيذ ↗"),action.run);h.textContent=action.label;p.textContent=action.detail;card.append(h,p,run);list.append(card);}count.textContent=t(found.length+" available actions","عدد الإجراءات المتاحة: "+found.length);if(!found.length){const empty=el("p");empty.textContent=t("No matching action.","لا يوجد إجراء مطابق.");list.append(empty);}};
+  search.addEventListener("input",draw);host.append(search,count,list);draw();
+}
+
 function renderDiscoveryTour(host:HTMLElement){
   const stops=[
     {id:"identity",title:t("Identity / the signal","الهوية / الإشارة"),body:t("Begin with the personal identity, manifesto and the ideas behind this space.","ابدأ بالهوية الشخصية والبيان والأفكار التي تقف خلف هذه المساحة.")},
@@ -301,7 +319,7 @@ function renderKnowledgeGraph(host:HTMLElement){
   host.append(intro,search,techFilter,summary,grid,detail);draw();
 }
 
-function renderDetail(){detail.replaceChildren();status.textContent="";const tag=el("span","systems-kicker"),h=el("h3"),p=el("p","systems-description");tag.textContent=active.group.toUpperCase();h.textContent=active.name;p.textContent=active.description;detail.append(tag,h,p);if(active.existing)detail.append(button("OPEN EXISTING IMPLEMENTATION ↗",()=>{dialog.close();document.querySelector(active.existing!)?.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});}));const work=el("div","systems-workspace");detail.append(work);if(active.mode==="reflect")renderReflect(work);else if(active.mode==="compare")renderCompare(work);else if(active.mode==="timeline")renderTimeline(work);else if(active.mode==="canvas")renderCanvas(work);else if(active.mode==="archive")renderArchive(work);else if(active.mode==="challenge")renderChallenge(work);else if(active.mode==="matrix")renderMatrix(work);else if(active.mode==="graph")renderKnowledgeGraph(work);else if(active.mode==="path")renderNavigationPath(work);else if(active.mode==="tour")renderDiscoveryTour(work);else if(active.mode==="preset")renderPreset(work);else renderExplore(work);detail.append(button("SAVE THIS SYSTEM NOTE",()=>saveRecord(active.name,active.description)));}
+function renderDetail(){detail.replaceChildren();status.textContent="";const tag=el("span","systems-kicker"),h=el("h3"),p=el("p","systems-description");tag.textContent=active.group.toUpperCase();h.textContent=active.name;p.textContent=active.description;detail.append(tag,h,p);if(active.existing)detail.append(button("OPEN EXISTING IMPLEMENTATION ↗",()=>{dialog.close();document.querySelector(active.existing!)?.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});}));const work=el("div","systems-workspace");detail.append(work);if(active.mode==="reflect")renderReflect(work);else if(active.mode==="compare")renderCompare(work);else if(active.mode==="timeline")renderTimeline(work);else if(active.mode==="canvas")renderCanvas(work);else if(active.mode==="archive")renderArchive(work);else if(active.mode==="challenge")renderChallenge(work);else if(active.mode==="matrix")renderMatrix(work);else if(active.mode==="graph")renderKnowledgeGraph(work);else if(active.mode==="path")renderNavigationPath(work);else if(active.mode==="tour")renderDiscoveryTour(work);else if(active.mode==="command")renderCommandDeck(work);else if(active.mode==="preset")renderPreset(work);else renderExplore(work);detail.append(button("SAVE THIS SYSTEM NOTE",()=>saveRecord(active.name,active.description)));}
 launch.addEventListener("click",()=>{dialog.showModal();search.focus();});document.addEventListener("keydown",e=>{const k=e as KeyboardEvent;if((k.ctrlKey||k.metaKey)&&k.shiftKey&&k.key.toLowerCase()==="o"){k.preventDefault();dialog.showModal();search.focus();}});close.addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});search.addEventListener("input",renderList);
 savedButton.addEventListener("click",()=>{active={name:"Local Archive",group:"Archive",description:"Search saved records stored in this browser.",mode:"archive"};renderList();renderDetail();});
 exportButton.addEventListener("click",()=>{const readLocalJson=(key:string)=>{try{return JSON.parse(localStorage.getItem(key)??"null");}catch{return null;}},readLocalText=(key:string,fallback:string)=>{try{return localStorage.getItem(key)??fallback;}catch{return fallback;}};const data={version:2,exportedAt:new Date().toISOString(),records:read(),systems:systems.map(s=>({name:s.name,group:s.group})),canvas:{nodes:readLocalJson("senju-void-canvas-v1")??[],connections:readLocalJson("senju-void-canvas-connections-v1")??[]},preferences:{theme:readLocalText("senju-theme","void"),experiencePreset:readLocalText("senju-preset-choice","void"),workspaceLayout:readLocalText("senju-workspace-layout","expanded")}};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=el("a");a.href=url;a.download="senju-void-systems.json";a.click();URL.revokeObjectURL(url);});
