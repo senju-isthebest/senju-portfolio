@@ -345,3 +345,13 @@ test("context workspace is user-selected, persistent and limited to verified sec
   assert.match(systems, /reading|projects|identity|focus/);
   assert.match(systems, /else if\(active\.mode==="context"\)renderContextWorkspace\(work\)/);
 });
+
+
+test("memory reconstruction uses only dated local archive records and supports search/order", () => {
+  assert.match(systems, /function renderMemoryTimeline/);
+  assert.match(systems, /Search saved memories and records/);
+  assert.match(systems, /Newest first/);
+  assert.match(systems, /read\(\)\.map\(\(record,index\)=>\(\{\.\.\.record,index\}\)\)/);
+  assert.match(systems, /does not infer missing events or personal history/);
+  assert.match(systems, /else if\(active\.mode==="memory"\)renderMemoryTimeline\(work\)/);
+});
