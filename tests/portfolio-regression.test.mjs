@@ -57,6 +57,11 @@ test("the systems workspace preserves keyboard, touch and reduced-motion safegua
   assert.match(systemsCss, /prefers-reduced-motion:reduce/);
 });
 
+test("skip navigation is the first keyboard-accessible control before the site header", () => {
+  assert.ok(index.indexOf('<a class="skip-link"') >= 0);
+  assert.ok(index.indexOf('<a class="skip-link"') < index.indexOf('<header class="site-header">'));
+});
+
 test("the portfolio keeps its bilingual entry points and core identity sections", () => {
   for (const id of ["identity", "work", "capabilities", "stack", "contact", "constellation", "build-log"]) {
     assert.ok(index.includes(`id="${id}"`), `missing core section: ${id}`);
