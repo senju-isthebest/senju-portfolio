@@ -75,3 +75,7 @@ html[data-workspace-layout="expanded"] .systems-body{grid-template-columns:minma
 .systems-decision-list p{white-space:pre-wrap;overflow-wrap:anywhere;color:#b9b9c2;font:10px/1.7 var(--mono)}
 .systems-decision-list small{color:#888;font:9px var(--mono)}
 .systems-workspace textarea{width:100%;min-height:84px;resize:vertical;background:#101015;color:#eee;border:1px solid #7777;padding:11px;font:11px/1.6 var(--mono)}
+
+
+/* Evidence-led impact records. */
+.systems-workspace input[type=url],.systems-workspace input[type=date]{width:100%;min-height:42px;background:#101015;color:#eee;border:1px solid #7777;padding:10px;font:10px var(--mono)}
