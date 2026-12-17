@@ -96,8 +96,8 @@ Supersedes earlier notes about the missing list. Based on a rendered-section and
 | 61 | Reduced Effects Toggle | Partial |
 | 62 | Adaptive Mobile Experience | Needs inspection |
 | 63 | Advanced Responsive Layouts | Present, untested: responsive breakpoints across core and expansion styles |
-| 64 | PWA Expansion | Partial |
-| 65 | Offline Experience | Partial |
+| 64 | PWA Expansion | Partial: registered service worker, install-prompt handling when supported, and safe-area-aware mobile status UI; installability still depends on browser/platform requirements |
+| 65 | Offline Experience | Partial: service worker now registers on secure contexts, serves cached shell/offline fallback, and announces connection changes; real offline browser verification remains pending |
 | 66 | Digital Fingerprint | Present, untested: decorative SVG explicitly labelled non-biometric |
 | 67 | Session / Visit Lens | Present, untested |
 | 68 | Decision Log | Present, untested: project trade-offs and engineering decisions |
@@ -429,3 +429,13 @@ Validation:
 - Replacement still requires explicit confirmation. If the archive is saved but optional canvas/preference storage fails, the UI reports the partial restore rather than claiming full success.
 - Updated Digital Legacy System to Partial with full v2 round-trip support; actual browser round-trip QA remains pending.
 - Exact-head CI passed on `7af44d9c19f0159093c5bdeef5be4f6cee21d413` (Build run **50080913253**): type-check, production build, all **19 regression tests**, dependency advisory report and `npm audit --audit-level=moderate`.
+
+
+## Slice 21 — active PWA and offline feedback (2026-12-17)
+
+- Added production service-worker registration on secure contexts; the existing cached shell and offline fallback are now actually activated by the site rather than merely shipping an unregistered worker file.
+- Added online/offline status feedback with Arabic/English copy and an install action only when the browser emits the supported `beforeinstallprompt` event.
+- Added responsive status-panel styling with mobile safe-area spacing, keyboard focus visibility and reduced-motion handling.
+- The install prompt is capability-gated; unsupported browsers do not see a nonfunctional install button.
+- Source-level regression coverage checks registration, connection feedback, install-event gating, safe-area styling and page integration.
+- Browser verification is still required for first-visit caching, offline reload, install prompts on supported Android/desktop browsers, iOS manual install guidance, and service-worker update lifecycle. These remain Partial until exercised on real browsers/devices.
