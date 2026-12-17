@@ -1,4 +1,4 @@
-type Mode="reflect"|"compare"|"timeline"|"canvas"|"archive"|"challenge"|"matrix"|"preset"|"explore"|"graph";
+type Mode="reflect"|"compare"|"timeline"|"canvas"|"archive"|"challenge"|"matrix"|"preset"|"explore"|"graph"|"path";
 type System={name:string;group:string;description:string;mode:Mode;existing?:string};
 const systems:System[]=[
 ["AI Identity Assistant","Identity","A transparent local reflection guide; no AI service or invented facts.","reflect"],
@@ -231,6 +231,30 @@ function renderTimeline(host:HTMLElement){
     search.addEventListener("input",draw);filter.addEventListener("change",draw);statusFilter.addEventListener("change",draw);host.append(intro,search,filter,statusFilter,count,statusSummary,grid);draw();
   }
   
+
+function renderNavigationPath(host:HTMLElement){
+  const key="senju-void-navigation-path-v1";
+  const destinations=[["identity",t("Identity","الهوية")],["work",t("Selected work","الأعمال")],["capabilities",t("Capabilities","المهارات")],["stack",t("Technology stack","التقنيات")],["status",t("Live status","الحالة")],["case-studies",t("Case studies","دراسات المشاريع")],["constellation",t("Project constellation","كوكبة المشاريع")],["build-log",t("Build log","سجل البناء")],["contact",t("Contact","التواصل")]];
+  const select=el("select"),list=el("ol","systems-route-list"),actions=el("div","systems-choice-row"),add=button(t("ADD STOP","أضف محطة"),()=>{const item=destinations.find(x=>x[0]===select.value);if(!item||route.some(x=>x.id===item[0]))return;route.push({id:item[0],label:item[1]});save();draw();}),start=button(t("START ROUTE","ابدأ المسار"),()=>{if(!route.length){status.textContent=t("Add at least one stop first.","أضف محطة واحدة على الأقل أولًا.");return;}const target=document.getElementById(route[0].id);dialog.close();target?.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});});
+  select.setAttribute("aria-label",t("Choose a portfolio destination","اختر وجهة في البورتفوليو"));
+  for(const [id,label] of destinations)select.append(new Option(label,id));
+  let route:Array<{id:string;label:string}>=[];
+  try{const raw=JSON.parse(localStorage.getItem(key)??"[]");if(Array.isArray(raw))route=raw.filter((x:any)=>x&&destinations.some(d=>d[0]===x.id)&&typeof x.label==="string").slice(0,9);}catch{route=[];}
+  const save=()=>{try{localStorage.setItem(key,JSON.stringify(route));status.textContent=t("Route saved locally.","تم حفظ المسار محليًا.");}catch{status.textContent=t("Local storage is unavailable.","التخزين المحلي غير متاح.");}};
+  const draw=()=>{
+    list.replaceChildren();
+    route.forEach((stop,index)=>{
+      const row=el("li"),label=el("span"),controls=el("div","systems-choice-row"),up=button("↑",()=>{if(index===0)return;[route[index-1],route[index]]=[route[index],route[index-1]];save();draw();}),down=button("↓",()=>{if(index===route.length-1)return;[route[index+1],route[index]]=[route[index],route[index+1]];save();draw();}),remove=button(t("REMOVE","حذف"),()=>{route.splice(index,1);save();draw();}),open=button(t("OPEN","افتح"),()=>{const target=document.getElementById(stop.id);dialog.close();target?.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});});
+      label.textContent=stop.label;up.disabled=index===0;down.disabled=index===route.length-1;controls.append(up,down,remove,open);row.append(label,controls);list.append(row);
+    });
+    if(!route.length){const empty=el("li");empty.textContent=t("Your route is empty. Add portfolio destinations to build a personal path.","مسارك فارغ. أضف وجهات من البورتفوليو لبناء مسارك الخاص.");list.append(empty);}
+    start.disabled=!route.length;
+  };
+  actions.append(add,start);
+  const note=el("p","systems-note");note.textContent=t("Your route is saved only in this browser. Stops use existing page sections; no external navigation is added.","يُحفظ مسارك في هذا المتصفح فقط. تستخدم المحطات أقسام الصفحة الموجودة دون إضافة تنقل خارجي.");
+  host.append(select,actions,list,note);draw();
+}
+
 function renderKnowledgeGraph(host:HTMLElement){
   const intro=el("p","systems-note"),search=el("input"),techFilter=el("select"),summary=el("p","systems-note"),grid=el("div","systems-project-grid"),detail=el("section","systems-graph-detail");
   intro.textContent=t("Relationships below are derived only from the documented project technology lists. A shared label means overlap, not verified compatibility or dependency.","العلاقات هنا مستنتجة فقط من قوائم التقنيات الموثقة للمشاريع. تشابه التقنية لا يعني توافقًا أو اعتمادًا مؤكدًا.");
@@ -259,7 +283,7 @@ function renderKnowledgeGraph(host:HTMLElement){
   host.append(intro,search,techFilter,summary,grid,detail);draw();
 }
 
-function renderDetail(){detail.replaceChildren();status.textContent="";const tag=el("span","systems-kicker"),h=el("h3"),p=el("p","systems-description");tag.textContent=active.group.toUpperCase();h.textContent=active.name;p.textContent=active.description;detail.append(tag,h,p);if(active.existing)detail.append(button("OPEN EXISTING IMPLEMENTATION ↗",()=>{dialog.close();document.querySelector(active.existing!)?.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});}));const work=el("div","systems-workspace");detail.append(work);if(active.mode==="reflect")renderReflect(work);else if(active.mode==="compare")renderCompare(work);else if(active.mode==="timeline")renderTimeline(work);else if(active.mode==="canvas")renderCanvas(work);else if(active.mode==="archive")renderArchive(work);else if(active.mode==="challenge")renderChallenge(work);else if(active.mode==="matrix")renderMatrix(work);else if(active.mode==="graph")renderKnowledgeGraph(work);else if(active.mode==="preset")renderPreset(work);else renderExplore(work);detail.append(button("SAVE THIS SYSTEM NOTE",()=>saveRecord(active.name,active.description)));}
+function renderDetail(){detail.replaceChildren();status.textContent="";const tag=el("span","systems-kicker"),h=el("h3"),p=el("p","systems-description");tag.textContent=active.group.toUpperCase();h.textContent=active.name;p.textContent=active.description;detail.append(tag,h,p);if(active.existing)detail.append(button("OPEN EXISTING IMPLEMENTATION ↗",()=>{dialog.close();document.querySelector(active.existing!)?.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});}));const work=el("div","systems-workspace");detail.append(work);if(active.mode==="reflect")renderReflect(work);else if(active.mode==="compare")renderCompare(work);else if(active.mode==="timeline")renderTimeline(work);else if(active.mode==="canvas")renderCanvas(work);else if(active.mode==="archive")renderArchive(work);else if(active.mode==="challenge")renderChallenge(work);else if(active.mode==="matrix")renderMatrix(work);else if(active.mode==="graph")renderKnowledgeGraph(work);else if(active.mode==="path")renderNavigationPath(work);else if(active.mode==="preset")renderPreset(work);else renderExplore(work);detail.append(button("SAVE THIS SYSTEM NOTE",()=>saveRecord(active.name,active.description)));}
 launch.addEventListener("click",()=>{dialog.showModal();search.focus();});document.addEventListener("keydown",e=>{const k=e as KeyboardEvent;if((k.ctrlKey||k.metaKey)&&k.shiftKey&&k.key.toLowerCase()==="o"){k.preventDefault();dialog.showModal();search.focus();}});close.addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});search.addEventListener("input",renderList);
 savedButton.addEventListener("click",()=>{active={name:"Local Archive",group:"Archive",description:"Search saved records stored in this browser.",mode:"archive"};renderList();renderDetail();});
 exportButton.addEventListener("click",()=>{const readLocalJson=(key:string)=>{try{return JSON.parse(localStorage.getItem(key)??"null");}catch{return null;}},readLocalText=(key:string,fallback:string)=>{try{return localStorage.getItem(key)??fallback;}catch{return fallback;}};const data={version:2,exportedAt:new Date().toISOString(),records:read(),systems:systems.map(s=>({name:s.name,group:s.group})),canvas:{nodes:readLocalJson("senju-void-canvas-v1")??[],connections:readLocalJson("senju-void-canvas-connections-v1")??[]},preferences:{theme:readLocalText("senju-theme","void"),experiencePreset:readLocalText("senju-preset-choice","void"),workspaceLayout:readLocalText("senju-workspace-layout","expanded")}};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=el("a");a.href=url;a.download="senju-void-systems.json";a.click();URL.revokeObjectURL(url);});
