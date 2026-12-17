@@ -271,6 +271,8 @@ test("personal navigation routes validate, reorder and persist only known page a
   assert.match(systems, /destinations\.some\(d=>d\[0\]===x\.id\)/);
   assert.match(systems, /START ROUTE/);
   assert.match(systems, /route\[index-1\],route\[index\]/);
+  assert.match(systems, /seen=new Set<string>\(\)/);
+  assert.match(systems, /setAttribute\("aria-label",t\("Move /);
   assert.match(systems, /else if\(active\.mode==="path"\)renderNavigationPath\(work\)/);
   for (const name of ["Multi-Layer Navigation","Contextual Discovery Engine","Neural Navigation Paths","Interactive Reality Layers"]) {
     assert.ok(systems.includes('["' + name + '"'));
