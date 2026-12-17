@@ -283,3 +283,10 @@ Validation:
 - Added manipulation touch behavior for buttons and applied reduced-motion overrides across the full hub, not only the launcher.
 - Set a dark native control color scheme to keep date, select and form controls consistent with the Obsidian interface.
 - CI for this exact slice is pending; verify its exact SHA before marking it complete. Browser-based touch, keyboard and reduced-motion checks remain open.
+
+
+## Slice 9 — Arabic interaction completeness
+
+- Logic challenge prompts and explanations now switch with the active page language.
+- Archive timestamps use an explicit locale matching the active language rather than the browser's unrelated default locale.
+- These are source-level changes; visual and interaction QA in a real Arabic/RTL browser session is still required.
