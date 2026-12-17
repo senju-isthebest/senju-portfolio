@@ -49,6 +49,15 @@ test("timeline milestones support user-entered evidence and safe external source
   assert.match(systems, /details\.join\("\\n"\)/);
 });
 
+test("idea canvas supports explicit pointer and select-based node connections", () => {
+  assert.match(systems, /senju-void-canvas-connections-v1/);
+  assert.match(systems, /CONNECT SELECTED NODES/);
+  assert.match(systems, /CONNECT ON CANVAS/);
+  assert.match(systems, /connectNodes\(Number\(from\.value\),Number\(to\.value\)\)/);
+  assert.match(systems, /connections\.filter\(\(\[a,b\]\)=>a<points\.length&&b<points\.length\)/);
+  assert.match(systems, /Choose two different existing nodes/);
+});
+
 test("local archive supports editing saved titles and bodies without changing their timestamps", () => {
   assert.match(systems, /EDIT/);
   assert.match(systems, /Edit note title/);
