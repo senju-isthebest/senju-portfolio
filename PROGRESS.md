@@ -229,3 +229,20 @@ Next: (1) skip link; (2) behavior-test remaining "Present, untested" rows; (3) S
 - The complete 152-item source list is not present in this repository's current roadmap file. Until the exact approved names are recovered, mark the remaining 92 as unenumerated/unverified rather than inventing names or claiming completion.
 - Deduplication rule: merge only truly equivalent user-facing capabilities; preserve distinct workflows even if they share a component or data source. Keep an explicit mapping from every original name to its implementation or its canonical merged feature.
 - New archive work in this branch: local JSON backup import now validates the records, caps imported data at 80 entries, requires confirmation before replacing the current archive, and reports storage/parse failures. Browser interaction QA is still pending.
+
+
+## Slice 4 — VOID Systems interaction depth
+
+Implemented in the current PR head:
+- Timeline: dated, user-entered milestones are stored in the local archive and rendered alongside the four clearly labelled portfolio phases.
+- Idea canvas: nodes are bounded and labelled, saved to local storage, restored on revisit, and can be undone or cleared with confirmation.
+- Logic challenges: three distinct questions with input validation, explanations, progress and next-challenge navigation.
+- Project DNA / technology matrix: presents the documented project purpose, category, status and technology strands; filtering is limited to recorded values.
+- Experience presets: VOID / INFERNO / ECLIPSE / FOCUS apply existing theme and focus attributes, persist locally, expose pressed state, and can be reset.
+- Archive backup restore: schema-checked JSON import, safe record filtering, maximum 80 records, replacement confirmation and explicit failure feedback.
+
+Validation:
+- Previous latest CI passed for archive work at `973ca76610da65f9ca8ffea9c571c7325715feb1`.
+- CI for the current interaction-depth commit is queued/running; do not mark this slice CI-verified until its exact SHA passes.
+- Manual keyboard, touch, Arabic/RTL, reduced-motion and browser-storage QA remain outstanding.
+- The systems hub still contains 60 named entries. Each entry routes to a shared functional workspace or an existing implementation; shared workspace types are intentional composition, not 60 wholly separate backends.
