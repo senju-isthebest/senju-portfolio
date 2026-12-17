@@ -50,3 +50,10 @@ html[data-workspace-layout="expanded"] .systems-body{grid-template-columns:minma
 .systems-route-list .systems-action{min-height:38px;padding:7px 10px}
 .systems-route-list .systems-action:disabled{opacity:.35;cursor:not-allowed}
 @media(max-width:520px){.systems-route-list li{align-items:stretch;flex-direction:column}.systems-route-list .systems-choice-row>*{flex:1}}
+
+
+/* Cancellable, user-initiated discovery tour. */
+.systems-workspace>.systems-note{line-height:1.8}
+.systems-workspace h4{color:#eee;font-size:clamp(18px,2.5vw,24px);font-weight:400}
+.systems-workspace .systems-choice-row{display:flex;flex-wrap:wrap;gap:8px}
+.systems-workspace .systems-action:disabled{opacity:.35;cursor:not-allowed}
