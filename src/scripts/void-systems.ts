@@ -68,11 +68,11 @@ const projects=[
 {name:"Phantom Ignition",caseId:"phantom",kind:"Interface theme",stack:"CSS · Discord",status:"Shipped / source available",focus:"Interface design",url:"https://github.com/senju-isthebest/senju-discord-them"},
 {name:"Senju Font",caseId:"font",kind:"Type design",stack:"Python · FontTools · OpenType",status:"Project / source available",focus:"Arabic and Latin typography",url:"https://github.com/senju-isthebest/senju-font"}
 ];
-const key="senju-void-systems-v1",reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const key="senju-void-systems-v1",migrationKey="senju-void-archive-migrated-v1",reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ar=()=>document.documentElement.lang==="ar",t=(en:string,aa:string)=>ar()?aa:en;
 const el=<K extends keyof HTMLElementTagNameMap>(tag:K,cls?:string)=>{const n=document.createElement(tag);if(cls)n.className=cls;return n;};
 type RecordItem={title:string;body:string;at:string};
-const read=():RecordItem[]=>{try{const v=JSON.parse(localStorage.getItem(key)??"[]");return Array.isArray(v)?v.slice(0,80):[];}catch{return[];}};
+const read=():RecordItem[]=>{try{const raw=JSON.parse(localStorage.getItem(key)??"[]"),current:RecordItem[]=Array.isArray(raw)?raw.filter((r:any)=>r&&typeof r.title==="string"&&typeof r.body==="string"&&typeof r.at==="string"&&!Number.isNaN(Date.parse(r.at))).slice(0,80):[];if(localStorage.getItem(migrationKey)!=="1"){const legacy=JSON.parse(localStorage.getItem("senju-archive-v1")??"[]"),converted:RecordItem[]=Array.isArray(legacy)?legacy.filter((r:any)=>r&&typeof r.title==="string"&&typeof r.note==="string").map((r:any)=>({title:r.title.slice(0,120),body:r.note.slice(0,5000),at:new Date(typeof r.at==="number"?r.at:Date.now()).toISOString()})):[];const seen=new Set(current.map(r=>r.title+"|"+r.body+"|"+r.at)),merged=[...current,...converted.filter(r=>!seen.has(r.title+"|"+r.body+"|"+r.at))].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).slice(0,80);localStorage.setItem(key,JSON.stringify(merged));localStorage.setItem(migrationKey,"1");return merged;}return current;}catch{return[];}};
 const write=(v:RecordItem[])=>{try{localStorage.setItem(key,JSON.stringify(v.slice(0,80)));return true;}catch{return false;}};
 const launch=el("button","systems-launch");launch.type="button";launch.textContent="Ω";launch.setAttribute("aria-label","Open VOID systems hub");launch.title="VOID Systems / Ω";
 const dialog=el("dialog","systems-dialog");dialog.setAttribute("aria-labelledby","systems-title");
