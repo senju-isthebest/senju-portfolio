@@ -77,7 +77,7 @@ Supersedes earlier notes about the missing list. Based on a rendered-section and
 | 42 | Project Demo Gallery | Present, CI pending, untested: four local interactive project samples |
 | 43 | Lab / Archive Mode | Present, untested |
 | 44 | Professional Profile Export | Present, untested |
-| 45 | Advanced SEO & OG Preview | Partial |
+| 45 | Advanced SEO & OG Preview | Partial: canonical, Open Graph, Twitter cards, robots and JSON-LD ProfilePage/Person metadata added; live crawler/social preview audit pending |
 | 46 | Cinematic Boot Sequence | Present, untested |
 | 47 | Identity Scanner | Present, untested |
 | 48 | Reactive Particle Field | Present, untested: canvas particles with visibility and frame sampling |
@@ -457,3 +457,11 @@ Validation:
 - Added responsive, keyboard-operable project cards and accessible search/filter controls, plus regression coverage.
 - Updated nine corresponding matrix rows from unaudited/partial descriptions to reflect the actual shared implementation.
 - Browser interaction and visual QA remain outstanding; the catalogue entries share one implementation rather than claiming nine separate engines.
+
+
+## Slice 24 — structured identity metadata (2026-12-17)
+
+- Added explicit author/application metadata, crawler directives, Open Graph URL and Twitter title/description.
+- Added truthful Schema.org ProfilePage / Person JSON-LD with the public portfolio URL and known GitHub profile only; no unverified credentials, job title, location or external profiles were invented.
+- Added regression assertions for canonical social metadata and structured data.
+- Search engine indexing and live social-card rendering remain pending external crawler verification.
